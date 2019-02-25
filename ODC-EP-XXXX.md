@@ -23,7 +23,7 @@ John Doe
 ## Voting
 
 Enhancement Proposal Team
-*  
+*  One Individual
 
 ## Links
 
