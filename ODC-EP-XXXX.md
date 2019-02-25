@@ -22,7 +22,7 @@ John Doe
 
 ## Voting
 
-Enhancement Proposal Team
+## Enhancement Proposal Team
 *  One Individual
 
 ## Links
