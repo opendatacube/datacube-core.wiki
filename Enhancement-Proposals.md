@@ -1,4 +1,4 @@
-Example
+[Enhancement proposal tempalate](enhancement-proposal-template)
 
 Template
 
