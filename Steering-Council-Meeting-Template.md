@@ -21,19 +21,18 @@
 * Welcome
 * Previous Actions
 * State of the Cube
-
-** CSIRO
-** Catapult
-** GA
-** USGS
-** AMA
-** FrontierSI
+    * CSIRO
+    * Catapult
+    * GA
+    * USGS
+    * AMA
+    * FrontierSI
 * Enhancement Proposals
-** New Proposals
-** Committed Proposals
+    * New Proposals
+    * Committed Proposals
 * Other Business
 * Next Meeting and Close
-** Date
+    * Date
 
 # Previous Actions
 
