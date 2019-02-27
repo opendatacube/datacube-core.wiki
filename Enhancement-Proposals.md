@@ -1,5 +1,13 @@
-[Enhancement proposal tempalate](odc-ep-xxxx)
+Please cut and paste from the template here: [Enhancement proposal template](odc-ep-xxxx).
 
-Template
+## Design and Discussion
+The following proposals are currently being set up and/or voted on.
 
-Etc.
+## Active Proposals
+These proposals have been accepted, and now include a JIRA number to track their progress.
+
+## Completed Proposals
+These proposals have been completed, and have been made available in a public release.
+
+## Deferred and Rejected Proposals
+The following proposals have not been accepted, either deferred to a later time based on planning, or rejected based on concerns mentioned during the submission process.
