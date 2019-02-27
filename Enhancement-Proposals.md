@@ -1,4 +1,4 @@
-[Enhancement proposal tempalate](enhancement-proposal-template)
+[Enhancement proposal tempalate](odc-ep-xxxx)
 
 Template
 
