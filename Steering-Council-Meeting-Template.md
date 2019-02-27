@@ -1,6 +1,6 @@
 # Attendees
-* [] Alex Leith
-* [] George Dyke
+* [ ] Alex Leith
+* [ ] George Dyke
 
 ## Apologies
 * Example
