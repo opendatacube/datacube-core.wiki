@@ -1,4 +1,4 @@
-```
+```markdown
 # Attendees
 * [ ] Andrew Cherry (Chair)
 * [ ] David Gavin (GA)
