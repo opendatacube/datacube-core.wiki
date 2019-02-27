@@ -2,6 +2,7 @@
 # ODC-EP 1234 - Title
 
 ## Overview
+Brief paragraph on what the proposal is.
 
 ### Proposed By
 
@@ -16,8 +17,10 @@ John Doe
 * [ ] Deferred
 
 ### Motivation
+Why is this important?
 
 ## Proposal
+Long description of the proposal including as much detail as appropriate.
 
 ## Feedback
 
