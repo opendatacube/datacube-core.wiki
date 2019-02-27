@@ -1,3 +1,4 @@
+```markdown
 # ODC-EP 1234 - Title
 
 ## Overview
@@ -28,3 +29,4 @@ John Doe
 ## Links
 
 * [Pull Request 123](https://github.com/opendatacube/datacube-core/pull/123)
+```
