@@ -1,6 +1,6 @@
 A list of ODC Steering Council meetings
 
-[Meeting template](ODC SC Meeting Agenda Template)
+[Meeting template](Steering-council-meeting-agenda-template)
 
 ## Meetings
 * [Past meetings](https://drive.google.com/drive/u/0/folders/0B9NzvvskZQD5eTVrbTA3czBnN0k)
