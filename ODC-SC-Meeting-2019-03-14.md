@@ -1,4 +1,4 @@
- Attendees
+# Attendees
 * [ ] Andrew Cherry (Chair)
 * [ ] David Gavin (GA)
 * [ ] Damien Ayers (GA)
@@ -16,6 +16,9 @@
 ## Apologies
 * Example
 
+# Minutes
+See [Google Drive document](https://docs.google.com/document/d/1xnWkEJO2AOxssPqjjc7vRRLYLiP6TpKA6_xNEkTbOUg/edit).
+
 # Agenda
 * Welcome
 * Previous Actions
@@ -29,6 +32,8 @@
 * Enhancement Proposals
     * New Proposals
     * Committed Proposals
+* Report from Partners Forum
+    * ODC Conference 2019
 * Other Business
 * Next Meeting and Close
     * Date
