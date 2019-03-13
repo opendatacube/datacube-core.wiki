@@ -5,7 +5,7 @@
 * [x] Kirill Kouzoubov (GA)
 * [ ] Luigi Di Fraia (Catapult)
 * [ ] Federica Moscato (Catapult)
-* [ ] Peter Wang (Data61)
+* [x] Peter Wang (Data61)
 * [x] Rob Woodcock (CSIRO)
 * [x] Syed Rizvi (AMA)
 * [ ] Randall Sunne (USGS)
