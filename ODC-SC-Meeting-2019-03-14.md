@@ -1,20 +1,20 @@
 # Attendees
-* [ ] Andrew Cherry (Chair)
-* [ ] David Gavin (GA)
+* [x] Andrew Cherry (Chair)
+* [x] David Gavin (GA)
 * [ ] Damien Ayers (GA)
-* [ ] Kirill Kouzoubov (GA)
+* [x] Kirill Kouzoubov (GA)
 * [ ] Luigi Di Fraia (Catapult)
 * [ ] Federica Moscato (Catapult)
 * [ ] Peter Wang (Data61)
-* [ ] Rob Woodcock (CSIRO)
-* [ ] Syed Rizvi (AMA)
+* [x] Rob Woodcock (CSIRO)
+* [x] Syed Rizvi (AMA)
 * [ ] Randall Sunne (USGS)
 * [ ] Tony Butzer (USGS)
-* [ ] Alex Leith (FrontierSI)
-* [ ] George Dyke (Symbios)
+* [x] Alex Leith (FrontierSI)
+* [x] George Dyke (Symbios)
 
 ## Apologies
-* Example
+* Tony
 
 # Minutes
 See [Google Drive document](https://docs.google.com/document/d/1xnWkEJO2AOxssPqjjc7vRRLYLiP6TpKA6_xNEkTbOUg/edit).
