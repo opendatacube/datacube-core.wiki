@@ -1,9 +1,9 @@
-Please cut and paste from the template here: [Enhancement proposal template](../odc-ep-xxxx).
+Please cut and paste from the template here: [Enhancement proposal template](odc-ep-xxxx).
 
 ## Design and Discussion
 The following proposals are currently being set up and/or voted on.
 
-- [Add Support for 3D Datasets](../ODC-EP-001---Add-Support-for-3D-Datasets)
+- [Add Support for 3D Datasets](ODC-EP-001---Add-Support-for-3D-Datasets)
 
 ## Active Proposals
 These proposals have been accepted, and now include a JIRA number to track their progress.
