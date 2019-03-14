@@ -8,6 +8,8 @@ Following discussion in issue [#672](https://github.com/opendatacube/datacube-co
 ### Proposed By
 
 * Kirill Kouzoubov
+* Robert Woodcock
+* snowman2
 
 ### State
 
@@ -63,8 +65,13 @@ For simplicity of notation we will refer to extra new dimension as `z` and to sp
 ## Feedback
 
 ## Voting
+* +1 - Robert Woodcock (on behalf of CSIRO)
 
 ## Enhancement Proposal Team
+- CSIRO:
+  - Peter Wang
+  - Mike Caccetta
+  - Robert Woodcock 
 
 ## Links
 
