@@ -1,8 +1,23 @@
-# Introduction
+# ODC-EP 001 - Add Support for 3D Datasets
+
+## Overview
 
 Following discussion in issue [#672](https://github.com/opendatacube/datacube-core/issues/672), we'd like to move to a more formal proposal for adding better support for higher-dimensional data management within datacube. Adding fully generic support for `n`-d data is too challenging of a task, given that we still want to retain present functionality with respect to scale and projection normalisation during load operation. Instead we start with a constrained implementation that should be sufficient for certain types of problems, like managing hyperspectral data.
 
-# Current State
+
+### Proposed By
+
+* Kirill Kouzoubov
+
+### State
+
+* [x] Under Discussion
+* [ ] In Progress
+* [ ] Completed
+* [ ] Rejected
+* [ ] Deferred
+
+### Motivation
 
 Datacube does support loading data into arbitrary `n`-d `xarray.DataArray`. Right now `.load_data` supports more than one non-spatial dimensions: give it `n`-dimensional `xarray.DataArray` of `Tuple[datacube.Dataset]` and you will get back `(n+2)`-dimensional array of pixels, with extra dimensions being `y,x`. 
 
@@ -13,7 +28,7 @@ Fundamental assumption within datacube is that dataset encodes a collection of n
 
 Both approaches are problematic: defining 200 bands is a chore, creating 200 datasets is even more of a chore and has implications for database performance, also `group_datasets` in its current form assumes single non-spatial dimension (see [#643](https://github.com/opendatacube/datacube-core/issues/643)).
 
-# Proposed Feature Set
+## Proposal
 
 We are making several simplifying assumptions compared to generic `n`-d support:
 
@@ -28,7 +43,7 @@ We are making several simplifying assumptions compared to generic `n`-d support:
    - Is consistent with the status quo: currently it's `t,y,x`, always, non-negotiable
    - Allows more efficient implementation
 
-## Requirements
+### Requirements
 
 For simplicity of notation we will refer to extra new dimension as `z` and to spatial dimensions as `y,x`. In practice user can choose to name extra dimension differently, and spatial dimensions might be named `longitude,latitude`.
 
@@ -44,5 +59,16 @@ For simplicity of notation we will refer to extra new dimension as `z` and to sp
      - Values for coordinates of the axis: `List[float|str]` matching size of the dimension, no duplicates, sorted in the same order as returned by `.read`
 3. Slicing of `z` dimension on load should be supported
    - People will want rgb mosaics from hyperspectral and they won't want to wait for 20-30+ longer than needed to construct them.
+
+## Feedback
+
+## Voting
+
+## Enhancement Proposal Team
+
+## Links
+
+* Original discussion [#672](https://github.com/opendatacube/datacube-core/issues/672)
+* Generalise Group Datasets: [#643](https://github.com/opendatacube/datacube-core/issues/643)
 
 
