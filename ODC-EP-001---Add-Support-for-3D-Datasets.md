@@ -64,6 +64,9 @@ For simplicity of notation we will refer to extra new dimension as `z` and to sp
 
 ## Feedback
 
+### 18-Mar-2019 (KK)
+After thinking some more about this, I think that the main complexity savings come from fixing extra dimensions, and not so much from limiting extra dimensions to just one or none. So if you have 4 depth slices (for example at `0, 10, 20, 100` meters) of 200 channel hyperspectral data, implementation complexity for that is not that much extra compared to just fixed size single axis. I think going from 1 fixed extra dimension to `n` fixed extra dimensions should be fairly trivial. But going from 1 fixed extra dimension to 1 sparse extra dimension is a much bigger challenge.
+
 ## Voting
 * +1 - Robert Woodcock (on behalf of CSIRO)
 
