@@ -18,6 +18,9 @@
 ## Apologies
 * Example
 
+# Minutes
+See [Google Drive document](https://drive.google.com/drive/u/0/folders/0B9NzvvskZQD5eTVrbTA3czBnN0k).
+
 # Agenda
 * Welcome
 * Previous Actions
