@@ -38,8 +38,11 @@ See [Google Drive document](https://drive.google.com/drive/u/0/folders/0B9Nzvvsk
 * Next Meeting and Close
     * Date
 
-# Previous Actions
-See the [action tracking document](https://docs.google.com/spreadsheets/d/1RBBD1KRqzkHHsC5c6NCSNMs0DwOOK1BqALu224uaWTQ/edit), which remains up to date.
+# Actions
+See the [action tracking project](https://github.com/opendatacube/governance/projects/1).
+## Outstanding Actions
+* [Example](https://github.com/opendatacube/governance/projects/1#card-19785067)
 
 # New Actions 
+* Example
 ```
