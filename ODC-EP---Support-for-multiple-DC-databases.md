@@ -1,4 +1,3 @@
-```markdown
 # ODC-EP - Support for multiple DC databases
 
 ## Overview
