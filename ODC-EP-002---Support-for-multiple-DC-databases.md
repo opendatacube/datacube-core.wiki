@@ -1,4 +1,4 @@
-# ODC-EP - Support for multiple DC databases
+# ODC-EP 002 - Support for multiple DC databases
 
 ## Overview
 Brief paragraph on what the proposal is.
