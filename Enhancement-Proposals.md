@@ -4,6 +4,7 @@ Please cut and paste from the template here: [Enhancement proposal template](odc
 The following proposals are currently being set up and/or voted on.
 
 - [Add Support for 3D Datasets](ODC-EP-001---Add-Support-for-3D-Datasets)
+- [Support for multiple databases](ODC-EP-002---Support-for-multiple-DC-databases)
 
 ## Active Proposals
 These proposals have been accepted, and now include a JIRA number to track their progress.
