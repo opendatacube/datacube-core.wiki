@@ -19,6 +19,8 @@ With multiple ODC deployments now underway there are often good collaborative an
 ## Proposal
 The idea will be to add support for multiple databases to be specified and used by the ODC API, in the database.conf file, dc.load() and the prototype dc.save(). By default the ODC code would behave in exactly the same way, simply iterating over all specified databases to search for the appropriate product and then directing calls to that database in order to retrieve data. Initially this would support a 1 to 1 mapping of product to database - that is, no duplication of product name and thus no merging of the products from across the databases.
 
+_Q_: isn't this already possible with multiple `Datacube` instances?
+
 WIP: More details are required, I just made a start...
 
 ## Feedback
