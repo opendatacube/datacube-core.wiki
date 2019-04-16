@@ -35,6 +35,7 @@ See [Google Drive document](https://docs.google.com/document/d/1L-GxmqlL2GwSBmWi
     * Committed Proposals
 * Other Business
     * New action tracking method
+    * [2020 Conference proposal](https://drive.google.com/open?id=1EDToB9RLXOtwi0OuOMYCEuQRjZBDw3wu)
     * Add old 'workshop items' from GA/AMA workshop as EPs?
 * Next Meeting and Close
     * Date
