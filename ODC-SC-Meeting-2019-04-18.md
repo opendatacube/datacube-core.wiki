@@ -38,8 +38,9 @@ See [Google Drive document](https://docs.google.com/document/d/1L-GxmqlL2GwSBmWi
     * New action tracking method
     * [2020 Conference proposal](https://drive.google.com/open?id=1EDToB9RLXOtwi0OuOMYCEuQRjZBDw3wu)
     * Add old 'workshop items' from GA/AMA workshop as EPs?
+    * Next SC Chair
 * Next Meeting and Close
-    * Date
+    * 23rd May 2019
 
 # Actions
 See the [action tracking project](https://github.com/opendatacube/governance/projects/1).
@@ -51,4 +52,4 @@ See the [action tracking project](https://github.com/opendatacube/governance/pro
 * [Copyright licensing of code contributions](https://github.com/opendatacube/governance/projects/1#card-19785044)
 
 # New Actions 
-* Example
+* [CSIRO to merge develop branch in to their code](https://github.com/opendatacube/governance/projects/1#card-20415070)
