@@ -34,13 +34,19 @@ See [Google Drive document](https://drive.google.com/drive/u/0/folders/0B9Nzvvsk
     * New Proposals
     * Committed Proposals
 * Other Business
+    * ODC Conference 2020
 * Next Meeting and Close
     * Date
 
 # Actions
 See the [action tracking project](https://github.com/opendatacube/governance/projects/1).
 ## Outstanding Actions
-* [Example](https://github.com/opendatacube/governance/projects/1#card-19785067)
+* [Next ODC Conference structure](https://github.com/opendatacube/governance/projects/1#card-19785173)
+* [Architecture document](https://github.com/opendatacube/governance/projects/1#card-19785195)
+* [Licenses in ODC organisation on GitHub](https://github.com/opendatacube/governance/projects/1#card-19785166)
+* [PR template text in datacube-core](https://github.com/opendatacube/governance/projects/1#card-19785084)
+* [Copyright licensing of code contributions](https://github.com/opendatacube/governance/projects/1#card-19785044)
+* [CSIRO to merge develop branch in to their code](https://github.com/opendatacube/governance/projects/1#card-20415070)
 
 # New Actions 
-* Example
+* 
