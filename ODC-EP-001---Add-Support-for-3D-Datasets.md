@@ -69,6 +69,7 @@ After thinking some more about this, I think that the main complexity savings co
 
 ## Voting
 * +1 - Robert Woodcock (on behalf of CSIRO)
+* +1 - Alan Snow (snowman2)
 
 ## Enhancement Proposal Team
 - CSIRO:
