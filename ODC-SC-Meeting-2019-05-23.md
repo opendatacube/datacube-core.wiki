@@ -35,6 +35,7 @@ See [Google Drive document](https://docs.google.com/document/d/13BTZzaig1ahHgdD_
     * Committed Proposals
 * Other Business
     * ODC Conference 2020
+    * Mailing lists
 * Next Meeting and Close
     * Date
 
