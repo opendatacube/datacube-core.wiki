@@ -11,7 +11,7 @@
 * [x] George Dyke (Symbios)
 
 ## Apologies
-* Example
+* None
 
 # Minutes
 See [Google Drive document](https://docs.google.com/document/d/1o9kXgjdiP8ZRt1fyAE8IcEgTu4z1LAinUYuJI3WBhYw/edit).
