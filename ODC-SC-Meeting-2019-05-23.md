@@ -14,7 +14,7 @@
 * Example
 
 # Minutes
-See [Google Drive document](https://docs.google.com/document/d/13BTZzaig1ahHgdD_IVvAYU1rr49v_H0yyDPOiwBKntw/edit).
+See [Google Drive document](https://docs.google.com/document/d/1o9kXgjdiP8ZRt1fyAE8IcEgTu4z1LAinUYuJI3WBhYw/edit).
 
 # Agenda
 * Welcome
