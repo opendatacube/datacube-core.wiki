@@ -14,7 +14,7 @@
 * None
 
 # Minutes
-See [Google Drive document](https://docs.google.com/document/d/1mV-E12Uato183C_NR5fJCLO7RbKvBBhLDtMcXgotoZo/edit#).
+See [Google Drive document](https://docs.google.com/document/d/1mV-E12Uato183C_NR5fJCLO7RbKvBBhLDtMcXgotoZo/edit#){:target="_blank"}.
 
 # Agenda
 * Welcome
