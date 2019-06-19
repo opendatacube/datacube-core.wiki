@@ -9,3 +9,4 @@ This page points us to operational tasks of the Steering Council. For more infor
 * [ODC SC Meeting 2019-03-14](ODC-SC-Meeting-2019-03-14)
 * [ODC SC Meeting 2019-04-18](ODC-SC-Meeting-2019-04-18)
 * [ODC SC Meeting 2019-05-23](ODC-SC-Meeting-2019-05-23)
+* [ODC SC Meeting 2019-06-27](ODC-SC-Meeting-2019-06-27)
