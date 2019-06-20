@@ -31,9 +31,9 @@ See [Google Drive document](https://docs.google.com/document/d/1mV-E12Uato183C_N
           * [datacube-core Wiki Enhancement Proposals](https://github.com/opendatacube/datacube-core/wiki/enhancement-proposals)
           * and alternate just use Issues flagged as enhancement proposal against each repository (this can also be supported by automation to remove stale issues not seeing any action).
     * New Proposals
-          * [ODC-EP01 Add Support for 3D Datasets](https://github.com/opendatacube/datacube-core/wiki/ODC-EP-001---Add-Support-for-3D-Datasets)
-          * [ODC-EP02 Support for multiple databases](ODC-EP02 Support for multiple databases)
-          * [ODC datacube-core v2](https://github.com/opendatacube/datacube-core/projects/2) 
+        * [ODC-EP01 Add Support for 3D Datasets](https://github.com/opendatacube/datacube-core/wiki/ODC-EP-001---Add-Support-for-3D-Datasets)
+        * [ODC-EP02 Support for multiple databases](https://github.com/opendatacube/datacube-core/wiki/ODC-EP-002---Support-for-multiple-DC-databases)
+        * [ODC datacube-core v2](https://github.com/opendatacube/datacube-core/projects/2) 
     * Committed Proposals
 * State of the Cube Highlights
     * CSIRO
@@ -57,7 +57,7 @@ See the [action tracking project](https://github.com/opendatacube/governance/pro
 * [Licenses in ODC organisation on GitHub](https://github.com/opendatacube/governance/projects/1#card-19785166)
 * [PR template text in datacube-core](https://github.com/opendatacube/governance/projects/1#card-19785084)
 * [Copyright licensing of code contributions](https://github.com/opendatacube/governance/projects/1#card-19785044)
-* ~~[CSIRO to merge develop branch in to their code](https://github.com/opendatacube/governance/projects/1#card-20415070)~~ - datacube-core 0.7
+* ~~[CSIRO to merge develop branch in to their code](https://github.com/opendatacube/governance/projects/1#card-20415070)~~ -> datacube-core 0.7
 
 # New Actions 
 * 
