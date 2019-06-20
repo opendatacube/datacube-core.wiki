@@ -26,6 +26,7 @@ See [Google Drive document](https://docs.google.com/document/d/1mV-E12Uato183C_N
     * USGS
     * AMA
     * FrontierSI
+* ODC Project Code of Conduct (Alex L)
 * Enhancement Proposals
     * New Proposals
     * Committed Proposals
