@@ -19,17 +19,29 @@ See [Google Drive document](https://docs.google.com/document/d/1mV-E12Uato183C_N
 # Agenda
 * Welcome
 * Previous Actions
-* State of the Cube
+    * See below
+* ODC Project Code of Conduct (Alex L)
+* [ODC AWS EKS k8s cluster](https://github.com/opendatacube/datacube-k8s-eks) release v0.5 milestone
+    * SC confirm ODC supported feature set
+    * Project board for [0.5](https://github.com/opendatacube/datacube-k8s-eks/projects/1) 
+* Enhancement Proposals
+    * Clean up:
+       * Duplicate process - delete one or both of:
+          * [enhancement-proposal repo](https://github.com/opendatacube/enhancement-proposals)
+          * [datacube-core Wiki Enhancement Proposals](https://github.com/opendatacube/datacube-core/wiki/enhancement-proposals)
+          * and alternate just use Issues flagged as enhancement proposal against each repository (this can also be supported by automation to remove stale issues not seeing any action).
+    * New Proposals
+          * [ODC-EP01 Add Support for 3D Datasets](https://github.com/opendatacube/datacube-core/wiki/ODC-EP-001---Add-Support-for-3D-Datasets)
+          * [ODC-EP02 Support for multiple databases](ODC-EP02 Support for multiple databases)
+          * [ODC datacube-core v2](https://github.com/opendatacube/datacube-core/projects/2) 
+    * Committed Proposals
+* State of the Cube Highlights
     * CSIRO
     * Catapult
     * GA
     * USGS
     * AMA
     * FrontierSI
-* ODC Project Code of Conduct (Alex L)
-* Enhancement Proposals
-    * New Proposals
-    * Committed Proposals
 * Other Business
     * ODC Conference 2020
     * Mailing lists
@@ -39,12 +51,13 @@ See [Google Drive document](https://docs.google.com/document/d/1mV-E12Uato183C_N
 # Actions
 See the [action tracking project](https://github.com/opendatacube/governance/projects/1).
 ## Outstanding Actions
+* [Close out 1.7 Release](https://github.com/opendatacube/datacube-core/projects/1)
 * [Next ODC Conference structure](https://github.com/opendatacube/governance/projects/1#card-19785173)
 * [Architecture document](https://github.com/opendatacube/governance/projects/1#card-19785195)
 * [Licenses in ODC organisation on GitHub](https://github.com/opendatacube/governance/projects/1#card-19785166)
 * [PR template text in datacube-core](https://github.com/opendatacube/governance/projects/1#card-19785084)
 * [Copyright licensing of code contributions](https://github.com/opendatacube/governance/projects/1#card-19785044)
-* [CSIRO to merge develop branch in to their code](https://github.com/opendatacube/governance/projects/1#card-20415070)
+* ~~[CSIRO to merge develop branch in to their code](https://github.com/opendatacube/governance/projects/1#card-20415070)~~ - datacube-core 0.7
 
 # New Actions 
 * 
