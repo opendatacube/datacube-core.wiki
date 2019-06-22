@@ -40,6 +40,15 @@ See [Google Drive document](https://docs.google.com/document/d/1mV-E12Uato183C_N
     * Catapult
     * GA
     * USGS
+        - Working with the USGS Pangeo Team to stand up a JupyterHub/K8s/EKS implementation in the USGS Secure AWS Space
+            - pangeo.chs.usgs.gov
+            - Richard Signell - https://www.usgs.gov/staff-profiles/richard-p-signell?qt-staff_profile_science_products=0#qt-staff_profile_science_products
+        - Planning on attending the ARD19 - Second ARD Workshop on Remote Sensing Data Interoperability - AUGUST 5-7th
+            - Labahn, Kline, Renee, Covington, etc to attend also from USGS as well as others from all over the USA
+        - Digital Earth Africa
+            - We should decide on some target test sites for C2L2 Data - for example: South Africa
+            - Developing a conops with Randy Sunne and Ron Dilley at EROS
+            - L0Ra and L0Rp - will be no problem - all the way to L2 - still some schedule risk for August - mitigations?
     * AMA
     * FrontierSI
 * Other Business
