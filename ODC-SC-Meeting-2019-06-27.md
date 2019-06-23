@@ -37,6 +37,11 @@ See [Google Drive document](https://docs.google.com/document/d/1mV-E12Uato183C_N
     * Committed Proposals
 * State of the Cube Highlights
     * CSIRO
+        - Working with GA and FrontierSI on the Jupyterhub/K8s/EKS implementation on github and CSIRO deployment.
+            - Now available for authorised users at https://hub.easi-eo.solutions.
+            - Dask is supported. Hit a few issues with parallel IO at scale swamping `coredns`. Manifests as connection resets in the Dask worker logs. `dns-autoscaler` resolves the issue by increasing the number of `coredns` replicas in proportion to worker node/core count (not CPU load Since that isn’t the issue). A PR is being developed to add this option to the opendatacube/datacube-k8s-eks repository.
+            - Borrowed quite a few ideas from Pangeo. Not surprisingly the components add together well though we don’t have support for Pangeo binder (yet).
+         - Next steps: integrate with CSIRO data pipelines and ODC/GA indexing components, add datacube-ows.
     * Catapult
     * GA
     * USGS
