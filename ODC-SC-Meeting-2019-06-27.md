@@ -44,6 +44,13 @@ See [Google Drive document](https://docs.google.com/document/d/1mV-E12Uato183C_N
          - Next steps: integrate with CSIRO Live Ingester and ODC/GA indexing components, add datacube-ows.
     * Catapult
     * GA
+        - DE Africa
+            - Working with NASA and AMA to acquire initial data for DE Africa, including Landsat and ALOS
+            - Developing a Technical Roadmap for internal purposes at first, hopefully can share
+        - DE Australia
+            - Working on collection upgrade, which will involve freshly indexing
+            - Collection upgrade will also involve re-running downstream products (WOfS and FC etc.), which will be a datacube-driven process
+            - Work underway to define what an ODC 2.0 might look like... hopefully something to share.
     * USGS
         - Working with the USGS **Pangeo** Team to stand up a JupyterHub/K8s/EKS implementation in the USGS Secure AWS Space
             - pangeo.chs.usgs.gov
