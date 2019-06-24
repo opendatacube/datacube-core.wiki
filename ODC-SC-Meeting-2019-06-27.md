@@ -1,12 +1,12 @@
 # Attendees
 * [ ] Andrew Cherry (Chair)
 * [ ] Kirill Kouzoubov (GA)
+* [ ] Alex Leith (GA)
 * [ ] Federica Moscato (Catapult)
 * [ ] Peter Wang (Data61)
 * [ ] Rob Woodcock (CSIRO)
 * [ ] Syed Rizvi (AMA)
 * [ ] Tony Butzer (USGS)
-* [ ] Alex Leith (GA)
 * [ ] George Dyke (Symbios)
 
 ## Apologies
