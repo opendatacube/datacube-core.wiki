@@ -32,7 +32,7 @@ See [Google Drive document](https://docs.google.com/document/d/1mV-E12Uato183C_N
     * New Proposals
         * [ODC-EP01 Add Support for 3D Datasets](https://github.com/opendatacube/datacube-core/wiki/ODC-EP-001---Add-Support-for-3D-Datasets)
         * [ODC-EP02 Support for multiple databases](https://github.com/opendatacube/datacube-core/wiki/ODC-EP-002---Support-for-multiple-DC-databases)
-        * [ODC datacube-core v2](https://github.com/opendatacube/datacube-core/projects/2) 
+        * [ODC datacube-core v2.0](https://github.com/opendatacube/datacube-core/wiki/ODC-EP-003---Replace-the-ODC-Index-and-Internal-Database-API) 
     * Committed Proposals
 * State of the Cube Highlights
     * CSIRO
