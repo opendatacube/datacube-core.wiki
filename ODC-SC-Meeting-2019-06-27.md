@@ -49,7 +49,7 @@ See [Google Drive document](https://docs.google.com/document/d/1mV-E12Uato183C_N
         - DE Australia
             - Working on collection upgrade, which will involve freshly indexing
             - Collection upgrade will also involve re-running downstream products (WOfS and FC etc.), which will be a datacube-driven process
-            - Work underway to define what an ODC 2.0 might look like... hopefully something to share.
+            - Work underway to define what an ODC 2.0 [might look like...](https://github.com/opendatacube/datacube-core/wiki/ODC-EP-003---Replace-the-ODC-Index-and-Internal-Database-API)
     * USGS
         - Working with the USGS **Pangeo** Team to stand up a JupyterHub/K8s/EKS implementation in the USGS Secure AWS Space
             - pangeo.chs.usgs.gov
