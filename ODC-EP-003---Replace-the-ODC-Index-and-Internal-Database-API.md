@@ -145,7 +145,7 @@ but it is still tightly coupled to the driver. The same applies for lineage trav
     - Limited ability to change indexed data in place
     - Not possible to delete or rename *Products* or *Metadata Types*
     - Inconsistent mutability: eg. it's possible to change the location for
-      a while dataset, but not change locations of individual bands
+      a whole dataset, but not change locations of individual bands
     - This is really frustrating for anyone learning or experimenting with ODC.
       If you index something with the wrong name, you can either drop the
       database and start again, or resort to fragile hand written SQL.
@@ -171,7 +171,7 @@ Model spatial and time extents explicitly.
   rather than just lat/lon ranges
 
 This would allow implementations that have a native CRS other than lat/lon. If
-one needs to maintain a catalog of datasets in *challenging* regions like
+one needs to maintain a catalogue of datasets in *challenging* regions like
 Antarctica, it would be possible: store dataset extents in EPSG:3031, which
 should not have discontinuities in the region of interest, and define/translate
 your queries into the same CRS as well.
@@ -206,7 +206,7 @@ with value less than `10`
 ```
 
 but not query with aggregations like `min`/`max`/`avg`. Such ad-hoc querying
-will be optional, database backend implementations could choose to not to
+will be optional, database back-end implementations could choose to not to
 support it.
 
 This means we will no longer need *MetadataType*s. The Database
@@ -368,7 +368,7 @@ support efficient back-end implementations.
   - For Data Extent Visualisation: GeoSpatial data
   - For interactive inspection: all the data
 - Support bulk retrieve for efficient db comms
-- Should be able to stream dataset data for a given product with small startup
+- Should be able to stream dataset data for a given product with small start-up
   latency and low memory overhead
 - Streaming should support ordering by time. This is to support multi-product
   processing without having to resort to loading all datasets into memory first.
