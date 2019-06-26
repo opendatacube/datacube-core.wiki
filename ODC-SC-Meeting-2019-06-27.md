@@ -2,7 +2,7 @@
 * [ ] Andrew Cherry (Chair)
 * [ ] Kirill Kouzoubov (GA)
 * [ ] Alex Leith (GA)
-* [ ] Federica Moscato (Catapult)
+* [ ] Luigi Di Fraia (Catapult)
 * [ ] Peter Wang (Data61)
 * [ ] Rob Woodcock (CSIRO)
 * [ ] Syed Rizvi (AMA)
