@@ -81,6 +81,10 @@ See [Google Drive document](https://docs.google.com/document/d/1mV-E12Uato183C_N
             - Developing a conops with Randy Sunne and Ron Dilley at EROS
             - L0Ra and L0Rp - will be no problem - all the way to L2 - still some schedule risk for August - mitigations?
     * AMA
+        - Working with GA to get Landsat 5, 7, and 8 data for ARDC countries as well as continental ALOS available as CoG on S3
+        - Ongoing notebook development, including SDG & DCAL
+        - Working with ESRI to integrate their UI tools with the ODC.  First pass is currently reading ingested data - looking toward a real OGC interface!
+        - Testing latest UI/notebook release scheduled for end of month.  Ensuring it gets properly pushed upstream as well
     * FrontierSI
 * Other Business
     * ODC Conference 2020
