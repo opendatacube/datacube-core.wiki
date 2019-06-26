@@ -42,10 +42,10 @@ See [Google Drive document](https://docs.google.com/document/d/1mV-E12Uato183C_N
             - Borrowed quite a few ideas from Pangeo. Not surprisingly the components add together well though we don’t have support for Pangeo binder (yet).
          - Next steps: integrate with CSIRO Live Ingester and ODC/GA indexing components, add datacube-ows.
     * Catapult
-        - Working on the JupyterHub setup with Kubernetes for on-premise, single server (microk8s/minikube), and public cloud deployments
+        - Working on the JupyterHub setup with Kubernetes for the IPP CommonSensing deployment (on-premise)
             - Goals:
                 - [x] Clear provenance of the setup material
-                - [x] Computing environment and storage agnostic: dev laptop, on-premise, or public cloud
+                - [x] Computing environment and storage agnostic: dev laptop (microk8s/minikube), on-premise, or public cloud
                 - [x] Simple setup: all Helm/kubectl YAML blueprints in one place on GitHub
                 - [x] Optionally offload computing to a distributed Dask cluster, part of the setup
             - Documentation:
