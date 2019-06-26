@@ -91,7 +91,7 @@ See [Google Drive document](https://docs.google.com/document/d/1mV-E12Uato183C_N
         - Ongoing notebook development, including SDG & DCAL
         - Working with ESRI to integrate their UI tools with the ODC.  First pass is currently reading ingested data - looking toward a real OGC interface!
         - Testing latest UI/notebook release scheduled for end of month.  Ensuring it gets properly pushed upstream as well
-        - Testing UI code with 1.7
+        - Testing UI code & deployments with 1.7
     * FrontierSI
 * Other Business
     * ODC Conference 2020
