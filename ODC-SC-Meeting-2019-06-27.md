@@ -40,7 +40,11 @@ See [Google Drive document](https://docs.google.com/document/d/1mV-E12Uato183C_N
             - Now available for authorised users at https://hub.easi-eo.solutions.
             - Dask is supported. Hit a few issues with parallel IO at scale swamping `coredns`. Manifests as connection resets in the Dask worker logs. `dns-autoscaler` resolves the issue by increasing the number of `coredns` replicas in proportion to worker node/core count (not CPU load Since that isn’t the issue). A PR is being developed to add this option to the opendatacube/datacube-k8s-eks repository.
             - Borrowed quite a few ideas from Pangeo. Not surprisingly the components add together well though we don’t have support for Pangeo binder (yet).
-         - Next steps: integrate with CSIRO Live Ingester and ODC/GA indexing components, add datacube-ows.
+            - Next steps: integrate with CSIRO Live Ingester and ODC/GA indexing components, add datacube-ows.
+         - Continuing work on CSIRO Live Ingester:
+            - Supporting Appeears (MODIS), Espa (LS 5/7/8), Sara (S 1/2) 
+            - Working through supporting ingest of Geotiffs with GCP
+            - 3 Workflow types (Order & Ingest, Ingest only, Order only)
     * Catapult
         - IPP CommonSensing: Working on the JupyterHub setup with Kubernetes for on-premise deployment
             - Goals:
