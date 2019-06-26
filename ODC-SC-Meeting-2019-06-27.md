@@ -42,6 +42,14 @@ See [Google Drive document](https://docs.google.com/document/d/1mV-E12Uato183C_N
             - Borrowed quite a few ideas from Pangeo. Not surprisingly the components add together well though we don’t have support for Pangeo binder (yet).
          - Next steps: integrate with CSIRO Live Ingester and ODC/GA indexing components, add datacube-ows.
     * Catapult
+        - Working on the JupyterHub setup with Kubernetes for on-premise, single server (microk8s/minikube), and public cloud deployments
+            - Goals:
+                - [x] Clear provenance of the setup material
+                - [x] Computing environment and storage agnostic: on-premise, dev laptop, or public cloud
+                - [x] Simple setup: all Helm/kubectl YAML blueprints in one place on GitHub
+            - Setup material available [here](https://github.com/luigidifraia/docker-stacks)
+            - Deployment instructions [here](https://github.com/luigidifraia/docker-stacks/blob/master/datacube-notebook/docs/Deployment.md)
+            - Internal environment setup blueprints shared [here](https://github.com/SatelliteApplicationsCatapult/docker-stacks/tree/master/datacube-notebook/configuration/production-environment/storageos)
     * GA
         - DE Africa
             - Working with NASA and AMA to acquire initial data for DE Africa, including Landsat and ALOS
