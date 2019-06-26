@@ -1,10 +1,10 @@
 # Attendees
-* [ ] Andrew Cherry (AMA)
+* [ ] Andrew Cherry (Chair)
 * [ ] Kirill Kouzoubov (GA)
 * [ ] Alex Leith (GA)
 * [ ] Luigi Di Fraia (Catapult)
 * [ ] Peter Wang (Data61)
-* [ ] Rob Woodcock (CSIRO) (Chair)
+* [ ] Rob Woodcock (CSIRO)
 * [ ] Syed Rizvi (AMA)
 * [ ] Tony Butzer (USGS)
 * [ ] George Dyke (Symbios)
@@ -44,7 +44,7 @@ See [Google Drive document](https://docs.google.com/document/d/1mV-E12Uato183C_N
          - Continuing work on CSIRO Live Ingester:
             - Supporting Appeears (MODIS), Espa (LS 5/7/8), Sara (S 1/2) 
             - Working through supporting ingest of Geotiffs with GCP
-            - 3 Workflow types (Order & Ingest, Ingest only, Order only)
+            - Three Workflow types (Order & Ingest, Ingest only, Order only)
     * Catapult
         - IPP CommonSensing: Working on the JupyterHub setup with Kubernetes for on-premise deployment
             - Goals:
