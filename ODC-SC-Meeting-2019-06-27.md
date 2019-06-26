@@ -1,6 +1,6 @@
 # Attendees
 * [ ] Andrew Cherry (Chair)
-* [ x ] Kirill Kouzoubov (GA)
+* [x] Kirill Kouzoubov (GA)
 * [ ] Alex Leith (GA)
 * [ ] Luigi Di Fraia (Catapult)
 * [ ] Peter Wang (Data61)
