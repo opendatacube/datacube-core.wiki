@@ -55,7 +55,8 @@ See [Google Drive document](https://docs.google.com/document/d/1mV-E12Uato183C_N
                 - Catapult internal environment setup blueprints shared [here](https://github.com/SatelliteApplicationsCatapult/docker-stacks/tree/master/datacube-notebook/configuration/production-environment/storageos)
             - Ongoing:
                 - Testing of [DCAL applications](https://github.com/frontiersi/odc-sandbox-notebooks/tree/master/dcal) with Dask
-                    - Cloud masking working fine, as per [execution example](https://raw.githubusercontent.com/SatelliteApplicationsCatapult/docker-stacks/master/datacube-notebook/configuration/production-environment/storageos/screenshots/06_Dask_Cloud_Masking.png)
+                    - S3 bucket access available, both [public and key based](https://github.com/luigidifraia/docker-stacks/blob/master/datacube-notebook/docs/Deployment.md#aws-s3-access-from-dask-workers)
+                    - Cloud masking working, as per [execution example](https://raw.githubusercontent.com/SatelliteApplicationsCatapult/docker-stacks/master/datacube-notebook/configuration/production-environment/storageos/screenshots/06_Dask_Cloud_Masking.png)
                     - Unfortunately median calculation is not yet supported for dask arrays: *AttributeError: module 'dask.array' has no attribute 'nanmedian'*
             - Next steps: End-user validation of the setup
     * GA
