@@ -6,7 +6,7 @@
 * [x] Peter Wang (Data61)
 * [x] Rob Woodcock (CSIRO)
 * [ ] Syed Rizvi (AMA)
-* [ ] Tony Butzer (USGS)
+* [x] Tony Butzer (USGS)
 * [x] George Dyke (Symbios)
 
 ## Apologies
