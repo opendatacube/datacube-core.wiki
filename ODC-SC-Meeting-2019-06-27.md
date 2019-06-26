@@ -55,6 +55,7 @@ See [Google Drive document](https://docs.google.com/document/d/1mV-E12Uato183C_N
                 - Catapult internal environment setup blueprints shared [here](https://github.com/SatelliteApplicationsCatapult/docker-stacks/tree/master/datacube-notebook/configuration/production-environment/storageos)
             - Ongoing:
                 - Testing of DCAL applications with Dask: unfortunately median calculation is not yet supported for dask arrays
+            - Next steps: End-user validation of the environment
     * GA
         - DE Africa
             - Working with NASA and AMA to acquire initial data for DE Africa, including Landsat and ALOS
