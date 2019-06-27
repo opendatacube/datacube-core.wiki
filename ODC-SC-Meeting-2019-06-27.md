@@ -54,8 +54,8 @@ See [Google Drive document](https://docs.google.com/document/d/1mV-E12Uato183C_N
                 - [x] Simple setup: all Helm/kubectl YAML blueprints in one place on GitHub
                 - [x] Optionally offload computing to a distributed Dask cluster, part of the setup
             - Documentation:
-                - Setup material available [here](https://github.com/luigidifraia/docker-stacks)
-                - Deployment instructions [here](https://github.com/luigidifraia/docker-stacks/blob/master/datacube-notebook/docs/Deployment.md)
+                - Setup material available [here](https://github.com/luigidifraia/jupyterhub-platform-tutorials)
+                - Deployment instructions [here](https://github.com/luigidifraia/jupyterhub-platform-tutorials/blob/master/datacube/README.md)
             - Blueprints/architecture:
                 - Catapult internal environment setup blueprints shared [here](https://github.com/SatelliteApplicationsCatapult/docker-stacks/tree/master/datacube-notebook/configuration/production-environment/storageos)
             - Ongoing:
