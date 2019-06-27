@@ -105,8 +105,8 @@ See the [action tracking project](https://github.com/opendatacube/governance/pro
 * ~~[Close out 1.7 Release](https://github.com/opendatacube/datacube-core/projects/1)~~
 * ~~[Next ODC Conference structure](https://github.com/opendatacube/governance/projects/1#card-19785173)~~
 * [Architecture document](https://github.com/opendatacube/governance/projects/1#card-19785195)
-* [Licenses in ODC organisation on GitHub](https://github.com/opendatacube/governance/projects/1#card-19785166)
-* [PR template text in datacube-core](https://github.com/opendatacube/governance/projects/1#card-19785084)
+* ~~[Licenses in ODC organisation on GitHub](https://github.com/opendatacube/governance/projects/1#card-19785166)~~
+* ~~[PR template text in datacube-core](https://github.com/opendatacube/governance/projects/1#card-19785084)~~
 * ~~[Copyright licensing of code contributions](https://github.com/opendatacube/governance/projects/1#card-19785044)~~
 * ~~[CSIRO to merge develop branch in to their code](https://github.com/opendatacube/governance/projects/1#card-20415070)~~ -> datacube-core 0.7
 
@@ -114,5 +114,5 @@ See the [action tracking project](https://github.com/opendatacube/governance/pro
 * [Update EP002](https://github.com/opendatacube/governance/projects/1#card-23279065)
 * [Update EP001](https://github.com/opendatacube/governance/projects/1#card-23279024)
 * [Tidy Enhancement Proposals Wiki](https://github.com/opendatacube/governance/projects/1#card-23278964)
-* [Generic setup for k8s repo](https://github.com/opendatacube/governance/projects/1#card-23278932)
+* [Suggestion for Generic setup for k8s repo](https://github.com/opendatacube/governance/projects/1#card-23278932)
 * [Draft Code of Conduct](https://github.com/opendatacube/governance/projects/1#card-23278799)
