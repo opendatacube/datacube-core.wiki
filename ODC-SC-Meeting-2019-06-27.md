@@ -1,10 +1,10 @@
 # Attendees
-* [x] Andrew Cherry (Chair)
+* [x] Rob Woodcock, Chair (CSIRO)
+* [x] Andrew Cherry (AMA)
 * [x] Kirill Kouzoubov (GA)
 * [ ] Alex Leith (GA)
 * [x] Luigi Di Fraia (Catapult)
 * [x] Peter Wang (Data61)
-* [x] Rob Woodcock (CSIRO)
 * [ ] Syed Rizvi (AMA)
 * [x] Tony Butzer (USGS)
 * [x] George Dyke (Symbios)
