@@ -26,8 +26,9 @@ WIP: More details are required, I just made a start...
 ## Feedback
 18/7/2019 - @woodcockr
 Been working with a few users in a multi-database environment. Can confirm there is definitely a need for this but you can work around it using datacube environments. A few things to note:
-1. Product names tend to be unique and it is the default expectation that they should be. This could support the simple implementation discussed previously.
+1. Product names tend to be unique and it is the default expectation that they should be. This could support the simple implementation discussed previously (per ODC SC: No clashes in product names, no duplicates -> simple union of products into same cube)
 2. It is a little confusing and error prone to use datacube environments. Not overly so but suggests a small amount of effort to reduce the burden would be beneficial
+
 _Next step would be to take a look at what code changes might be required and see if it is worth the effort (noting 2)._
 
 ## Voting
