@@ -1,3 +1,8 @@
+To create an enhancement proposal:
+1. Create an _Issue_ in the appropriate project repository
+2. Create a Wiki page in this wiki using the template (below).
+3. Link 1 and 2 using a hyperlink.
+
 Please cut and paste from the template here: [Enhancement proposal template](odc-ep-xxxx).
 
 ## Design and Discussion
@@ -8,7 +13,7 @@ The following proposals are currently being set up and/or voted on.
 - [ODC-EP03 Replace the ODC Index and Internal Database API](ODC-EP-003---Replace-the-ODC-Index-and-Internal-Database-API)
 
 ## Active Proposals
-These proposals have been accepted, and now include a JIRA number to track their progress.
+These proposals have been accepted, and are now tracked in the respective project and issue(s).
 
 ## Completed Proposals
 These proposals have been completed, and have been made available in a public release.
