@@ -7,7 +7,7 @@ Brief paragraph on what the proposal is.
 ### State
 
 * [x] Under Discussion
-* [ ] In Progress
+* [x] In Progress
 * [ ] Completed
 * [ ] Rejected
 * [ ] Deferred
