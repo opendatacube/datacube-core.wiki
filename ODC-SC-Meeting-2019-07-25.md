@@ -36,7 +36,9 @@ See [Google Drive document TBA].
     * GA
         - TBA
     * USGS
-        - TBA
+        - USGS is focused on delivery data over Africa to prototype Collection 2 - Level 2
+        - GA will then index this data into an Open Data Cube and look at continental scale applications in the cloud
+        - Tony Butzer and Randy Sunne will be largely offline for Steering Council activities during this very large data load operation
     * AMA
         - TBA
     * FrontierSI
