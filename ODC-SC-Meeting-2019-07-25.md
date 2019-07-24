@@ -33,7 +33,12 @@ See [Google Doc](https://docs.google.com/document/d/1IbLl9KyyhbBxz670WXrAN-GQdAf
              - *One issue exists with holoviews* - holoviews is currently crashing the jupyter notebook kernel for unknown reasons. It's probably an issue with library versions but if anyone has a working ODC with holoview (or more specifically geoviews) running we'd a appreciate a look at your image build so we can compare the library and OS package versions. The O&A folks normally use Conda to manage this but ODC is using pip so its a little more convoluted to resolve.
           - CSIRO EASI EO k8s environment was updated to support multiple-instance types when scheduling SPOT nodes, significantly increasing the SPOT node availability. PR has been posted to dataube-k8s-eks.
     * Catapult
-        - TBA
+        - EO Team:
+            - Amendment of [WOFS (or equivalent), Land cover classification, Coastal change] algorithms to work in the ODC Sandbox for the CommonSensing project
+            - Amendment of [WOFS (or equivalent), Land cover classification, Coastal change] algorithms to work for Sentinel-2 and Sentinel-1 datasets
+        - Engineering Team:
+            - Set up of the Catapult's [PDS](https://public-eo-data.s3.eu-west-2.amazonaws.com/index.html) in the form of an AWS S3 bucket, currently public, but IP whitelisting required to access data in order to control costs
+            - Miscellaneous activities around the [standalone ODC instance](https://github.com/luigidifraia/datacube-notebook-bundled-binder) that can run on Binder [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/luigidifraia/datacube-notebook-bundled-binder/master?filepath=README.ipynb "Launch a luigidifraia/datacube-notebook-bundled container on mybinder.org")
     * GA
         - TBA
     * USGS
