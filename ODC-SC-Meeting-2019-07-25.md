@@ -8,6 +8,7 @@
 * [ ] Syed Rizvi (AMA)
 * [ ] Tony Butzer (USGS)
 * [ ] George Dyke (Symbios)
+* [ ] Chris Morgan (Frontiersi)
 
 ## Apologies
 * 
@@ -42,7 +43,8 @@ See [Google Drive document TBA].
     * AMA
         - TBA
     * FrontierSI
-        - TBA
+        - Working with AMA setting up ODC Cluster
+        - Working with GA on DEA sandbox
 * Other Business
     * TBA
 * Next Meeting and Close
