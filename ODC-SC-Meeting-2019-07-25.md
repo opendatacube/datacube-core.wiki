@@ -4,7 +4,7 @@
 * [x] Alex Leith (GA)
 * [ ] Luigi Di Fraia (Catapult)
 * [ ] Peter Wang (Data61)
-* [ ] Rob Woodcock (CSIRO)
+* [x] Rob Woodcock (CSIRO)
 * [ ] Syed Rizvi (AMA)
 * [ ] Tony Butzer (USGS)
 * [x] George Dyke (Symbios)
