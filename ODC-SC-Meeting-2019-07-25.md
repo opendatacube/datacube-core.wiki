@@ -52,6 +52,7 @@ See [Google Doc](https://docs.google.com/document/d/1IbLl9KyyhbBxz670WXrAN-GQdAf
     * FrontierSI
         - Working with AMA setting up ODC Cluster
         - Working with GA on DEA sandbox
+        - Working on learning portal for DEA
 * Other Business
     * TBA
 * Next Meeting and Close
