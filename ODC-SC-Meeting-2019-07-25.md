@@ -40,7 +40,9 @@ See [Google Doc](https://docs.google.com/document/d/1IbLl9KyyhbBxz670WXrAN-GQdAf
             - Set up of the Catapult's [PDS](https://public-eo-data.s3.eu-west-2.amazonaws.com/index.html) in the form of an AWS S3 bucket, currently public, but IP whitelisting required to access data in order to control costs
             - Miscellaneous activities around the [standalone ODC instance](https://github.com/luigidifraia/datacube-notebook-bundled-binder) that can run on Binder [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/luigidifraia/datacube-notebook-bundled-binder/master?filepath=README.ipynb "Launch a luigidifraia/datacube-notebook-bundled container on mybinder.org")
     * GA
-        - TBA
+        - Collection Upgrade for the Australian data is well underway with some test data available in the [DEA Sandbox](https://app.sandbox.dea.ga.gov.au)
+        - Digital Earth Africa work has begun, with data being prepared for a number of countries now and a water classifier is being run over this data, with web services and some example notebooks in the works.
+        - Planning still underway regarding ODC 2.0 and the changes this entails.
     * USGS
         - USGS is focused on delivery data over Africa to prototype Collection 2 - Level 2
         - GA will then index this data into an Open Data Cube and look at continental scale applications in the cloud
