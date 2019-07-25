@@ -31,6 +31,7 @@ See [Google Drive document TBA].
 * Enhancement Proposals
     * New Proposals
     * Committed Proposals
+* ODC V2.0
 * Other Business
 * Next Meeting and Close
     * Date
