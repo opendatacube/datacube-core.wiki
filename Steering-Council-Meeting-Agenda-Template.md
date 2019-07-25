@@ -34,6 +34,7 @@ See [Google Drive document](https://drive.google.com/drive/u/0/folders/0B9Nzvvsk
 * Enhancement Proposals
     * New Proposals
     * Committed Proposals
+* ODC V2.0
 * Other Business
 * Next Meeting and Close
     * Date
