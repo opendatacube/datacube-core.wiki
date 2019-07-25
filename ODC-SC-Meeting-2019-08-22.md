@@ -1,4 +1,3 @@
-```markdown
 # Attendees
 * [ ] Andrew Cherry (Chair)
 * [ ] David Gavin (GA)
@@ -45,4 +44,3 @@ See the [action tracking project](https://github.com/opendatacube/governance/pro
 
 # New Actions 
 * Example
-```
