@@ -21,6 +21,7 @@ See [Google Drive document TBA].
 # Agenda
 * Welcome
 * Previous Actions
+* Nomination for SC membership - Paul Haesler CSIRO (Nomination received from Alex Leith)
 * State of the Cube
     * CSIRO
     * Catapult
