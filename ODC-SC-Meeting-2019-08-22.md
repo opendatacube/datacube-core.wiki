@@ -34,6 +34,7 @@ See [Google Drive document TBA].
     * Committed Proposals
 * ODC V2.0
 * Other Business
+    * Can we delete [this PyCCD repo](https://github.com/opendatacube/aws-pyccd/issues/2)
 * Next Meeting and Close
     * Date
 
