@@ -35,6 +35,7 @@ See [Google Drive document TBA].
 * ODC V2.0
 * Other Business
     * Can we delete [this PyCCD repo](https://github.com/opendatacube/aws-pyccd/issues/2)
+    * Update [ODC SC GitHub List](https://github.com/orgs/opendatacube/teams/odc-steering-council/members)? Or remove?
 * Next Meeting and Close
     * Date
 
