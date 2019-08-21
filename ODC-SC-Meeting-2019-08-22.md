@@ -1,5 +1,5 @@
 # Attendees
-* [ ] Rob Woodcock (Chair)
+* [x] Rob Woodcock (Chair)
 * [ ] Luigi di Fraia (Catapult SA)
 * [ ] Federica Moscato (Catapult SA)
 * [ ] Peter Wang (CSIRO)
@@ -10,7 +10,7 @@
 * [ ] Syed Rizvi (AMA)
 * [ ] Andrew Cherry (AMA)
 * [ ] Chris Morgan (FrontierSI)
-* [ ] George Dyke (Symbios)
+* [x] George Dyke (Symbios)
 
 ## Apologies
 * Example
