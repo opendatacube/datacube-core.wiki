@@ -16,7 +16,7 @@
 * Example
 
 # Minutes
-See [Google Drive document TBA].
+See [Google Drive document](https://docs.google.com/document/d/1IN5npSzDOvLN25ADX_syIPaOMH0ofjSzb21Uu8tSeCA/edit).
 
 # Agenda
 * Welcome
