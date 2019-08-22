@@ -25,7 +25,7 @@ See [Google Doc](https://docs.google.com/document/d/1IbLl9KyyhbBxz670WXrAN-GQdAf
 * State of the Cube Highlights
     * CSIRO
         - All of the CSIRO staff have taken significant leave during this period so a smaller number of outcomes this month
-        - CSIRO Data pipelines (line ingester) and ODC/DEA indexing components have been successfully run on the CSIRO AWS EASI EO hub deployment:
+        - CSIRO Data pipelines (live ingester) and ODC/DEA indexing components have been successfully run on the CSIRO AWS EASI EO hub deployment:
              - DEA indexes had a dozen or so containers fail during indexing. No logs were returned, the pods just hung, with s3-find and some other processes just spinning small amounts of CPU time. The (vast majority) of other pods ran to completion successfully.
              - CSIRO data pipelines successfully ordered data from multiple global source archives and indexed/ingested into the CSIRO environment for small scale tests.
              - Next step: Scale up the CSIRO data pipelines robots in a manner similar to the DEA indexing approach (k8s jobs) and hopefully debug the DEA indexing issue
