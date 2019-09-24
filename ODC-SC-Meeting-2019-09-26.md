@@ -40,7 +40,10 @@ See [Google Drive document TBA].
     * Committed Proposals
 * ODC v2.0
 * Other Business
-    * ODC Hackathon in Canberra Feb 2020 (Alex)
+    * (Alex) Workshops and Meetings (proposed):
+        * Remote bug squash in December
+        * ODC Hackathon in Canberra Feb 2020
+        * Partners Forum are working on a user-focussed event in Africa mid 2020
 * Next Meeting and Close
     * Date
 
