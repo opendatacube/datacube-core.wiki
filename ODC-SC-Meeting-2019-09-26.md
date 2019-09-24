@@ -27,16 +27,20 @@ See [Google Drive document TBA].
     * CSIRO
     * Catapult
     * GA
+        * Digital Earth Africa work continues with continental data preparation
+        * We're running through our Australian collection upgrade, which includes changes to metadata structure
+        * Alex attended FOSS4G in Bucharest and has commenced the ODC as an OSGeo process
+        * We renamed `dea-proto` to `odc-tools`, which makes them more clearly reusable
     * USGS
     * AMA
     * FrontierSI
 * Enhancement Proposals
     * New Proposals
-       * (incoming) Ensemble models in ODC
+        * (incoming) Ensemble models in ODC
     * Committed Proposals
-* ODC V2.0
+* ODC v2.0
 * Other Business
-    * TBA
+    * ODC Hackathon in Canberra Feb 2020 (Alex)
 * Next Meeting and Close
     * Date
 
