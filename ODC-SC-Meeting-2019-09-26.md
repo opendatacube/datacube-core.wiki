@@ -6,7 +6,6 @@
 * [ ] Alex Leith (GA)
 * [ ] Randall Sunne (USGS)
 * [ ] Tony Butzer (USGS)
-* [ ] Syed Rizvi (AMA)
 * [ ] Andrew Cherry (AMA)
 * [ ] John Rattz (AMA) (For Syed)
 * [ ] Chris Morgan (FrontierSI)
@@ -14,6 +13,7 @@
 
 ## Apologies
 * Robert Woodcock (CSIRO)
+* Syed Rizvi (AMA)
 
 # Minutes
 See [Google Drive document](https://docs.google.com/document/d/1ZmHEdISf141wRs0DGf8886K7Lqk4lBFMiGfE_8J7RNQ/edit#).
