@@ -16,7 +16,7 @@
 * Robert Woodcock (CSIRO)
 
 # Minutes
-See [Google Drive document TBA].
+See [Google Drive document](https://docs.google.com/document/d/1ZmHEdISf141wRs0DGf8886K7Lqk4lBFMiGfE_8J7RNQ/edit#).
 
 # Agenda
 * Welcome
