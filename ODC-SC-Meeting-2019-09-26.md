@@ -38,6 +38,14 @@ See [Google Drive document](https://docs.google.com/document/d/1ZmHEdISf141wRs0D
         * We renamed `dea-proto` to `odc-tools`, which makes them more clearly reusable
     * USGS
     * AMA
+        * AMA is currently making great progress on the ODC Sandbox solution. The team had a group telecon on 9/24/2019. (a priority for the Nov'19 GEO Meeting in Canberra).
+        * The AMA team is working on the ODC connection with GEE (Google hosted datasets). We expect this to be completed in the next two weeks (a priority for the Nov'19 GEO Meeting in Canberra).
+        * The entire dataset of Africa for ALOS is currently being indexed (a priority for the Nov'19 GEO Meeting in Canberra).
+        * Several updates were made in the DCAL Jupyter notebooks.
+        * A new notebook was created (in collaboration with several ARDC users) called the Crop Phenology Algorithm Notebook for Africa Regional Data Cube (ARDC).
+        * AMA will be releasing updates to the CEOS-SEO source code (Jupyter notebook, UI, documentation, etc.) on Sept. 30th on the GitHub.com/ceos-seo. This will then be pushed to the ODC repository.
+        * AMA supported several ARDC training sessions in the month of August/Sept. where we provided AWS EC2 instance management support (powerful ARDC demo server for the User Interface usage). 
+        * The updates/review of the ODC architecture doc has been delayed due to several high-priory tasks related to the Nov'19 GEO Meeting in Canberra. We expect to complete the ODC Architecture Documentation by the end of the first week of Oct'19.
     * FrontierSI
 * Enhancement Proposals
     * New Proposals
