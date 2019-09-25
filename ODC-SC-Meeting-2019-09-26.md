@@ -45,6 +45,7 @@ See [Google Drive document](https://docs.google.com/document/d/1ZmHEdISf141wRs0D
         * A new notebook was created (in collaboration with several ARDC users) called the Crop Phenology Algorithm Notebook for Africa Regional Data Cube (ARDC).
         * AMA will be releasing updates to the CEOS-SEO source code (Jupyter notebook, UI, documentation, etc.) on Sept. 30th on the GitHub.com/ceos-seo. This will then be pushed to the ODC repository.
         * AMA supported several ARDC training sessions in the month of August/Sept. where we provided AWS EC2 instance management support (powerful ARDC demo server for the User Interface usage). 
+        * AMA team will be presenting two papers related to ODC (machine learning & interoperability related) at the Pecora-21 conference in Baltimore in the second week of October.
         * The updates/review of the ODC architecture doc has been delayed due to several high-priory tasks related to the Nov'19 GEO Meeting in Canberra. We expect to complete the ODC Architecture Documentation by the end of the first week of Oct'19.
     * FrontierSI
 * Enhancement Proposals
