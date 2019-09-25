@@ -7,7 +7,7 @@
 * [ ] Randall Sunne (USGS)
 * [ ] Tony Butzer (USGS)
 * [ ] Andrew Cherry (AMA)
-* [*] John Rattz (AMA) (For Syed)
+* [ ] John Rattz (AMA) (For Syed)
 * [ ] Chris Morgan (FrontierSI)
 * [ ] George Dyke (Symbios) (Acting Chair)
 
