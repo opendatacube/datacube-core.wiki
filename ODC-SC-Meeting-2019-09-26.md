@@ -1,5 +1,4 @@
 # Attendees
-* [ ] Rob Woodcock (Chair)
 * [ ] Luigi di Fraia (Catapult SA)
 * [ ] Federica Moscato (Catapult SA)
 * [ ] Peter Wang (CSIRO)
@@ -11,10 +10,10 @@
 * [ ] Andrew Cherry (AMA)
 * [ ] John Rattz (AMA) (For Syed)
 * [ ] Chris Morgan (FrontierSI)
-* [ ] George Dyke (Symbios)
+* [ ] George Dyke (Symbios) (Acting Chair)
 
 ## Apologies
-* Example
+* Robert Woodcock (CSIRO)
 
 # Minutes
 See [Google Drive document TBA].
@@ -22,9 +21,13 @@ See [Google Drive document TBA].
 # Agenda
 * Welcome
 * Previous Actions
-* Nomination for SC membership - Paul Haesler CSIRO (Nomination received from Alex Leith)
 * State of the Cube
     * CSIRO
+       * GEOGLAM data and datacube-wms service have deployed to the EASI Hub k8s cluster for the Australia Region.
+       * AWS Well Architected review to be conducted next month
+       * Preparing for GEO Week industry track exhibition
+       * CEOS WGISS action on interoperability between Datacubes from ESA, NASA and CSIRO underway. Initial discussions end goal is to determine if achieving algorithm portability between the data cubes is appropriate. Also considering interoperability at data, API and services (OGC) levels since all three have a bearing on the type of interoperability and its scalability.
+       * beginning full scale runs of data pipelines automation this month (Peter W to add details).
     * Catapult
     * GA
         * Digital Earth Africa work continues with continental data preparation
@@ -36,9 +39,15 @@ See [Google Drive document TBA].
     * FrontierSI
 * Enhancement Proposals
     * New Proposals
-        * (incoming) Ensemble models in ODC
+        * (incoming) Ensemble models in ODC - proposal still pending from proponents.
     * Committed Proposals
-* ODC v2.0
+* ODC v1.x and v2.0
+    * We have enough updates to warrant a 1.x release
+        * timing of release push and coordinator role?
+        * Sync with k8s release?
+    * ODC V2.0
+        * organisations willing to commit collaborating resources and when?
+        * CSIRO - willing to commit starting late January based on current and projected commitments and needs
 * Other Business
     * (Alex) Workshops and Meetings (proposed):
         * Remote bug squash in December
