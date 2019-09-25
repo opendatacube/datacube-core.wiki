@@ -27,7 +27,9 @@ See [Google Drive document](https://docs.google.com/document/d/1ZmHEdISf141wRs0D
        * AWS Well Architected review to be conducted next month
        * Preparing for GEO Week industry track exhibition
        * CEOS WGISS action on interoperability between Datacubes from ESA, NASA and CSIRO underway. Initial discussions end goal is to determine if achieving algorithm portability between the data cubes is appropriate. Also considering interoperability at data, API and services (OGC) levels since all three have a bearing on the type of interoperability and its scalability.
-       * beginning full scale runs of data pipelines automation this month (Peter W to add details).
+       * Beginning full scale trial runs of data pipelines automation this month.
+         * LS8 SR/L1, MOD13Q1.006, S1 GRD/SLC Snap and S2 L1C/L2A run for ACT 2019
+         * LS8 SR/L1, MOD13Q1.006, S1 GRD/SLC Snap for Australia 2019
     * Catapult
     * GA
         * Digital Earth Africa work continues with continental data preparation
