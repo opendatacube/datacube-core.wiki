@@ -32,6 +32,7 @@ See [Google Drive document TBA].
 * Enhancement Proposals
     * New Proposals
     * Committed Proposals
+    * Wiki(https://github.com/opendatacube/datacube-core/wiki/enhancement-proposals)
 * ODC v2.0
 * Update on Bug Squash, proposed Hack (Alex)
 * Other Business
