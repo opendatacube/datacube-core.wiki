@@ -31,7 +31,6 @@ See [Google Drive document TBA].
     * FrontierSI
 * Enhancement Proposals
     * New Proposals
-        * (incoming) Ensemble models in ODC - proposal still pending from proponents.
     * Committed Proposals
 * ODC v2.0
 * Update on Bug Squash, proposed Hack (Alex)
