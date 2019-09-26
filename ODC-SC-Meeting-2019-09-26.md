@@ -1,15 +1,16 @@
 # Attendees
 * [ ] Luigi di Fraia (Catapult SA)
 * [ ] Federica Moscato (Catapult SA)
-* [ ] Peter Wang (CSIRO)
-* [ ] Kirill Kouzoubov (GA)
-* [ ] Alex Leith (GA)
+* [X] Peter Wang (CSIRO)
+* [X] Paul Haesler (CSIRO)
+* [X] Kirill Kouzoubov (GA)
+* [X] Alex Leith (GA)
 * [ ] Randall Sunne (USGS)
-* [ ] Tony Butzer (USGS)
-* [ ] Andrew Cherry (AMA)
-* [ ] John Rattz (AMA) (For Syed)
+* [X] Tony Butzer (USGS)
+* [X] Andrew Cherry (AMA)
+* [X] John Rattz (AMA) (For Syed)
 * [ ] Chris Morgan (FrontierSI)
-* [ ] George Dyke (Symbios) (Acting Chair)
+* [X] George Dyke (Symbios) (Acting Chair)
 
 ## Apologies
 * Robert Woodcock (CSIRO)
