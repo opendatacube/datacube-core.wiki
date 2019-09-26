@@ -38,6 +38,12 @@ See [Google Drive document](https://docs.google.com/document/d/1ZmHEdISf141wRs0D
         * Alex attended FOSS4G in Bucharest and has commenced the ODC as an OSGeo process
         * We renamed `dea-proto` to `odc-tools`, which makes them more clearly reusable
     * USGS
+        * Completed processing of landsat 8 Data for all of Africa (2013-2019).
+        * Provided data and expertise for Jono’s Geo Summit.
+        * Joined the ESIP working group to evangelize Pangeo Architectures.
+        * Participating in the USGS/Flagstaff Pangeo based machine learning hackathon.
+        * Completed the infrastructure setup for an EROS Jupyter 101 Lunch and Learn.
+        * Exploring opportunities with STAC for ease of use and ease of indexing.
     * AMA
         * AMA is currently making great progress on the ODC Sandbox solution. The team had a group telecon on 9/24/2019. (a priority for the Nov'19 GEO Meeting in Canberra).
         * The AMA team is working on the ODC connection with GEE (Google hosted datasets). We expect this to be completed in the next two weeks (a priority for the Nov'19 GEO Meeting in Canberra).
