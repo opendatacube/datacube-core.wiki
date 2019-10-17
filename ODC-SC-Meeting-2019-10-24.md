@@ -39,6 +39,7 @@ See [Google Drive document](https://docs.google.com/document/d/1IbNFcew4a7SgldZi
     * v2.0
 * Update on Bug Squash, proposed Hack (Alex)
 * Other Business
+    * ODC SC List updates ([action](https://github.com/opendatacube/governance/projects/1#card-25531345), [list](https://github.com/orgs/opendatacube/teams/odc-steering-council/members))
 * Next Meeting and Close
     * Date
 
