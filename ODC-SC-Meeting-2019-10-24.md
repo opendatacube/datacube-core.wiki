@@ -38,6 +38,10 @@ See [Google Drive document](https://docs.google.com/document/d/1IbNFcew4a7SgldZi
     * GA
     * USGS
     * AMA
+       * ODC Sandbox for the GEO Meeting (ready to be delployed)
+       * New notebooks/updates to DCAL with several case studies for demos during the GEO Meeting week (on-going)
+       * ODC connection with the GEE datasets (on-going)
+       * Africa ALOS data preparation/indexing (validating) 
     * FrontierSI
 * Enhancement Proposals
     * New Proposals
