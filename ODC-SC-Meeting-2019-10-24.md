@@ -24,6 +24,11 @@ See [Google Drive document](https://docs.google.com/document/d/1IbNFcew4a7SgldZi
 * Previous Actions
 * State of the Cube
     * CSIRO
+      * CSIRO data-pipelines (live ingester):
+        * Plans to support DESIS, GEDI, Sentinel-5P and if time permits, PRISMA & NovaSAR
+        * Support for SNAP processing to create S1 ARD
+        * Resume from failure operation.
+        * Parallel downloads via Http range gets.
     * Catapult
     * GA
     * USGS
