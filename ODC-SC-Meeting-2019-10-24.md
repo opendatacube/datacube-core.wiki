@@ -30,6 +30,11 @@ See [Google Drive document](https://docs.google.com/document/d/1IbNFcew4a7SgldZi
         * Resume from failure operation.
         * Parallel downloads via Http range gets.
     * Catapult
+      * Application development for sustainable development and climate resilience in the Pacific Islands
+      * On-premise/non-AWS S3 storage testing:
+        * Data indexing (done)
+        * Testing of dc.load (in progress) 
+        * Testing of access from Dask workers (pending)
     * GA
     * USGS
     * AMA
