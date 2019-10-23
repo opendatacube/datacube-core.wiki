@@ -36,6 +36,10 @@ See [Google Drive document](https://docs.google.com/document/d/1IbNFcew4a7SgldZi
         * Testing of dc.load (in progress) 
         * Testing of access from Dask workers (pending)
     * GA
+        * Loads of work on Digital Earth Africa
+        * Some work continuing on GA's Collection Upgrade
+        * Delayed focus on ODC 2.0, hoping to start in earnest in December
+        * Some interesting collaboration hoping to support getting Sentinel data COGged
     * USGS
     * AMA
        * ODC Sandbox for the GEO Meeting (ready to be delployed)
