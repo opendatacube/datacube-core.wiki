@@ -37,6 +37,10 @@ See [Google Drive document](https://docs.google.com/document/d/1IbNFcew4a7SgldZi
         * Testing of access from Dask workers (pending)
     * GA
         * Loads of work on Digital Earth Africa
+            * Landsat 8 from USGS Collection 2 processed
+            * WOfS generated from L8 C2
+            * WOfS summary created from WOfS
+            * ALOS downloaded processed, probably all finished today
         * Some work continuing on GA's Collection Upgrade
         * Delayed focus on ODC 2.0, hoping to start in earnest in December
         * Some interesting collaboration hoping to support getting Sentinel data COGged
