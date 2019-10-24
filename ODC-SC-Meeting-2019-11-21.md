@@ -17,7 +17,7 @@
 ## Apologies
 
 # Minutes
-See [Google Drive document](https://docs.google.com/document/d/1IbNFcew4a7SgldZi3KdagNNCvZuaXr5eh1qDZJupiJQ/edit#heading=h.xjui43qbmdus).
+See [Google Drive document TBA].
 
 # Agenda
 * Welcome
