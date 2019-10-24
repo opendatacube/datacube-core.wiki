@@ -1,0 +1,46 @@
+# Attendees
+* [ ] Luigi di Fraia (Catapult SA)
+* [ ] Federica Moscato (Catapult SA)
+* [ ] Robert Woodcock (CSIRO)
+* [ ] Syed Rizvi (AMA)
+* [ ] Peter Wang (CSIRO)
+* [ ] Paul Haesler (CSIRO)
+* [ ] Kirill Kouzoubov (GA)
+* [ ] Alex Leith (GA)
+* [ ] Randall Sunne (USGS)
+* [ ] Tony Butzer (USGS)
+* [ ] Andrew Cherry (AMA)
+* [ ] John Rattz (AMA) (For Syed)
+* [ ] Chris Morgan (FrontierSI)
+* [ ] George Dyke (Symbios)
+
+## Apologies
+
+# Minutes
+See [Google Drive document](https://docs.google.com/document/d/1IbNFcew4a7SgldZi3KdagNNCvZuaXr5eh1qDZJupiJQ/edit#heading=h.xjui43qbmdus).
+
+# Agenda
+* Welcome
+* Previous Actions
+* State of the Cube
+    * CSIRO
+    * Catapult
+    * GA
+    * USGS
+    * AMA
+    * FrontierSI
+* Enhancement Proposals
+    * New Proposals
+    * Committed Proposals
+    * [Enhancement Wiki](https://github.com/opendatacube/datacube-core/wiki/enhancement-proposals)
+* ODC Versions
+    * v1.8
+    * v2.0
+* Update on Bug Squash, Hack (Alex)
+* Other Business
+    * ODC SC List updates ([action](https://github.com/opendatacube/governance/projects/1#card-25531345), [list](https://github.com/orgs/opendatacube/teams/odc-steering-council/members)) (George)
+* Next Meeting and Close
+    * Date
+
+# Actions
+See the [action tracking project](https://github.com/opendatacube/governance/projects/1).
