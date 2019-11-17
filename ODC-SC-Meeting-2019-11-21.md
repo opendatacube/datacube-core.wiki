@@ -15,6 +15,7 @@
 * [ ] George Dyke (Symbios)
 
 ## Apologies
+* Peter Wang (CSIRO)
 
 # Minutes
 See [Google Drive document TBA].
