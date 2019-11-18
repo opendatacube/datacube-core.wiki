@@ -18,7 +18,7 @@
 * Peter Wang (CSIRO)
 
 # Minutes
-See [Google Drive document TBA].
+See [Google Drive document](https://docs.google.com/document/d/1wsBxjjKfiQsFL7IjrHw78lJlS-42Tb-c60Bq04hT2j4/edit#heading=h.xjui43qbmdus).
 
 # Agenda
 * Welcome
