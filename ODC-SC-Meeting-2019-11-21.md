@@ -27,6 +27,9 @@ See [Google Drive document](https://docs.google.com/document/d/1wsBxjjKfiQsFL7Ij
     * CSIRO
       * CSIRO data-pipelines (live ingester):
         * Moving to real time operation with automation to come.
+      * CSIRO EASI CI/CD (with AMA)
+        * Trial of Jenkins X - aborted very early. Inconsistent and unclear documentation. To early days for serious use (both Tekton Pipelines and Jenkins X in Beta).
+        * Moving to CSIRO Corporate IT blessed (and funded) Cloud and CI/CD regime. Moving repos to Azure DevOps and Terraform processes to Terraform Cloud. CD environment - Either Weave Flux of Argo CD inconsideration but it turns out they are being merged into a single product Argo Flux but to early to use. CSIRO is investigating Argo Workflows and Events for the data-pipelines and other work so will give Argo CD a try (GA already uses Flux). A bit of experience with both might be handy for ODC down the track when Argo Flux comes out.
     * Catapult
     * GA
     * USGS
