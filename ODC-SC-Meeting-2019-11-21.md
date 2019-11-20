@@ -10,7 +10,7 @@
 * [X] Tony Butzer (USGS)
 * [ ] Andrew Cherry (AMA)
 * [ ] John Rattz (AMA) (For Syed)
-* [ ] Chris Morgan (FrontierSI)
+* [X] Chris Morgan (FrontierSI)
 * [X] George Dyke (Symbios)
 
 ## Apologies
