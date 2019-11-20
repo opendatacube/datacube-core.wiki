@@ -25,6 +25,8 @@ See [Google Drive document](https://docs.google.com/document/d/1wsBxjjKfiQsFL7Ij
 * Previous Actions
 * State of the Cube
     * CSIRO
+      * CSIRO data-pipelines (live ingester):
+        * Moving to real time operation with automation to come.
     * Catapult
     * GA
     * USGS
