@@ -1,21 +1,20 @@
 # Attendees
-* [ ] Andrew Cherry (Chair)
-* [ ] David Gavin (GA)
-* [ ] Damien Ayers (GA)
-* [ ] Kirill Kouzoubov (GA)
-* [ ] Luigi Di Fraia (Catapult)
-* [ ] Federica Moscato (Catapult)
-* [ ] Peter Wang (Data61)
-* [ ] Rob Woodcock (CSIRO)
-* [ ] Matt Paget (CSIRO)
+* [ ] Luigi di Fraia (Catapult SA)
+* [ ] Federica Moscato (Catapult SA)
+* [ ] Robert Woodcock (CSIRO)
 * [ ] Syed Rizvi (AMA)
+* [ ] Paul Haesler (CSIRO)
+* [ ] Kirill Kouzoubov (GA)
+* [ ] Alex Leith (GA)
 * [ ] Randall Sunne (USGS)
 * [ ] Tony Butzer (USGS)
-* [ ] Alex Leith (FrontierSI)
+* [ ] Andrew Cherry (AMA)
+* [ ] John Rattz (AMA) (For Syed)
+* [ ] Chris Morgan (FrontierSI)
+* [ ] Peter Wang (Data61)
 * [ ] George Dyke (Symbios)
 
 ## Apologies
-* Example
 
 # Minutes
 See [Google Drive document](https://drive.google.com/drive/u/0/folders/0B9NzvvskZQD5eTVrbTA3czBnN0k).
@@ -33,10 +32,12 @@ See [Google Drive document](https://drive.google.com/drive/u/0/folders/0B9Nzvvsk
 * Enhancement Proposals
     * New Proposals
     * Committed Proposals
-* ODC V2.0
+* ODC V1.8 and V2.0
+* Hack-a-thon
+    * 24-28 February 2020
 * Other Business
 * Next Meeting and Close
-    * Date
+    * TBA
 
 # Actions
 See the [action tracking project](https://github.com/opendatacube/governance/projects/1).
