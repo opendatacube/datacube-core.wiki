@@ -40,6 +40,10 @@ See [Google Drive document](https://docs.google.com/document/d/1BEDrCzBVBIaSuB1I
         * We're working with Element 84 on converting Sentinel-2 data over Africa to COGs with STAC in us-west-2
         * We continue to work with `datacube-alchemist`, which is a scene-to-scene WOfS and FC processor (but can be used for more algorithms). Current focus is doing Sentinel-2 data in Australia on AWS.
         * And we're transitioning super computers, migrating processes to the new one called Gadi.
+        * Test infrastructure is now fully containerised (`./check-code.sh --with-docker` will run all the tests on dev machine with only dev machine requirement being -- "docker is installed and user has permissions to run it")
+        * Using Github Actions instead of TravisCI for continuous intergation testing, typical CI tests time is down to around 5 minutes (15-20 was common previously)
+        * Improvements for dockerized workflows: datacube can be configured via single environment variable now, no need to write out config files via entry point or other orchestration means.
+
     * USGS
     * AMA
          * Open source release of updated UI, and several new notebooks.
