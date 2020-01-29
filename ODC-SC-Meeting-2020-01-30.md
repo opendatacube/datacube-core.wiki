@@ -24,6 +24,9 @@ See [Google Drive document](https://docs.google.com/document/d/1BEDrCzBVBIaSuB1I
 * Previous Actions
 * State of the Cube
     * CSIRO
+        * Continuing work on CSIRO data-pipelines (live ingester):
+          * Generic prepare scripts.
+          * Testing real time operation.
     * Catapult
     * GA
         * Alex Leith attended the [Radiant Earth ML Workshop](https://radiantearthnasa2020.sched.com/) and had a discussion with some folks from Pangeo there. Alex would like to develop a dynamic STAC API off the ODC database, so that we can integrate in a light way with the Pangeo stack.
