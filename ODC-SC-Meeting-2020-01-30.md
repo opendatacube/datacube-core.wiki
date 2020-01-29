@@ -42,6 +42,7 @@ See [Google Drive document](https://docs.google.com/document/d/1BEDrCzBVBIaSuB1I
         * And we're transitioning super computers, migrating processes to the new one called Gadi.
     * USGS
     * AMA
+         * Open source release of updated UI, and several new notebooks.
          * Working to download LS7 & LS8 2018-2019 data for the 5 ARDC countries.
          * Working to deploy a light-weight ODC Sandbox with demo notebooks.
          * Working on creating a connection between Google Earth Engine and Open Data Cube.
