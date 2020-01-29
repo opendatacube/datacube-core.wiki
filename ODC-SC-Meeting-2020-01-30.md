@@ -10,7 +10,6 @@
 * [ ] Randall Sunne (USGS)
 * [ ] Tony Butzer (USGS)
 * [x] Andrew Cherry (AMA)
-* [ ] John Rattz (AMA) (For Syed)
 * [ ] Chris Morgan (FrontierSI)
 * [x] Peter Wang (Data61)
 * [x] George Dyke (Symbios)
