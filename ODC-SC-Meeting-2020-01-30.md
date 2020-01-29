@@ -6,6 +6,7 @@
 * [x] Paul Haesler (CSIRO)
 * [x] Kirill Kouzoubov (GA)
 * [x] Alex Leith (GA)
+* [x] David Gavin (GA)
 * [ ] Randall Sunne (USGS)
 * [ ] Tony Butzer (USGS)
 * [x] Andrew Cherry (AMA)
