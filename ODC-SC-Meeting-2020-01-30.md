@@ -10,6 +10,7 @@
 * [ ] Randall Sunne (USGS)
 * [ ] Tony Butzer (USGS)
 * [x] Andrew Cherry (AMA)
+* [ ] John Rattz (AMA) (For Syed)
 * [ ] Chris Morgan (FrontierSI)
 * [x] Peter Wang (Data61)
 * [x] George Dyke (Symbios)
@@ -26,7 +27,13 @@ See [Google Drive document](https://docs.google.com/document/d/1BEDrCzBVBIaSuB1I
     * CSIRO
         * Continuing work on CSIRO data-pipelines (live ingester):
           * Generic prepare scripts.
+            * Loads all product definitions into memory.
+            * Auto matches a source dataset to a product definition and picks the one with the highest score.
+            * User mostly needs to provide metadata extraction for the dataset.
           * Testing real time operation on a single node before deploying to EASI.
+            * Subscription based and launches a series of daily orders.
+            * Decouples ordering from download/processing.
+            * Historical catch up, then switch to real time.
     * Catapult
         * Continuing work on [ARD processing workflows](https://github.com/SatelliteApplicationsCatapult/ard-workflows):
           * [x] Landsat 5-8
@@ -46,13 +53,13 @@ See [Google Drive document](https://docs.google.com/document/d/1BEDrCzBVBIaSuB1I
 
     * USGS
     * AMA
-         * Jan. 2020 Open source release of updated CEOS ODC UI, and several new notebooks - DCAL, UN-SDG related.
+         * Open source release of updated UI, and several new notebooks.
          * Working to download LS7 & LS8 2018-2019 data for the 5 ARDC countries.
          * Working to deploy a light-weight ODC Sandbox with demo notebooks.
          * Working on creating a connection between Google Earth Engine and Open Data Cube.
          * Providing support to ARDC training with AWS infra. and up-to-date UN SDG notebooks.
          * Working to move ARDC from ingested data to indexed data.
-         * Working with other countries desiring to use ODC, e.g., Peru, El Salvador, Honduras, etc.
+         * Working with other countries wanting to use ODC, e.g., Peru, El Salvador, etc.
          * Other projects - California Cube, Virginia Cube, etc.
     * FrontierSI
 * Enhancement Proposals
