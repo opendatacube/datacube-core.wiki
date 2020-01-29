@@ -26,7 +26,7 @@ See [Google Drive document](https://docs.google.com/document/d/1BEDrCzBVBIaSuB1I
     * CSIRO
         * Continuing work on CSIRO data-pipelines (live ingester):
           * Generic prepare scripts.
-          * Testing real time operation.
+          * Testing real time operation on a single node before deploying to EASI.
     * Catapult
         * Continuing work on [ARD processing workflows](https://github.com/SatelliteApplicationsCatapult/ard-workflows):
           * [x] Landsat 5-8
