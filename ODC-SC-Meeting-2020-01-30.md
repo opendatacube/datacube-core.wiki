@@ -26,6 +26,11 @@ See [Google Drive document](https://docs.google.com/document/d/1BEDrCzBVBIaSuB1I
     * CSIRO
     * Catapult
     * GA
+        * Alex Leith attended the [Radiant Earth ML Workshop](https://radiantearthnasa2020.sched.com/) and had a discussion with some folks from Pangeo there. Alex would like to develop a dynamic STAC API off the ODC database, so that we can integrate in a light way with the Pangeo stack.
+        * Work is underway preparing data for the ODC Hackathon over Ghana. It will be Sentinel-1, Sentinel-2 and Landsat collection 1.
+        * We're working with Element 84 on converting Sentinel-2 data over Africa to COGs with STAC in us-west-2
+        * We continue to work with `datacube-alchemist`, which is a scene-to-scene WOfS and FC processor (but can be used for more algorithms). Current focus is doing Sentinel-2 data in Australia on AWS.
+        * And we're transitioning super computers, migrating processes to the new one called Gadi.
     * USGS
     * AMA
     * FrontierSI
