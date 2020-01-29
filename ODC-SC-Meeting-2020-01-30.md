@@ -42,6 +42,13 @@ See [Google Drive document](https://docs.google.com/document/d/1BEDrCzBVBIaSuB1I
         * And we're transitioning super computers, migrating processes to the new one called Gadi.
     * USGS
     * AMA
+         * Working to download LS7 & LS8 2018-2019 data for the 5 ARDC countries.
+         * Working to deploy a light-weight ODC Sandbox with demo notebooks.
+         * Working on creating a connection between Google Earth Engine and Open Data Cube.
+         * Providing support to ARDC training with AWS infra. and up-to-date UN SDG notebooks.
+         * Working to move ARDC from ingested data to indexed data.
+         * Working with other countries wanting to use ODC, e.g., Peru, El Salvador, etc.
+         * Other projects - California Cube, Virginia Cube, etc.
     * FrontierSI
 * Enhancement Proposals
     * New Proposals
