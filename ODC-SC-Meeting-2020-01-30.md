@@ -28,6 +28,12 @@ See [Google Drive document](https://docs.google.com/document/d/1BEDrCzBVBIaSuB1I
           * Generic prepare scripts.
           * Testing real time operation.
     * Catapult
+        * Continuing work on [ARD processing workflows](https://github.com/SatelliteApplicationsCatapult/ard-workflows):
+          * [x] Landsat 5-8
+          * [x] Sentinel-2
+          * [ ] Sentinel-1 (including complications around the anti-meridian over Fiji)
+        * Continuing work on [CommonSensing Notebooks](https://github.com/SatelliteApplicationsCatapult/odc-hub).
+        * Working on approaches to leverage our Dask cluster in the above mentioned Notebooks.
     * GA
         * Alex Leith attended the [Radiant Earth ML Workshop](https://radiantearthnasa2020.sched.com/) and had a discussion with some folks from Pangeo there. Alex would like to develop a dynamic STAC API off the ODC database, so that we can integrate in a light way with the Pangeo stack.
         * Work is underway preparing data for the ODC Hackathon over Ghana. It will be Sentinel-1, Sentinel-2 and Landsat collection 1.
