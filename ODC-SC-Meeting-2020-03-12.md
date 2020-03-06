@@ -36,6 +36,7 @@ See [Google Drive document] (TBA).
 * ODC V1.8 and V2.0
 * Hack-a-thon Outcomes
 * Other Business
+    * FrontierSI SC membership (Alex Leith / Kirill Kouzoubov)
 * Next Meeting and Close
     * TBA
 
