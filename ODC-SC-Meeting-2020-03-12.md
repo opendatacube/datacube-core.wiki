@@ -1,6 +1,6 @@
 # Attendees
-* [ ] Luigi di Fraia (Catapult SA)
-* [ ] Federica Moscato (Catapult SA)
+* [ ] Luigi di Fraia (SA Catapult)
+* [ ] Federica Moscato (SA Catapult)
 * [ ] Robert Woodcock (CSIRO)
 * [ ] Syed Rizvi (AMA)
 * [ ] Paul Haesler (CSIRO)
@@ -26,6 +26,9 @@ See [Google Drive document](https://docs.google.com/document/d/1DCT3A95AOD6KZzCq
 * State of the Cube
     * CSIRO       
     * Catapult
+        * Dealing with issues around the anti-meridian as reported [here](https://github.com/opendatacube/datacube-core/issues/886) and [here](https://github.com/opendatacube/odc-tools/issues/17)
+        * Continuing [Common Sensing](https://sa.catapult.org.uk/south-coast/case-study/common-sensing-using-satellite-imagery-to-tackle-climate-change-and-natural-disasters/) ODC product development [here](https://github.com/SatelliteApplicationsCatapult/odc-hub)
+        * Published routine product generation application stack [here](https://github.com/SatelliteApplicationsCatapult/odc-product-docker-images)
     * GA
     * USGS
     * AMA
