@@ -13,7 +13,7 @@
 * [ ] John Rattz (AMA) (For Syed)
 * [ ] Chris Morgan (FrontierSI)
 * [ ] Peter Wang (Data61)
-* [ ] George Dyke (Symbios)
+* [x] George Dyke (Symbios)
 
 ## Apologies
 
