@@ -25,6 +25,9 @@ See [Google Drive document](https://docs.google.com/document/d/1DCT3A95AOD6KZzCq
 * Previous Actions
 * State of the Cube
     * CSIRO       
+        * Continuing work on CSIRO data-pipelines (live ingester): 
+          * Real time operation functional.
+          * Starting to deploy to EASI.
     * Catapult
         * Dealing with issues around the anti-meridian as reported [here](https://github.com/opendatacube/datacube-core/issues/886) and [here](https://github.com/opendatacube/odc-tools/issues/17)
         * Continuing [Common Sensing](https://sa.catapult.org.uk/south-coast/case-study/common-sensing-using-satellite-imagery-to-tackle-climate-change-and-natural-disasters/) ODC product development [here](https://github.com/SatelliteApplicationsCatapult/odc-hub)
