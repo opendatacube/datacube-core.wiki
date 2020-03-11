@@ -25,7 +25,7 @@ See [Google Drive document](https://docs.google.com/document/d/1DCT3A95AOD6KZzCq
 * Previous Actions
 * State of the Cube
     * CSIRO       
-        * Continuing work on CSIRO data-pipelines (live ingester): 
+        * Continuing work on CSIRO data-pipelines: 
           * Real time operation functional.
           * Starting to deploy to EASI.
     * Catapult
