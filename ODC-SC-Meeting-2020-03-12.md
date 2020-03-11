@@ -1,21 +1,21 @@
 # Attendees
 * [ ] Luigi di Fraia (SA Catapult)
 * [ ] Federica Moscato (SA Catapult)
-* [ ] Robert Woodcock (CSIRO)
+* [x] Robert Woodcock (CSIRO)
 * [ ] Syed Rizvi (AMA)
-* [ ] Paul Haesler (CSIRO)
-* [ ] Kirill Kouzoubov (GA)
-* [ ] Alex Leith (GA)
-* [ ] David Gavin (GA)
+* [x] Paul Haesler (CSIRO)
+* [x] Kirill Kouzoubov (GA)
+* [x] David Gavin (GA)
+* [x] Andrew Hicks (GA)
 * [ ] Randall Sunne (USGS)
-* [ ] Tony Butzer (USGS)
-* [ ] Andrew Cherry (AMA)
-* [ ] John Rattz (AMA) (For Syed)
-* [ ] Chris Morgan (FrontierSI)
-* [ ] Peter Wang (Data61)
+* [x] Tony Butzer (USGS)
+* [x] Andrew Cherry (AMA)
+* [x] Chris Morgan (FrontierSI)
+* [x] Peter Wang (Data61)
 * [x] George Dyke (Symbios)
 
 ## Apologies
+* Alex Leith (GA)
 
 # Minutes
 See [Google Drive document](https://docs.google.com/document/d/1DCT3A95AOD6KZzCqLNNRFr1dlktFV0RBxY4qYr2CuTo/edit#).
