@@ -7,7 +7,6 @@
 * [ ] Kirill Kouzoubov (GA)
 * [ ] David Gavin (GA)
 * [ ] Andrew Hicks (GA)
-* [ ] Alex Leith (GA)
 * [ ] Randall Sunne (USGS)
 * [ ] Andrew Cherry (AMA)
 * [ ] Chris Morgan (FrontierSI)
@@ -15,6 +14,7 @@
 * [ ] George Dyke (Symbios)
 
 ## Apologies
+* Alex Leith (GA)
 * Tony Butzer (USGS)
 
 # Minutes
