@@ -9,14 +9,13 @@
 * [ ] Andrew Hicks (GA)
 * [ ] Alex Leith (GA)
 * [ ] Randall Sunne (USGS)
-* [ ] Tony Butzer (USGS)
 * [ ] Andrew Cherry (AMA)
 * [ ] Chris Morgan (FrontierSI)
 * [ ] Peter Wang (Data61)
 * [ ] George Dyke (Symbios)
 
 ## Apologies
-
+* Tony Butzer (USGS)
 
 # Minutes
 See [Google Drive document] TBA.
