@@ -12,7 +12,7 @@
 * [x] Chris Morgan (FrontierSI)
 * [x] Caitlin Adams (FrontierSI)
 * [x] Peter Wang (Data61)
-* [x] George Dyke (Symbios)
+- [x] George Dyke (Symbios)
 
 ## Apologies
 * Alex Leith (GA)
