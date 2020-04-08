@@ -18,7 +18,7 @@
 * Tony Butzer (USGS)
 
 # Minutes
-See [Google Drive document] TBA.
+See [Google Drive document] (https://docs.google.com/document/d/1RhAZoIrGSoeD_r2MlfGkmiHA4Hm5zpszynbFXKEGGjA/edit#heading=h.rhjz6217i96p).
 
 # Agenda
 * Welcome
