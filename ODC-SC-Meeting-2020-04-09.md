@@ -6,7 +6,7 @@
 * [ ] Paul Haesler (CSIRO)
 * [ ] Kirill Kouzoubov (GA)
 * [ ] David Gavin (GA)
-* [ ] Andrew Hicks (GA)
+* [ ] Andrew Hicks (FrontierSI)
 * [ ] Randall Sunne (USGS)
 * [ ] Andrew Cherry (AMA)
 * [ ] Chris Morgan (FrontierSI)
