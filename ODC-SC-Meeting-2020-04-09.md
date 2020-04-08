@@ -31,6 +31,7 @@ See [Google Drive document](https://docs.google.com/document/d/1RhAZoIrGSoeD_r2M
        * EASI Hub has seen a modest but steady increase in interest from internal CSIRO users and on the international EASI Hub California deployments.
        * Plans are underway to significantly improve training materials and we'll look forward a way to combine these with some of the others being used (e.g. DEA Sandbox) to create a generic ODC training set/update where applicable. Two issues exist in this regard - use of location, product and band names unique to a deployment environment; Use of Dask in training notebooks.
        * The CSIRO hyperspectral imaging ODC driver development has begun.
+         * Notes: https://docs.google.com/document/d/1P2_nrHQAJveKQczeKOEpojy5MOhUWC7Rw1QXCvcWrwQ
          * 2D Zarr driver (Started)
            * No changes to core
            * Supports s3 and disk
