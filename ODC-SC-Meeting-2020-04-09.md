@@ -31,7 +31,12 @@ See [Google Drive document](https://docs.google.com/document/d/1RhAZoIrGSoeD_r2M
        * EASI Hub has seen a modest but steady increase in interest from internal CSIRO users and on the international EASI Hub California deployments.
        * Plans are underway to significantly improve training materials and we'll look forward a way to combine these with some of the others being used (e.g. DEA Sandbox) to create a generic ODC training set/update where applicable. Two issues exist in this regard - use of location, product and band names unique to a deployment environment; Use of Dask in training notebooks.
        * The CSIRO hyperspectral imaging ODC driver development has begun.
-
+         * 2D Zarr driver (Started)
+           * No changes to core
+           * Supports s3 and disk
+           * Flat or nested array structures
+         * 2.0 Alpha 3D implementation (planned)
+         * 2.0 3D/nD support (planned)
     * Catapult
     * GA
        * `.geobox` changes are complete. Adopting NetCDF/CF convention for tracking CRS metadata on loaded data. CRS metadata survives many more xarray operations now, unlike  previous approach. Better interop with other libraries (`xarray.open_dataset`).
