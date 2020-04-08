@@ -34,6 +34,9 @@ See [Google Drive document](https://docs.google.com/document/d/1RhAZoIrGSoeD_r2M
 
     * Catapult
     * GA
+       * `.geobox` changes are complete. Adopting NetCDF/CF convention for tracking CRS metadata on loaded data. CRS metadata survives many more xarray operations now, unlike  previous approach. Better interop with other libraries (`xarray.open_dataset`).
+       * No longer use GDAL python bindings, instead using `pyproj+shapely`. GDAL python binding are a pain to install and is the most common stumbling point for building a python environment for datacube.
+       * Will release `1.8.0rc1` soon.
     * USGS
     * AMA
     * FrontierSI
