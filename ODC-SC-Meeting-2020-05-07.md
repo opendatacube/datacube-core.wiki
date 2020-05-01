@@ -29,6 +29,12 @@ See [Google Drive document] (TBA).
     * CSIRO
     * Catapult
     * GA
+        * Loads of work on ODC 1.8 (thanks Kirill!)
+        * Collaborations with Element 84 and broader STAC community on getting ODC-related enhancements into 1.0-beta 
+        * DE Africa data ramping up, Sentinel-2 data over Africa from 2017+ soon to be available
+        * Explorer work getting `/stac` endpoint updated to STAC 1.0
+        * More OWS improvements continue
+        * WPS is close to being released with example use case
     * USGS
     * AMA
     * FrontierSI
@@ -37,6 +43,7 @@ See [Google Drive document] (TBA).
     * Committed Proposals
 * ODC V1.8 and V2.0
 * Other Business
+    * Bug squash days (Alex)
 * Next Meeting and Close
     * TBA
 
