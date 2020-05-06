@@ -35,6 +35,7 @@ See [Google Drive document](https://docs.google.com/document/d/1yia76PJljN10PEnx
         * Explorer work getting `/stac` endpoint updated to STAC 1.0
         * More OWS improvements continue
         * WPS is close to being released with example use case
+        * [ODC as OSGeo license in file headers issue](https://lists.osgeo.org/pipermail/incubator/2020-May/004131.html)
     * USGS
     * AMA
     * FrontierSI
