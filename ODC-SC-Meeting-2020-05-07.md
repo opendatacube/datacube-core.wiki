@@ -28,7 +28,7 @@ See [Google Drive document](https://docs.google.com/document/d/1yia76PJljN10PEnx
 * State of the Cube
     * CSIRO
         * Zarr 2D driver is nearly complete and will be released soon.
-        * Planning started for the Zarr 3D driver
+        * Zarr 3D driver starting soon.
           * Support for 3D datasets with wavelength as a dimension.
     * Catapult
     * GA
