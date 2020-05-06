@@ -40,6 +40,7 @@ See [Google Drive document](https://docs.google.com/document/d/1yia76PJljN10PEnx
     * USGS
     * AMA
     * FrontierSI
+        * Started uplifting DCAL notebooks for DE Africa with AMA
 * Enhancement Proposals
     * New Proposals
     * Committed Proposals
