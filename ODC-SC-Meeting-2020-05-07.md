@@ -30,6 +30,7 @@ See [Google Drive document](https://docs.google.com/document/d/1yia76PJljN10PEnx
     * Catapult
     * GA
         * Loads of work on ODC 1.8 (thanks Kirill!)
+        * ODC `1.8.0rc1` has been released, includes various Geometry improvements, COG writing bug fixes and undocumented EO3 metadata format support
         * Collaborations with Element 84 and broader STAC community on getting ODC-related enhancements into 1.0-beta 
         * DE Africa data ramping up, Sentinel-2 data over Africa from 2017+ soon to be available
         * Explorer work getting `/stac` endpoint updated to STAC 1.0
