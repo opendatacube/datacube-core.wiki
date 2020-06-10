@@ -28,7 +28,7 @@ See [Google Drive document](https://docs.google.com/document/d/1r-eBuJIQyppNC6l9
 * State of the Cube
     * CSIRO
       - 2D Zarr Driver (Reader and Writer)
-        - Two methods:
+        - Index/Ingest methods:
           - Index raw datasets and Ingest into Zarr
           - Convert to Zarr and Index Zarr (no ingest)
         - Sample Tool to convert to Zarr
