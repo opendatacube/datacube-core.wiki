@@ -27,6 +27,11 @@ See [Google Drive document](https://docs.google.com/document/d/1r-eBuJIQyppNC6l9
 * Previous Actions
 * State of the Cube
     * CSIRO
+      - 2D Zarr Driver (Reader and Writer)
+        - Index raw datasets and Ingest into Zarr
+        - Tool to convert to Zarr and Index Zarr (no ingest)
+        - Sample prepare scripts and product/ingest definitions
+        - In final stages.
     * Catapult
     * GA
     * USGS
