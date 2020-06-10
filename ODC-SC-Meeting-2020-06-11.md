@@ -34,6 +34,7 @@ See [Google Drive document](https://docs.google.com/document/d/1r-eBuJIQyppNC6l9
         - Sample Tool to convert to Zarr
         - Sample prepare scripts and product/ingest definitions
         - In final stages.
+      - PR #960: Moved mk_uri function from ingest.py to Writer Driver
     * Catapult
     * GA
       - Released `1.8.0`
