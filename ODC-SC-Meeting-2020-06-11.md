@@ -11,7 +11,7 @@
 * [ ] Tom Butler (GA)
 * [ ] Andrew Hicks (FrontierSI)
 * [ ] Randall Sunne (USGS)
-* [ ] Andrew Cherry (AMA)
+* [x] Andrew Cherry (AMA)
 * [ ] Chris Morgan (FrontierSI)
 * [x] Caitlin Adams (FrontierSI)
 * [x] Peter Wang (CSIRO)
