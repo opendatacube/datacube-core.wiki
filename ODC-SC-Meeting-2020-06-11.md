@@ -1,20 +1,21 @@
 # Attendees
 * [ ] Luigi di Fraia (SA Catapult)
 * [ ] Federica Moscato (SA Catapult)
-* [ ] Robert Woodcock (CSIRO)
+* [x] Davide De Lerma (SA Catapult)
+* [x] Robert Woodcock (CSIRO)
 * [ ] Syed Rizvi (AMA)
-* [ ] Paul Haesler (CSIRO)
-* [ ] Kirill Kouzoubov (GA)
-* [ ] Alex Leith (GA)
+* [x] Paul Haesler (CSIRO)
+* [x] Kirill Kouzoubov (GA)
+* [x] Alex Leith (GA)
 * [ ] Tony Butzer (USGS)
 * [ ] Tom Butler (GA)
 * [ ] Andrew Hicks (FrontierSI)
 * [ ] Randall Sunne (USGS)
 * [ ] Andrew Cherry (AMA)
 * [ ] Chris Morgan (FrontierSI)
-* [ ] Caitlin Adams (FrontierSI)
-* [ ] Peter Wang (CSIRO)
-* [ ] George Dyke (Symbios)
+* [x] Caitlin Adams (FrontierSI)
+* [x] Peter Wang (CSIRO)
+* [x] George Dyke (Symbios)
 
 ## Apologies
 
