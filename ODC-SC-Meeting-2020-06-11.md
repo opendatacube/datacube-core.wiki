@@ -7,7 +7,7 @@
 * [x] Paul Haesler (CSIRO)
 * [x] Kirill Kouzoubov (GA)
 * [x] Alex Leith (GA)
-* [ ] Tony Butzer (USGS)
+* [x] Tony Butzer (USGS)
 * [ ] Tom Butler (GA)
 * [ ] Andrew Hicks (FrontierSI)
 * [ ] Randall Sunne (USGS)
