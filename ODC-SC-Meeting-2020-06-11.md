@@ -20,7 +20,7 @@
 
 
 # Minutes
-See [Google Drive document](TBA).
+See [Google Drive document](https://docs.google.com/document/d/1r-eBuJIQyppNC6l9HFBb9w76FJE2Awrdl7ze7k2w3x4/edit#).
 
 # Agenda
 * Welcome
