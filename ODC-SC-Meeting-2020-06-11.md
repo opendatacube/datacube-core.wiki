@@ -36,6 +36,7 @@ See [Google Drive document](https://docs.google.com/document/d/1r-eBuJIQyppNC6l9
         - In final stages.
     * Catapult
     * GA
+      - Released `1.8.0`
     * USGS
     * AMA
     * FrontierSI
