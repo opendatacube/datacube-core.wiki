@@ -13,7 +13,7 @@
 * [ ] Andrew Cherry (AMA)
 * [ ] Chris Morgan (FrontierSI)
 * [ ] Caitlin Adams (FrontierSI)
-* [ ] Peter Wang (Data61)
+* [ ] Peter Wang (CSIRO)
 * [ ] George Dyke (Symbios)
 
 ## Apologies
