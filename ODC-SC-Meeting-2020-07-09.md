@@ -30,6 +30,8 @@ See [Google Drive document](https://docs.google.com/document/d/1H3-ixVBLkIi3UooZ
     * CSIRO
     * Catapult
     * GA
+        * Work continues on Datacube Statistician for summary data processing
+        * DE Africa has supported the COG and STAC transforms for Sentinel-2 data (available at `s3://sentinel-cogs`)
     * USGS
     * AMA
     * FrontierSI
@@ -38,6 +40,7 @@ See [Google Drive document](https://docs.google.com/document/d/1H3-ixVBLkIi3UooZ
     * Committed Proposals
 * ODC V2.0
 * Other Business
+    * ODC Bug Squash Days (were aimed for July, now maybe August?)
 * Next Meeting and Close
     * TBA
 
@@ -45,6 +48,3 @@ See [Google Drive document](https://docs.google.com/document/d/1H3-ixVBLkIi3UooZ
 See the [action tracking project](https://github.com/opendatacube/governance/projects/1).
 ## Outstanding Actions
 * [Example](https://github.com/opendatacube/governance/projects/1#card-19785067)
-
-# New Actions 
-* Example
