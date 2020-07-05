@@ -32,7 +32,8 @@ See [Google Drive document](https://docs.google.com/document/d/1H3-ixVBLkIi3UooZ
     * GA
         * Work continues on Datacube Statistician for summary data processing
         * DE Africa has supported the COG and STAC transforms for Sentinel-2 data (available at `s3://sentinel-cogs`)
-    * USGS
+        * 1.8.1 Datacube Core release including bug fixes and AWS S3 'no-sign' and 'request-payer' reads
+     * USGS
     * AMA
     * FrontierSI
 * Enhancement Proposals
