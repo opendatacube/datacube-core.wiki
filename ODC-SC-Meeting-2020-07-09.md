@@ -28,6 +28,9 @@ See [Google Drive document](https://docs.google.com/document/d/1H3-ixVBLkIi3UooZ
 * Previous Actions
 * State of the Cube
     * CSIRO
+        * 2D Zarr Driver
+          * Examples with `EO` and `EO3` e.g. product definition, Zarrify, & prepare scripts.
+          * Currently working on examples and tutorials.
     * Catapult
     * GA
         * Work continues on Datacube Statistician for summary data processing
