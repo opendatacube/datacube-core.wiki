@@ -48,7 +48,7 @@ See [Google Drive document](https://docs.google.com/document/d/1H3-ixVBLkIi3UooZ
     * Committed Proposals
 * ODC V2.0
 * Other Business
-    * ODC Bug Squash Days (were aimed for July, now maybe August?)
+    * [ODC Bug Squash Days](https://docs.google.com/document/d/1Od2JtPrHa50Ia5czCS09nL_FPc6vX1N7ldEfE5BCRzs/edit#) aiming for August 18-19?
 * Next Meeting and Close
     * TBA
 
