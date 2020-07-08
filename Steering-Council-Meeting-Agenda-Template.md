@@ -29,6 +29,7 @@ See [Google Drive document](https://drive.google.com/drive/u/0/folders/0B9Nzvvsk
     * Catapult
     * GA
     * USGS
+    * Data61
     * AMA
     * FrontierSI
 * Enhancement Proposals
@@ -41,9 +42,5 @@ See [Google Drive document](https://drive.google.com/drive/u/0/folders/0B9Nzvvsk
 
 # Actions
 See the [action tracking project](https://github.com/opendatacube/governance/projects/1).
-## Outstanding Actions
-* [Example](https://github.com/opendatacube/governance/projects/1#card-19785067)
 
-# New Actions 
-* Example
 ```
