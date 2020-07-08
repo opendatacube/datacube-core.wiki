@@ -32,9 +32,7 @@ See [Google Drive document](https://drive.google.com/drive/u/0/folders/0B9Nzvvsk
     * Data61
     * AMA
     * FrontierSI
-* Enhancement Proposals
-    * New Proposals
-    * Committed Proposals
+* [Enhancement Proposals](https://github.com/opendatacube/datacube-core/wiki/enhancement-proposals)
 * ODC V2.0
 * Other Business
 * Next Meeting and Close
