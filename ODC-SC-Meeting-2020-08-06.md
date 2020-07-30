@@ -33,6 +33,7 @@ See [Google Drive document](https://docs.google.com/document/d/15e4SCL5nWVTwayBn
 * [Enhancement Proposals](https://github.com/opendatacube/datacube-core/wiki/enhancement-proposals)
 * ODC V2.0
 * Other Business
+    * Datacube schema changes to add updated column etc.
 * Next Meeting and Close
     * Date
 
