@@ -1,14 +1,14 @@
 # Attendees
-* [ ] Alex Leith (GA, Chair)
-* [ ] Kirill Kouzoubov (GA)
-* [ ] Rob Woodcock (CSIRO)
-* [ ] Peter Wang (Data61)
-* [ ] Paul Haesler (Data61)
+* [x] Alex Leith (GA, Chair)
+* [x] Kirill Kouzoubov (GA)
+* [x] Rob Woodcock (CSIRO)
+* [x] Peter Wang (Data61)
+* [x] Paul Haesler (Data61)
 * [ ] Syed Rizvi (AMA)
 * [ ] Randall Sunne (USGS)
 * [ ] Tony Butzer (USGS)
 * [ ] Caitlin Adams (FrontierSI)
-* [ ] George Dyke (Symbios)
+* [x] George Dyke (Symbios)
 
 ## Apologies
 * Caitlin Adams
