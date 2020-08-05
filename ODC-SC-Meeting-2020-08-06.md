@@ -30,6 +30,7 @@ See [Google Drive document](https://docs.google.com/document/d/15e4SCL5nWVTwayBn
     * Data61
     * AMA
     * FrontierSI
+    * Symbios
 * [Enhancement Proposals](https://github.com/opendatacube/datacube-core/wiki/enhancement-proposals)
 * ODC V2.0
 * Other Business
