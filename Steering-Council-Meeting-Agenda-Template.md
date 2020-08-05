@@ -2,9 +2,6 @@
 # Attendees
 * [ ] Alex Leith (GA, Chair)
 * [ ] Kirill Kouzoubov (GA)
-* [ ] Luigi Di Fraia (Catapult)
-* [ ] Federica Moscato (Catapult)
-* [ ] Davide De Lerma (Catapult)
 * [ ] Rob Woodcock (CSIRO)
 * [ ] Peter Wang (Data61)
 * [ ] Paul Haesler (Data61)
@@ -25,12 +22,12 @@ See [Google Drive document](https://drive.google.com/drive/u/0/folders/0B9Nzvvsk
 * Previous Actions
 * State of the Cube
     * CSIRO
-    * Catapult
     * GA
     * USGS
     * Data61
     * AMA
     * FrontierSI
+    * Symbios
 * [Enhancement Proposals](https://github.com/opendatacube/datacube-core/wiki/enhancement-proposals)
 * ODC V2.0
 * Other Business
