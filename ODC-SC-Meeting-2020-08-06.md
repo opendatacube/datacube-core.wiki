@@ -11,7 +11,7 @@
 * [ ] George Dyke (Symbios)
 
 ## Apologies
-* Example
+* Caitlin Adams
 
 # Minutes
 See [Google Drive document](https://docs.google.com/document/d/15e4SCL5nWVTwayBnY6svP3hoaFnyss-u_rxT9wBZ4-s/edit).
