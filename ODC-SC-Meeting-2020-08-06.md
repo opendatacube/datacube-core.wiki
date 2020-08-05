@@ -21,6 +21,10 @@ See [Google Drive document](https://docs.google.com/document/d/15e4SCL5nWVTwayBn
 * Previous Actions
 * State of the Cube
     * CSIRO
+      * 2D Zarr Driver
+        * Preparing for public release
+        * Extending Zarrify tool for 3D datasets
+        * 2 small PRs into eodatasets3 to support image "layer" when creating measurement record.
     * GA
     * USGS
     * Data61
