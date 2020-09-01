@@ -32,6 +32,7 @@ See [Google Drive document](https://docs.google.com/document/d/1aoQHp7O8xEa4F1il
     * AMA
     * FrontierSI
     * Symbios
+    * EOX
 * [Enhancement Proposals](https://github.com/opendatacube/datacube-core/wiki/enhancement-proposals)
 * ODC v2.0
 * Other Business
