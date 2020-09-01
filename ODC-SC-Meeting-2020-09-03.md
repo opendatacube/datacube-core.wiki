@@ -9,6 +9,8 @@
 * [ ] Tony Butzer (USGS)
 * [ ] Caitlin Adams (FrontierSI)
 * [ ] George Dyke (Symbios)
+* [ ] Stephan Meissl (EOX)
+* [ ] Fabian Schindler (EOX)
 
 ## Apologies
 * Example
@@ -22,14 +24,18 @@ See [Google Drive document](https://docs.google.com/document/d/1aoQHp7O8xEa4F1il
 * State of the Cube
     * CSIRO
     * GA
+        * Implemented indexing off a STAC API and updated Cube in a Box to use it
+        * Getting close to Geomedian run using Datacube Statistician
+        * Explorer is getting upgraded, but is a bit broken currently
     * USGS
     * Data61
     * AMA
     * FrontierSI
     * Symbios
 * [Enhancement Proposals](https://github.com/opendatacube/datacube-core/wiki/enhancement-proposals)
-* ODC V2.0
+* ODC v2.0
 * Other Business
+    * ODC PF is changing to be the Open Earth Alliance and hosted in GEO as a Community Activity. Alex suggests we remove reference to the PF from the ODC governance docs. 
 * Next Meeting and Close
     * Date
 
