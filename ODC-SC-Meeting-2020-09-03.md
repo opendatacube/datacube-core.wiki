@@ -30,7 +30,11 @@ See [Google Drive document](https://docs.google.com/document/d/1aoQHp7O8xEa4F1il
     * USGS
     * Data61
     * AMA
-    * FrontierSI
+        * Virginia Data Cube: Created a new Riparian Buffer notebook
+        * Digital Earth Africa Transition: Worked on refactoring and porting notebooks
+        * Open Data Cube on Google Cloud: Demonstrated to GEE folks the current ODC/GEE set-up and results
+        * ODC Sandbox development and testing.
+    * FrontierSIs
     * Symbios
     * EOX
 * [Enhancement Proposals](https://github.com/opendatacube/datacube-core/wiki/enhancement-proposals)
