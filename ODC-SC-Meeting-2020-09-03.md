@@ -1,19 +1,18 @@
 # Attendees
-* [ ] Alex Leith (GA, Chair)
-* [ ] Kirill Kouzoubov (GA)
-* [ ] Rob Woodcock (CSIRO)
-* [ ] Peter Wang (Data61)
+* [x] Alex Leith (GA, Chair)
+* [x] Kirill Kouzoubov (GA)
+* [x] Rob Woodcock (CSIRO)
+* [x] Peter Wang (Data61)
 * [ ] Paul Haesler (Data61)
-* [ ] Syed Rizvi (AMA)
+* [x] Syed Rizvi (AMA)
 * [ ] Randall Sunne (USGS)
-* [ ] Tony Butzer (USGS)
-* [ ] Caitlin Adams (FrontierSI)
-* [ ] George Dyke (Symbios)
+* [x] Tony Butzer (USGS)
+* [x] Caitlin Adams (FrontierSI)
+* [x] George Dyke (Symbios)
 * [ ] Stephan Meissl (EOX)
-* [ ] Fabian Schindler (EOX)
+* [x] Fabian Schindler (EOX)
 
 ## Apologies
-* Example
 
 # Minutes
 See [Google Drive document](https://docs.google.com/document/d/1aoQHp7O8xEa4F1ilqroOMAj73zMnTZ1ZwXW12493wAk/edit).
@@ -52,7 +51,7 @@ See [Google Drive document](https://docs.google.com/document/d/1aoQHp7O8xEa4F1il
 * Other Business
     * ODC PF is changing to be the Open Earth Alliance and hosted in GEO as a Community Activity. Alex suggests we remove reference to the PF from the ODC governance docs. 
 * Next Meeting and Close
-    * Date
+    * 1 oct 2020
 
 # Actions
 See the [action tracking project](https://github.com/opendatacube/governance/projects/1).
