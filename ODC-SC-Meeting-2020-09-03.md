@@ -23,6 +23,9 @@ See [Google Drive document](https://docs.google.com/document/d/1aoQHp7O8xEa4F1il
 * Previous Actions
 * State of the Cube
     * CSIRO
+        * CEOS Earth Analytics Interoperability deployed by WGISS & SEO (CSIRO and NASA)
+        * CSIRO Data Pipelines working well for Chile, Vietnam and Oz. Includes integration with available DEA data on AWS (and soon NCI)
+        * CSIRO now running regular "drop in" training sessions to assist EO scientists with their learning curve
     * GA
         * Implemented indexing off a STAC API and updated Cube in a Box to use it
         * Getting close to Geomedian run using Datacube Statistician
