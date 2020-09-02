@@ -26,6 +26,8 @@ See [Google Drive document](https://docs.google.com/document/d/1aoQHp7O8xEa4F1il
         * CEOS Earth Analytics Interoperability deployed by WGISS & SEO (CSIRO and NASA)
         * CSIRO Data Pipelines working well for Chile, Vietnam and Oz. Includes integration with available DEA data on AWS (and soon NCI)
         * CSIRO now running regular "drop in" training sessions to assist EO scientists with their learning curve
+        * ODC Image for CI/CD testing: https://dev.azure.com/csiro-easi/easi-hub-public/_git/datacube-drivers-test
+        * 2D Zarr Driver: https://dev.azure.com/csiro-easi/easi-hub-public/_git/datacube-zarr
     * GA
         * Implemented indexing off a STAC API and updated Cube in a Box to use it
         * Getting close to Geomedian run using Datacube Statistician
