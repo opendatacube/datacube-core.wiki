@@ -44,6 +44,8 @@ See [Google Drive document](https://docs.google.com/document/d/1aoQHp7O8xEa4F1il
         * Digital Earth Africa Transition: Developing training material
         * Upcoming land valuation project may use ODC, TBD
     * Symbios
+        * Open Earth Alliance being presented to GEO this week
+        * Working with Brian/AMA on more structured Notebooks
     * EOX
 * [Enhancement Proposals](https://github.com/opendatacube/datacube-core/wiki/enhancement-proposals)
 * ODC v2.0
