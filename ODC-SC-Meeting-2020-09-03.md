@@ -38,6 +38,8 @@ See [Google Drive document](https://docs.google.com/document/d/1aoQHp7O8xEa4F1il
         * Open Data Cube on Google Cloud: Demonstrated to GEE folks the current ODC/GEE set-up and results.
         * ODC Sandbox development and testing.
     * FrontierSIs
+        * Digital Earth Africa Transition: Developing training material
+        * Upcoming land valuation project may use ODC, TBD
     * Symbios
     * EOX
 * [Enhancement Proposals](https://github.com/opendatacube/datacube-core/wiki/enhancement-proposals)
