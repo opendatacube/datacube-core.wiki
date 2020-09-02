@@ -38,7 +38,8 @@ See [Google Drive document](https://docs.google.com/document/d/1aoQHp7O8xEa4F1il
         * Virginia Data Cube: Created a new Riparian Buffer notebook.
         * Digital Earth Africa Transition: Worked on training materials and provided feedback.
         * Open Data Cube on Google Cloud: Demonstrated to GEE folks the current ODC/GEE set-up and results.
-        * ODC Sandbox development and testing.
+        * ODC Sandbox testing for an upcoming deployment is currently being done.
+        * We have received access to the CEOS Interoperability lab that is deployed by Rob. We plan to try it in the next few days.
     * FrontierSIs
         * Digital Earth Africa Transition: Developing training material
         * Upcoming land valuation project may use ODC, TBD
