@@ -64,7 +64,7 @@ the scope of this can be increased to support the full datacube load API from LM
 
 ## Feedback
 
-Kirill: I feel like [ODC-EP-003](../ODC-EP-003---Replace-the-ODC-Index-and-Internal-Database-API) needs to be completed before any of the above becomes possible within `datacube-core`. Experimentation with `dc.load` like interface that is backed by some other metadata store can of course happen independently from that. Have a look at `rioxarray` library for example of loading data in the format compatible with what `dc.load` produces (by compatible I mean things like `.geobox` working as expected).
+Kirill: I feel like [ODC-EP-003](ODC-EP-003---Replace-the-ODC-Index-and-Internal-Database-API) needs to be completed before any of the above becomes possible within `datacube-core`. Experimentation with `dc.load` like interface that is backed by some other metadata store can of course happen independently from that. Have a look at `rioxarray` library for example of loading data in the format compatible with what `dc.load` produces (by compatible I mean things like `.geobox` working as expected).
 
 ## Voting
 
