@@ -31,6 +31,10 @@ PostgreSQL server.
 
 Some specific backends are included here with use-cases.
 
+### STAC Search API
+
+Replace the DB queries performed to PostgreSQL with [STAC Search](https://github.com/radiantearth/stac-api-spec/blob/master/item-search/examples.md) API calls to locate relevant bands/s3-keys and offsets to load data from.
+
 ### AWS Athena
 
 The common storage model for the datacube currently is COG files in S3 with STAC Metadata. Instead
@@ -64,6 +68,7 @@ the scope of this can be increased to support the full datacube load API from LM
 
 ## Enhancement Proposal Team
 *  Tisham Dhar - AWS Athena backend
+*  Imam Alam - STAC Backend
 *  (TBD) - Geodatabase backend
 *  (TBD) - LMDB backend
 *  (TBD) - SQLite backend
