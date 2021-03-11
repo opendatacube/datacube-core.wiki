@@ -64,7 +64,7 @@ the scope of this can be increased to support the full datacube load API from LM
 
 ## Feedback
 
-Kirill: I feel like [ODC-EP-003](../ODC-EP-003---Replace-the-ODC-Index-and-Internal-Database-API) is a pre-requisite for any of the above
+Kirill: I feel like [ODC-EP-003](../ODC-EP-003---Replace-the-ODC-Index-and-Internal-Database-API) is a perquisite for any of the above.
 
 ## Voting
 
