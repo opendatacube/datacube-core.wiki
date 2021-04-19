@@ -51,10 +51,12 @@ Understanding the size of returned result-sets and benchmarking the speed, cost,
 DynamoDB local is an version of AWS DynamoDB that can be run locally on a PC/Laptop/Server.
 
 [AWS DynamoDB local](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html)
+
 [AWS DynamoDB local - downloading and running](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.DownloadingAndRunning.html)
 
 [Google S2 library](https://code.google.com/archive/p/s2-geometry-library-java/)
-[DyanmoDB-geo](https://github.com/amazon-archives/dynamodb-geo)
+
+[DynamoDB-geo](https://github.com/amazon-archives/dynamodb-geo)
 
 ### Elastic Search
 
