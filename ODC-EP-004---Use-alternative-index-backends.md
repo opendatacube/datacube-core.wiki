@@ -49,6 +49,7 @@ A key constraint with using DynamoDB as the index store is the number of indexes
 Understanding the size of returned result-sets and benchmarking the speed, cost, and performance will determine whether or not DynamoDB is an applicable alternative to other solutions.
 
 DynamoDB local is an version of AWS DynamoDB that can be run locally on a PC/Laptop/Server.
+
 [AWS DynamoDB local](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html)
 [AWS DynamoDB local - downloading and running](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.DownloadingAndRunning.html)
 
