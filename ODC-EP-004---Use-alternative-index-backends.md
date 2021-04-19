@@ -40,6 +40,21 @@ Replace the DB queries performed to PostgreSQL with [STAC Search](https://github
 The common storage model for the datacube currently is COG files in S3 with STAC Metadata. Instead
 of indexing these STAC files into a PostgreSQL DB, they can be queried in situ using an ad-hoc Athena table.
 
+### Amazon DynamoDB
+
+Using Amazon DynamoDB, a NoSQL database, as an index store together with libraries such as dynamodb-geo, querying of indexes based on circular or rectangular boundaries is possible.
+By creating composite sort keys within DynamoDB will allow for extremely fast, scalable, and flexible querying of indexes based on attributes or boundaries.
+Fine grained access can be established so that subsets of data can be returned based on each users' level of access.
+A key constraint with using DynamoDB as the index store is the number of indexes being returned in a query, at it may use a large amount of Read Capacity Units to return very large results.
+Understanding the size of returned result-sets and benchmarking the speed, cost, and performance will determine whether or not DynamoDB is an applicable alternative to other solutions.
+
+DynamoDB local is an version of AWS DynamoDB that can be run locally on a PC/Laptop/Server.
+[AWS DynamoDB local](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html)
+[AWS DynamoDB local - downloading and running](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.DownloadingAndRunning.html)
+
+[Google S2 library](https://code.google.com/archive/p/s2-geometry-library-java/)
+[DyanmoDB-geo](https://github.com/amazon-archives/dynamodb-geo)
+
 ### Elastic Search
 
 STAC JSON files can directly added and indexed in ElasticSearch queries using spatial / temporal
