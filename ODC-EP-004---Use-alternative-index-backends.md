@@ -39,6 +39,7 @@ Replace the DB queries performed to PostgreSQL with [STAC Search](https://github
 
 The common storage model for the datacube currently is COG files in S3 with STAC Metadata. Instead
 of indexing these STAC files into a PostgreSQL DB, they can be queried in situ using an ad-hoc Athena table.
+As Amazon S3 is the most common underlying data store for Amazon Athena, consideration should be made as to the structure of the index files in Amazon S3 to ensure highly performant Athena queries. The first approach to improving query performance is by [partitioning data](https://docs.aws.amazon.com/athena/latest/ug/partitions.html) in Amazon S3. This is done by establishing folder structures where each folder segregates or groups related or similiar attributes such as product type, location, or use case. The second approach extends on the folder segregation using [partition projections](https://docs.aws.amazon.com/athena/latest/ug/partition-projection.html). 
 
 ### Amazon DynamoDB
 
