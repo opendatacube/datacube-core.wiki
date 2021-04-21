@@ -69,11 +69,11 @@ searching without specific indices.
 Redis is an open source (BSD licensed), in-memory data structure store, used as a database, cache, and message broker. Redis provides data structures such as strings, hashes, lists, sets, sorted sets with range queries, bitmaps, hyperloglogs, **geospatial indexes**, and streams.
 In addition to core data structures, geospatial indexes can be created and be interacted with using Redis [geo commands](https://redis.io/commands#geo). These include :
 
--[GEOHASH](https://redis.io/commands/geohash)
+- [GEOHASH](https://redis.io/commands/geohash)
 
--[GEODIST](https://redis.io/commands/geodist)
+- [GEODIST](https://redis.io/commands/geodist)
 
--[GEORADIUS](https://redis.io/commands/georadius)
+- [GEORADIUS](https://redis.io/commands/georadius)
 
 As part of the [Redis Module Hub](https://redislabs.com/community/redis-modules-hub/) there are 2 modules that are of particular interest that extend the core functionality of Redis. These are RedisJSON and RediSearch.
 
