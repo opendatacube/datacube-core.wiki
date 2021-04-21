@@ -70,17 +70,17 @@ Redis is an open source (BSD licensed), in-memory data structure store, used as 
 In addition to core data structures, geospatial indexes can be created and be interacted with using Redis [geo commands](https://redis.io/commands#geo). These include :
 
 -[GEOHASH](https://redis.io/commands/geohash)
+
 -[GEODIST](https://redis.io/commands/geodist)
+
 -[GEORADIUS](https://redis.io/commands/georadius)
 
 As part of the [Redis Module Hub](https://redislabs.com/community/redis-modules-hub/) there are 2 modules that are of particular interest that extend the core functionality of Redis. These are RedisJSON and RediSearch.
 
-[RedisJSON](https://redislabs.com/modules/redis-json/)
-RedisJSON provides in-memory manipulation of JSON documents at high velocity and volume. With RedisJSON, you can natively store document data in a hierarchical, tree-like format to scale and query documents efficiently, significantly improving performance over storing and manipulating JSON with Lua and core Redis data structures.
+[RedisJSON](https://redislabs.com/modules/redis-json/) provides in-memory manipulation of JSON documents at high velocity and volume. With RedisJSON, you can natively store document data in a hierarchical, tree-like format to scale and query documents efficiently, significantly improving performance over storing and manipulating JSON with Lua and core Redis data structures.
 https://oss.redislabs.com/redisearch/
 
-[RediSearch](https://redislabs.com/modules/redis-search/)
-Redisearch implements a secondary index on top of Redis, but unlike other Redis indexing libraries, it does not use internal data structures such as sorted sets.
+[RediSearch](https://redislabs.com/modules/redis-search/) implements a secondary index on top of Redis, but unlike other Redis indexing libraries, it does not use internal data structures such as sorted sets.
 This also enables more advanced features, such as multi-field queries, aggregation, and full text search capabilites. These capabilities include exact phrase matching and numeric filtering for text queries, something that is neither possible or efficient with traditional Redis indexing approaches.
 https://oss.redislabs.com/redisearch/
 
