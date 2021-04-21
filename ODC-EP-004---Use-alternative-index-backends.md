@@ -65,7 +65,7 @@ support in ElasticSearch to function as a purely document based index of the con
 backend will allow dynamic scaling of the search cluster for large read loads and full metadata
 searching without specific indices.
 
-###Redis
+### Redis
 Redis is an open source (BSD licensed), in-memory data structure store, used as a database, cache, and message broker. Redis provides data structures such as strings, hashes, lists, sets, sorted sets with range queries, bitmaps, hyperloglogs, **geospatial indexes**, and streams.
 In addition to core data structures, geospatial indexes can be created and be interacted with using Redis (geo commands)https://redis.io/commands#geo. These include :
 -GEOHASH(https://redis.io/commands/geohash)
