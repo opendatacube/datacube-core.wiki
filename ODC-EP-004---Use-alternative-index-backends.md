@@ -49,7 +49,7 @@ Fine grained access can be established so that subsets of data can be returned b
 A key constraint with using DynamoDB as the index store is the number of indexes being returned in a query, at it may use a large amount of Read Capacity Units to return very large results.
 Understanding the size of returned result-sets and benchmarking the speed, cost, and performance will determine whether or not DynamoDB is an applicable alternative to other solutions.
 
-DynamoDB local is an version of AWS DynamoDB that can be run locally on a PC/Laptop/Server.
+DynamoDB local is a version of AWS DynamoDB that can be run locally on a PC/Laptop/Server.
 
 [AWS DynamoDB local](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html)
 
