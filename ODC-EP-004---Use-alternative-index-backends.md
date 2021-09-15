@@ -12,7 +12,7 @@ Tisham Dhar
 ### State
 
 * [x] Under Discussion
-* [ ] In Progress
+* [x] In Progress
 * [ ] Completed
 * [ ] Rejected
 * [ ] Deferred
@@ -115,8 +115,8 @@ the scope of this can be increased to support the full datacube load API from LM
 ## Voting
 
 ## Enhancement Proposal Team
-*  Tisham Dhar - AWS Athena backend
-*  Imam Alam - STAC Backend
+*  [Tisham Dhar](https://github.com/whatnick) - AWS Athena backend
+*  [Kirill Kouzoubov](https://github.com/Kirill888) - STAC Backend
 *  (TBD) - Geodatabase backend
 *  (TBD) - LMDB backend
 *  (TBD) - SQLite backend
