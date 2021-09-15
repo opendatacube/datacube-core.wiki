@@ -28,4 +28,4 @@ The WMTS (or other similar API) based access to data would unlock.
 - Microsoft Planetary Computer sources (though Azure blob store support does this)
 - Geoscience Australia [NLI elevation sources](https://elevation.fsdf.org.au/) while meeting reporting needs for data usage
 - Aerometrex [Aerial Imagery and Elevation sources](https://api.metromap.com.au/docs/imageryapi/index.html) while meeting commercial needs
-- [Planet Satellite Imagery[(https://developers.planet.com/docs/data/psscene4band/) sources while meeting commercial needs
+- [Planet Satellite Imagery](https://developers.planet.com/docs/data/psscene4band/) sources while meeting commercial needs
