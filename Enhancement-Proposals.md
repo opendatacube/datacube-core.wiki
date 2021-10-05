@@ -10,6 +10,7 @@ The following proposals are currently being set up and/or voted on.
 - [ODC-EP03 Replace the ODC Index and Internal Database API](ODC-EP-003---Replace-the-ODC-Index-and-Internal-Database-API)
 - [ODC-EP04 Use alternative Index Backends](ODC-EP-004---Use-alternative-index-backends)
 - [ODC-EP05 Support WMTS API based dataset locations](ODC-EP-005-Support-WMTS-API-based-dataset-locations)
+- [ODC-EP06 Extract Geometry utilities into a Separate Package](ODC-EP-06---Extract-Geometry-Utilities-into-a-Separate-Package)
 
 ## Active Proposals
 These proposals have been accepted, and are now tracked in the respective project and issue(s).
