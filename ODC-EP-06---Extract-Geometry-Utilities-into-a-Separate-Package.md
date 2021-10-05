@@ -37,7 +37,7 @@ Additionally I believe this would allow for more rapid experimentation with data
 
 ## Voting
 
-Approved: Paul Haesler 
+Approved: Paul Haesler, Imam Alam
 
 ## Enhancement Proposal Team
 
