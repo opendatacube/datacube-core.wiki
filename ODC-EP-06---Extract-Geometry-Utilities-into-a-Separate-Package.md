@@ -47,3 +47,4 @@ Approved: Paul Haesler, Imam Alam, Robert Woodcock
 ## Links
 
 * [odc-geo repo? #58](https://github.com/opendatacube/odc-tools/issues/58)
+* New repo started for this EP: [opendatacube/odc-geo](https://github.com/opendatacube/odc-geo)
