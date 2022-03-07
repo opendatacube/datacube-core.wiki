@@ -15,6 +15,8 @@ The following proposals are currently being set up and/or voted on.
 ## Active Proposals
 These proposals have been accepted, and are now tracked in the respective project and issue(s).
 
+- [Overhaul of index driver layer](Index-layer-overhaul-plan)
+
 ## Completed Proposals
 These proposals have been completed, and have been made available in a public release.
 
