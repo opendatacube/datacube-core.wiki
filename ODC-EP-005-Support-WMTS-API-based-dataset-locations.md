@@ -24,7 +24,7 @@ For comparison of IO performance and limits.
 - S3 offers 5,500 requests per second.
 
 The WMTS (or other similar API) based access to data would unlock.
-- Google Earth Engine sources as [Arrays](https://developers.google.com/earth-engine/guides/arrays_intro)
+- [Google Earth Engine](https://github.com/ceos-seo/odc-gee) sources as [Arrays](https://developers.google.com/earth-engine/guides/arrays_intro)
 - Microsoft Planetary Computer sources (though Azure blob store support does this)
 - Geoscience Australia [NLI elevation sources](https://elevation.fsdf.org.au/) while meeting reporting needs for data usage
 - Aerometrex [Aerial Imagery and Elevation sources](https://api.metromap.com.au/docs/imageryapi/index.html) while meeting commercial needs
