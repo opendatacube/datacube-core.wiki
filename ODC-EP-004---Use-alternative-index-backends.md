@@ -96,6 +96,8 @@ https://oss.redislabs.com/redisearch/
 SQLite / Spatialite (and its successors) have very good performance for upto a few gigabytes of
 data and can be used as indices for smaller products with a few thousand datasets.
 
+[In-memory Sqlite](https://www.sqlite.org/inmemorydb.html) is available.
+
 ### File GeoDatabase
 
 Similar to SQLite, ESRI has demonstrated indexing STAC documents into Geodatabase from S3 to create virtual mosaics. This functionality could be made available in Python via datacube-core
