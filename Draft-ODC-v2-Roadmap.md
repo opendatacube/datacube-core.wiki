@@ -75,6 +75,7 @@ A more detailed plan can be prepared once a draft v2 API has been agreed.
 - Changes to lineage handling, data model layer.  EP-003 has many useful thoughts in this area.
 - STAC + in-memory cache index driver
 - Update documentation for new APIs.
+- Parallel development updating satellite repositories (Statistician, Explorer, OWS, etc.), including replacing or simplifying auxillary indexes used by e.g. Explorer and OWS.
 
 When the develop-2.x branch stabilises, we can commit to a `2.0.0` release.
 
