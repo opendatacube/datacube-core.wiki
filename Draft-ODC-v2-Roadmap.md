@@ -88,4 +88,4 @@ APIs are now stable.  Semantic versioning with respect to API changes, as per cu
 
 ### Releases 1.9.x: Legacy support
 
-Continue 1.9.x legacy releases for 6-12 months are 2.0.0 release, with migration from 1.x to 2.x strongly encouraged and supported.
+Continue 1.9.x legacy releases for 6-12 months after 2.0.0 release, with migration from 1.x to 2.x strongly encouraged and supported.
