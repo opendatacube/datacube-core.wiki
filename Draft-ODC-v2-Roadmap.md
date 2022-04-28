@@ -50,6 +50,8 @@ When the "experimental" flag comes off the postgis index driver and a draft v2 A
 
 Switch to odc-geo. Split develop branch into develop-1.x and develop-2.x branches.
 
+A more detailed plan can be prepared once a draft v2 API has been agreed.
+
 ### Releases 1.9.x:  Transitional releases. 
  
 - _**New API methods/behaviour in index driver and model API**_
@@ -76,6 +78,8 @@ Switch to odc-geo. Split develop branch into develop-1.x and develop-2.x branche
 When the develop-2.x branch stabilises, we can commit a `2.0.0` release.
 
 ## Phase 3: post-v2.0.0 release
+
+The new normal.
 
 ### Releases 2.x.y: Stable
 
