@@ -76,7 +76,7 @@ A more detailed plan can be prepared once a draft v2 API has been agreed.
 - STAC + in-memory cache index driver
 - Update documentation for new APIs.
 
-When the develop-2.x branch stabilises, we can commit a `2.0.0` release.
+When the develop-2.x branch stabilises, we can commit to a `2.0.0` release.
 
 ## Phase 3: post-v2.0.0 release
 
