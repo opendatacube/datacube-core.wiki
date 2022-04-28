@@ -1,0 +1,83 @@
+# Proposed ODC v2 Roadmap
+
+**Date:** 2022-04-28
+**Author:** Paul Haesler (@SpacemanPaul)
+
+Suggested supplementary reading: [ODC-EP03 Replace the ODC Index and Internal Database API](ODC-EP-003---Replace-the-ODC-Index-and-Internal-Database-API)
+
+## Introduction
+
+A somewhat aspirational/optimistic list of things to work on, and the rough order in which they would need to be tackled.
+
+Some items are aspirational "stretch goals" at best, and the most appropriate course of action on some items may turn out to be "do nothing, just live with what we have". Everything is subject to change and the rate of progress will be subject to the support of the ODC community.
+
+## Phase One: Postgis driver and v2 API Design
+
+Although many of the changes proposed in EP03 require backwards-incompatible API changes, significant progress can be made on a postgis-based index driver with stronger spatio-temporal modeling without breaking backwards-compatibility
+
+Some of the features/actions listed below may end up requiring breaking API changes and need to be pushed back to Phase 2, but at least some progress should be possible within the confines of the existing API.
+
+### Releases 1.8.7+
+
+- _**No backwards incompatible changes to the postgres/default index driver.**_
+- _**No backwards incompatible changes to index driver API or model layer API.**_
+- Proposed new backwards-incompatible APIs at index driver and model layers for odc v2 drafted and discussed. e.g. Changes to lineage handling and model layer structure, as discussed in EP-003 will require API breakages. 
+- Progressively remove support for behaviour flagged as "deprecated" in 1.8.6, cleaning up code as permitted.
+- New postgis index driver, flagged in this phase as "experimental", meaning no guarantee of a non-destructive migration path from databases created by previous releases.
+  - Create postgis index driver, initially as clone of postgres driver. Flag as "experimental".
+  - Drop support for non-EO3-compatible geospatial metadatatypes.  Non-geospatial metadata types (e.g. telemetry) still supported for meta-data and lineage only.
+  - Cleanup non-EO3 code, and optimise for EO3.
+  - Switch to a proper database migrations framework.
+  - Smarter temporal index.
+  - Geospatial indexes:
+    - New index API method to create a geospatial index for a CRS. (EPSG:4326 created on init by default?)
+    - All datasets with extent polygons that can be validly projected to the CRS are automatically added to the index. 
+    - Metadata/lineage-only datasets are excluded from geospatial indexes.
+    - Datasets whose extents cannot be safely reprojected into a geospatial index's CRS are excluded from that index.
+    - New API search parameter to search by geometry: 
+    - Existing lat/lon searches redirected to new geometric search parameter.
+    - If no geospatial index exists for the search geometry CRS, project to 4326?
+    - The postgres driver obviously won’t support geospatial indexes – and will convert search geometries to a 4326 bounding box.
+  - Smarter metadata search indexes
+  - Further cleanup and optimisation of database schema.
+
+When the "experimental" flag comes off the postgis index driver and a draft v2 API has the support of the Steering Council and the broader ODC community. We can progress to the next phase.
+
+## Phase Two: Active v2 development
+
+Switch to odc-geo. Split develop branch into develop-1.x and develop-2.x branches.
+
+### Releases 1.9.x:  Transitional releases. 
+ 
+- _**New API methods/behaviour in index driver and model API**_
+- _**Minor breaking changes allowed, but avoid where possible**_
+- _**Deprecate but continue to support old methods/behaviour**_
+- _**Implementation of new methods/behaviour may be poorly-optimised, minimal or non-existent in the postgres driver**_
+- Postgres index driver remains the default
+- Migration tools to copy/upgrade data from postgres driver to postgis driver.
+
+### Pre-Releases 2.0.0-preX: backwards incompatible unstable
+
+- _**API unstable and actively evolving.**_
+- _**Support for old API methods/behaviours progressively dropped*__
+- Postgis index driver is now the default.
+- Bulk read/write operations.
+- Transaction API.
+- Postgres driver no longer supported, except as a read-only stub suitable for migrating from.
+- Cleanup of reader driver API - including reviving asynchronous reader API?
+- Major code cleanups, including removal of no-longer needed code
+- Changes to lineage handling, data model layer.  EP-003 has many useful thoughts in this area.
+- STAC + in-memory cache index driver
+- Update documentation for new APIs.
+
+When the develop-2.x branch stabilises, we can commit a `2.0.0` release.
+
+## Phase 3: post-v2.0.0 release
+
+### Releases 2.x.y: Stable
+
+APIs are now stable.  Semantic versioning with respect to API changes, as per current status quo.  Regular releases and occasional minor API breakages expected as the dust settles.
+
+### Releases 1.9.x: Legacy support
+
+Continue 1.9.x legacy releases for 6-12 months are 2.0.0 release, with migration from 1.x to 2.x strongly encouraged and supported.
