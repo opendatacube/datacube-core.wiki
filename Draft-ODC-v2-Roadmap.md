@@ -3,13 +3,13 @@
 **Date:** 2022-04-28
 **Author:** Paul Haesler (@SpacemanPaul)
 
-Suggested supplementary reading: [ODC-EP03 Replace the ODC Index and Internal Database API](ODC-EP-003---Replace-the-ODC-Index-and-Internal-Database-API)
+Suggested supplementary reading: [ODC-EP03 Replace the ODC Index and Internal Database API](ODC-EP-003---Replace-the-ODC-Index-and-Internal-Database-API) and [Overhaul of index driver layer](Index-layer-overhaul-plan)
 
 ## Introduction
 
-A somewhat aspirational/optimistic list of things to work on, and the rough order in which they would need to be tackled.
+This is intended as a somewhat aspirational/optimistic list of things to work on, and the rough order in which they would need to be tackled, superceding the [Overhaul of index driver layer](Index-layer-overhaul-plan) plan.
 
-Some items are aspirational "stretch goals" at best, and the most appropriate course of action on some items may turn out to be "do nothing, just live with what we have". Everything is subject to change and the rate of progress will be subject to the support of the ODC community.
+Some items are aspirational "stretch goals" at best, and the most appropriate course of action on some items will no doubt turn out to be "do nothing, just live with what we have". Everything is subject to change and the rate of progress will be subject to the support of the ODC community.
 
 ## Phase One: Postgis driver and v2 API Design
 
