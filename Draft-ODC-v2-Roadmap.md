@@ -62,7 +62,7 @@ Switch to odc-geo. Split develop branch into develop-1.x and develop-2.x branche
 ### Pre-Releases 2.0.0-preX: backwards incompatible unstable
 
 - _**API unstable and actively evolving.**_
-- _**Support for old API methods/behaviours progressively dropped*__
+- _**Support for old API methods/behaviours progressively dropped**_
 - Postgis index driver is now the default.
 - Bulk read/write operations.
 - Transaction API.
