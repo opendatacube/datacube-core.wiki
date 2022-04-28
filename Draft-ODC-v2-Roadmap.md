@@ -3,7 +3,10 @@
 **Date:** 2022-04-28
 **Author:** Paul Haesler (@SpacemanPaul)
 
-Suggested supplementary reading: [ODC-EP03 Replace the ODC Index and Internal Database API](ODC-EP-003---Replace-the-ODC-Index-and-Internal-Database-API) and [Overhaul of index driver layer](Index-layer-overhaul-plan)
+Suggested supplementary reading: 
+- [ODC-EP03 Replace the ODC Index and Internal Database API](ODC-EP-003---Replace-the-ODC-Index-and-Internal-Database-API) 
+- [ODC-EP06 Extract Geometry utilities into a Separate Package](ODC-EP-06---Extract-Geometry-Utilities-into-a-Separate-Package)
+- [Overhaul of index driver layer](Index-layer-overhaul-plan)
 
 ## Introduction
 
