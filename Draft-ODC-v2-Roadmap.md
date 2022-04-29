@@ -25,8 +25,21 @@ Some of the features/actions listed below may end up requiring breaking API chan
 
 - _**No backwards incompatible changes to the postgres/default index driver.**_
 - _**No backwards incompatible changes to index driver API or model layer API.**_
-- Proposed new backwards-incompatible APIs at index driver and model layers for odc v2 drafted and discussed. e.g. Changes to lineage handling and model layer structure, as discussed in EP-003 will require API breakages. 
 - Progressively remove support for behaviour flagged as "deprecated" in 1.8.6, cleaning up code as permitted.
+- Proposed new backwards-incompatible APIs at index driver and model layers for odc v2 drafted and discussed. 
+  - As much as possible, the new index API should be: simple, flexible, internally consistent and modular.
+  - Query methods should be streamable.
+  - bulk add/get/update/remove methods
+  - Methods that are syntactic sugar for lower-level methods should be moved to the high-level API and/or the top-level object.
+  - Models should know their index. This would be either the index the model was read from or the index the model is added to.  Dynamically created or unsaved models may have a None index, or it may be passed in when created/constructed.
+  - Changes to lineage handling:
+    - Lineage API methods deal with UUIDs only.  Drop existing "source_filter" query options (or expose as syntatic sugar in high level)
+    - Lineage as UUID-only, metadata-only (no loading info), or full-fledged loadable datasets, all supported.
+  - Transaction handling.  Currently using transactions requires dealing directly with a sqlalchemy database connection.
+  - Change to product matching rules, as discussed in EP-03.
+  - Overhaul of model layer API from both the index layer and read/load layer perspectives. Some example ideas in EP03.
+  - Product level data summary data
+  - Standardise time dimension conventions - particularly with regard to products that have a single acquisition time vs statistical products that cover multiple days worth of acquisitions.
 - New postgis index driver, flagged in this phase as "experimental", meaning no guarantee of a non-destructive migration path from databases created by previous releases.
   - Create postgis index driver, initially as clone of postgres driver. Flag as "experimental".
   - Drop support for non-EO3-compatible geospatial metadatatypes.  Non-geospatial metadata types (e.g. telemetry) still supported for meta-data and lineage only.
