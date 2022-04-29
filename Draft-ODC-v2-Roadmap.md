@@ -58,7 +58,7 @@ Some of the features/actions listed below may end up requiring breaking API chan
   - Smarter metadata search indexes
   - Further cleanup and optimisation of database schema.
 
-When the "experimental" flag comes off the postgis index driver and a draft v2 API has the support of the Steering Council and the broader ODC community. We can progress to the next phase.
+When the "experimental" flag comes off the postgis index driver and a draft v2 API has the support of the Steering Council and the broader ODC community, we can progress to the next phase.
 
 ## Phase Two: Active v2 development
 
