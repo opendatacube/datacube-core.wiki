@@ -10,8 +10,8 @@ Kirill Kouzoubov
 
 ### State
 
-* [x] Under Discussion
-* [ ] In Progress
+* [ ] Under Discussion
+* [x] In Progress
 * [ ] Completed
 * [ ] Rejected
 * [ ] Deferred
@@ -38,6 +38,8 @@ Additionally I believe this would allow for more rapid experimentation with data
 ## Voting
 
 Approved: Paul Haesler, Imam Alam, Robert Woodcock
+
+This Enhancement Proposal is included on the [ODCv2 Road Map](ODC-v2-Roadmap).
 
 ## Enhancement Proposal Team
 
