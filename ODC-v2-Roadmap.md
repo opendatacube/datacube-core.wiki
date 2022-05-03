@@ -1,19 +1,38 @@
-# Proposed ODC v2 Roadmap
+# ODC v2 Roadmap
 
 **Date:** 2022-04-28
 
 **Author:** Paul Haesler (@SpacemanPaul)
 
 Suggested supplementary reading: 
+
 - [ODC-EP03 Replace the ODC Index and Internal Database API](ODC-EP-003---Replace-the-ODC-Index-and-Internal-Database-API) 
 - [ODC-EP06 Extract Geometry utilities into a Separate Package](ODC-EP-06---Extract-Geometry-Utilities-into-a-Separate-Package)
 - [Overhaul of index driver layer](Index-layer-overhaul-plan)
 
+## Background
+
+EP03 raises several technical shortcomings with current ODC index and datamodel APIs and offers suggestions for improvements. It is a little out of date, in that it was written before version 1.8. Some of the most pressing issues raised in EP03 were addressed with the introduction of the EO3 metadata type, however backwards compatible support for non-EO3 metadata types hinders further architectural change.
+
+Recent unreleased commits to datacube-core have validated the ability of the ODC to support multiple index drivers, with a trivial "null" index that is always empty, and a non-persistent "in-memory" index as test implementations.
+
+A significant issue raised in EP03 is the poor performance of the current postgres driver, particularly with respect to spatial queries. Successful experiments on postgis spatial indexes over large ODC databases have been performed by the datacube-ows project, with OWS database searches are an order of magnitude faster than the current ODC native queries.  The OWS approach is a high-maintenance overlay however, and can only be taken further within datacube-core.
+
 ## Introduction
 
-This is intended as a somewhat aspirational/optimistic list of things to work on, and the rough order in which they would need to be tackled, superceding the [Overhaul of index driver layer](Index-layer-overhaul-plan) plan.
+This roadmap intended as a somewhat aspirational/optimistic list of things to work on, and the rough order in which they would need to be tackled, superceding the [Overhaul of index driver layer](Index-layer-overhaul-plan) plan.  This document will continue to evolve as progress is made.
 
 Some items are aspirational "stretch goals" at best, and the most appropriate course of action on some items will no doubt turn out to be "do nothing, just live with what we have". Everything is subject to change and the rate of progress will be subject to the support of the ODC community.
+
+Therefore this roadmap has been developed with the intention that a steady flow tangible benefits are delivered throughout.  If progress stalls at any particular point, the ODC community should still be better off than if no progress had been made at all.
+
+## Summary of Roadmap Phases
+
+1. A postgis index driver is developed, initially cloned from the postgres driver.  Index driver API remains fully backward compatible.  A detailed design for new index driver and datamodel APIs is drafted and discussed.
+2. Develop branch forks into separate v1 and v2 branches:
+   1. 1.x releases providing transitional APIS, deprecation of upcoming breaking changes, and support for migrating databases to the new postgis driver.
+   2. 2.0-preX implementing the new APIs discussed above.
+3. Release datacube-core 2.0.0.  postgres driver available as read-only stub for migration, postgis driver is now the default. Continue maintenance support for 1.x releases for 6-12 months
 
 ## Phase One: Postgis driver and v2 API Design
 
