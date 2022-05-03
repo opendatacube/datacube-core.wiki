@@ -13,9 +13,7 @@ The following proposals are currently being set up and/or voted on.
 - [ODC-EP06 Extract Geometry utilities into a Separate Package](ODC-EP-06---Extract-Geometry-Utilities-into-a-Separate-Package)
 
 ## Active Proposals
-These proposals have been accepted, and are now tracked in the respective project and issue(s).
-
-- [Overhaul of index driver layer](Index-layer-overhaul-plan)
+See the [ODCv2 Road Map](ODC-v2-Roadmap) (which addresses EP-03 and EP-06).
 
 ## Completed Proposals
 These proposals have been completed, and have been made available in a public release.
