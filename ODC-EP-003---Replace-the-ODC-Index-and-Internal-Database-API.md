@@ -20,6 +20,8 @@ assumptions and design flaws which are limiting future ODC development.
 This proposal is for a replacement of the ODC Index and Database API and
 a change in the internal model of *Datasets*.
 
+This Enhancement Proposal has been partially addressed by EO3 support in ODC v1.8.  Most of the remainder of the proposal is included in the [ODCv2 Road Map](ODC-v2-Roadmap).
+
 ## Summary of proposed changes
 
 Key changes suggested are documented in detail below, but include the following:
