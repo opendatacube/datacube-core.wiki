@@ -60,7 +60,7 @@ Some of the features/actions listed below may end up requiring breaking API chan
   - Product level data summary data
   - Standardise time dimension conventions - particularly with regard to products that have a single acquisition time vs statistical products that cover multiple days worth of acquisitions.
 - New postgis index driver, flagged in this phase as "experimental", meaning no guarantee of a non-destructive migration path from databases created by previous releases.
-  - Create postgis index driver, initially as clone of postgres driver. Flag as "experimental".
+  - Create postgis index driver, initially as clone of postgres driver. Flag as "experimental". (#1248)
   - Drop support for non-EO3-compatible geospatial metadatatypes.  Non-geospatial metadata types (e.g. telemetry) still supported for meta-data and lineage only.
   - Cleanup non-EO3 code, and optimise for EO3.
   - Switch to a proper database migrations framework.
