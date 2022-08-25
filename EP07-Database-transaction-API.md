@@ -84,6 +84,7 @@ with dc.index.transaction() as trans:
 ```
 # Manual low-level transaction management (not recommended, but supported)
 trans = dc.index.transaction()
+# Transaction is initially active - no need to call begin_transaction.
 dc.index.datasets.update(ds1, transaction=trans)
 dc.index.datasets.update(ds2, transaction=trans)
 trans.rollback()
