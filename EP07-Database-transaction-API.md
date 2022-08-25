@@ -82,24 +82,24 @@ with dc.index.transaction() as trans:
 ```
 
 ```
-   # Manual low-level transaction management (not recommended, but supported)
-   trans = dc.index.transaction()
-   dc.index.datasets.update(ds1, transaction=trans)
-   dc.index.datasets.update(ds2, transaction=trans)
-   trans.rollback()
-   # ds1 and ds2 are NOT updated in the database
-   try:
-      dc.index.datasets.update(ds3, transaction=trans)
-   except InactiveTransactionException:
-      # Update of ds3 will raise an exception as transaction is not active after rollback
-      pass
-   # Manually start a new transaction:
-   trans.begin_transaction()
-   dc.index.datasets.update(ds4, transaction=trans)
-   dc.index.datasets.update(ds5, transaction=trans)
-   trans.commit()
-   # ds4 and ds5 ARE updated in the database
-   # Transaction is now inactive. No further cleanup required.
+# Manual low-level transaction management (not recommended, but supported)
+trans = dc.index.transaction()
+dc.index.datasets.update(ds1, transaction=trans)
+dc.index.datasets.update(ds2, transaction=trans)
+trans.rollback()
+# ds1 and ds2 are NOT updated in the database
+try:
+   dc.index.datasets.update(ds3, transaction=trans)
+except InactiveTransactionException:
+   # Update of ds3 will raise an exception as transaction is not active after rollback
+   pass
+# Manually start a new transaction:
+trans.begin_transaction()
+dc.index.datasets.update(ds4, transaction=trans)
+dc.index.datasets.update(ds5, transaction=trans)
+trans.commit()
+# ds4 and ds5 ARE updated in the database
+# Transaction is now inactive. No further cleanup required.
 ```
 
 ## Feedback
