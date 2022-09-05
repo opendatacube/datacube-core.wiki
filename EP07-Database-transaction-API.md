@@ -111,6 +111,8 @@ trans.commit()
 
 ## Voting
 
+Approved (with Kirill's suggestion) in Steering Council meeting September 2022.
+
 ## Enhancement Proposal Team
 * Paul Haesler (@SpacemanPaul)
 
