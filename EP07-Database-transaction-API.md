@@ -107,6 +107,8 @@ trans.commit()
 * Robert Woodcock (@woodcockr)
   * This looks good to me. Straightforward context and if need be manual handling. Provides the opportunity for the transaction benefit. Further optimisation can be performed through incremental changes to other code. I'm not overly familiar with all the database code in ODC these days but I am familiar with the impact of not having the transaction handling. Get's my vote.
 
+*Kirill suggests using thread-local storage instead of the user managing the Transaction manually.
+
 ## Voting
 
 ## Enhancement Proposal Team
