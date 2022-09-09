@@ -79,7 +79,8 @@ with dc.index.transaction() as trans:
 ```
 # Manual low-level transaction management (not recommended, but supported)
 trans = dc.index.transaction()
-# Transaction is initially active - no need to call begin_transaction.
+# Transaction is activated by ContextManager semantics - No `with` means we need to call begin manually.
+trans.begin()
 dc.index.datasets.update(ds1)
 dc.index.datasets.update(ds2)
 trans.rollback()
@@ -89,7 +90,7 @@ trans.rollback()
 dc.index.datasets.update(ds3)
 
 # Manually start a new transaction:
-trans.begin_transaction()
+trans.begin()
 dc.index.datasets.update(ds4)
 dc.index.datasets.update(ds5)
 trans.commit()
