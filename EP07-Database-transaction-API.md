@@ -87,6 +87,7 @@ trans.rollback()
 # ds1 and ds2 are NOT updated in the database
 
 # No active thread-local transaction, so update() manages it's own internal transaction.
+# (ds3 IS updated in the database)
 dc.index.datasets.update(ds3)
 
 # Manually start a new transaction:
