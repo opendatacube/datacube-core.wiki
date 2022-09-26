@@ -44,38 +44,39 @@ Some of the features/actions listed below may end up requiring breaking API chan
 
 - _**No backwards incompatible changes to the postgres/default index driver.**_
 - _**No backwards incompatible changes to index driver API or model layer API.**_
-- Progressively remove support for behaviour flagged as "deprecated" in 1.8.6, cleaning up code as permitted.
+- Progressively remove support for behaviour flagged as "deprecated" in 1.8.6, cleaning up code as permitted. (underway)
 - Proposed new backwards-incompatible APIs at index driver and model layers for odc v2 drafted and discussed. 
   - As much as possible, the new index API should be: simple, flexible, internally consistent and modular.
   - Query methods should be streamable.
   - bulk add/get/update/remove methods
+  - Lightweight context-manager based transaction API. [ODC-EP07 Database Transaction API](EP07-Database-transaction-API)
   - Methods that are syntactic sugar for lower-level methods should be moved to the high-level API and/or the top-level object.
   - Models should know their index. This would be either the index the model was read from or the index the model is added to.  Dynamically created or unsaved models may have a None index, or it may be passed in when created/constructed.
   - Changes to lineage handling:
     - Lineage API methods deal with UUIDs only.  Drop existing "source_filter" query options (or expose as syntatic sugar in high level)
     - Lineage as UUID-only, metadata-only (no loading info), or full-fledged loadable datasets, all supported.
-  - Transaction handling.  Currently using transactions requires dealing directly with a sqlalchemy database connection.
+  - Transaction handling. ([ODC-EP07 Database Transaction API](EP07-Database-transaction-API) [PR #1318](https://github.com/opendatacube/datacube-core/pull/1318))
   - Change to product matching rules, as discussed in EP-03.
   - Overhaul of model layer API from both the index layer and read/load layer perspectives. Some example ideas in EP03.
   - Product level data summary data
   - Standardise time dimension conventions - particularly with regard to products that have a single acquisition time vs statistical products that cover multiple days worth of acquisitions.
 - New postgis index driver, flagged in this phase as "experimental", meaning no guarantee of a non-destructive migration path from databases created by previous releases.
-  - Create postgis index driver, initially as clone of postgres driver. Flag as "experimental". [#1248](https://github.com/opendatacube/datacube-core/pull/1248)
-  - Drop support for non-EO3-compatible geospatial metadatatypes.  Non-geospatial metadata types (e.g. telemetry) still supported for meta-data and lineage only.
-  - Cleanup non-EO3 code, and optimise for EO3.
+  - Create postgis index driver, initially as clone of postgres driver. Flag as "experimental". (Done)
+  - Drop support for non-EO3-compatible geospatial metadatatypes.  Non-geospatial metadata types (e.g. telemetry) still supported for meta-data and lineage only. (Done)
+  - Cleanup non-EO3 code, and optimise for EO3. (Underway)
   - Switch to a proper database migrations framework.
   - Smarter temporal index.
-  - Geospatial indexes:
-    - New index API method to create a geospatial index for a CRS. (EPSG:4326 created on init by default?)
-    - All datasets with extent polygons that can be validly projected to the CRS are automatically added to the index. 
-    - Metadata/lineage-only datasets are excluded from geospatial indexes.
-    - Datasets whose extents cannot be safely reprojected into a geospatial index's CRS are excluded from that index.
+  - Geospatial indexes: (Done)
+    - New index API method to create a geospatial index for a CRS. (EPSG:4326 created on init by default) (Done)
+    - All datasets with extent polygons that can be validly projected to the CRS are automatically added to the index. (Done)
+    - Metadata/lineage-only datasets are excluded from geospatial indexes. (Done)
+    - Datasets whose extents cannot be safely reprojected into a geospatial index's CRS are excluded from that index. (Done)
     - New API search parameter to search by geometry: 
-    - Existing lat/lon searches redirected to new geometric search parameter.
-    - If no geospatial index exists for the search geometry CRS, project to 4326?
-    - The postgres driver obviously won’t support geospatial indexes – and will convert search geometries to a 4326 bounding box.
+    - Existing lat/lon searches redirected to new geometric search parameter. (Done)
+    - If no geospatial index exists for the search geometry CRS, project to 4326. (Done)
+    - The postgres driver obviously won’t support geospatial indexes – and will convert search geometries to a 4326 bounding box. (Done)
   - Smarter metadata search indexes
-  - Further cleanup and optimisation of database schema.
+  - Further cleanup and optimisation of database schema. (Underway)
 
 When the "experimental" flag comes off the postgis index driver and a draft v2 API has the support of the Steering Council and the broader ODC community, we can progress to the next phase.
 
