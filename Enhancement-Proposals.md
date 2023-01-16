@@ -11,7 +11,6 @@ The following proposals are currently being set up and/or voted on.
 - [ODC-EP04 Use alternative Index Backends](ODC-EP-004---Use-alternative-index-backends)
 - [ODC-EP05 Support WMTS API based dataset locations](ODC-EP-005-Support-WMTS-API-based-dataset-locations)
 - [ODC-EP06 Extract Geometry utilities into a Separate Package](ODC-EP-06---Extract-Geometry-Utilities-into-a-Separate-Package)
-- [ODC-EP07 Database Transaction API](EP07-Database-transaction-API)
 
 ## Active Proposals
 See the [ODCv2 Road Map](ODC-v2-Roadmap) (which addresses EP-03 and EP-06).
@@ -20,6 +19,6 @@ See the [ODCv2 Road Map](ODC-v2-Roadmap) (which addresses EP-03 and EP-06).
 These proposals have been completed, and have been made available in a public release.
 
 - [ODC-EP01 Add Support for 3D Datasets](ODC-EP-001---Add-Support-for-3D-Datasets)
-
+- [ODC-EP07 Database Transaction API](EP07-Database-transaction-API)
 ## Deferred and Rejected Proposals
 The following proposals have not been accepted, either deferred to a later time based on planning, or rejected based on concerns mentioned during the submission process.
