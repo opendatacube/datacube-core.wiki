@@ -163,11 +163,11 @@ Retrieve a Dataset from the index.  If `include_sources` is True then the full r
 
 **Proposed/v2 behaviour:** Source lineage information returned as a `LineageTree` object in the `source_tree` field of the root (and only) Dataset.
 
-Add new parameter `include_deriveds=False` - if true, also return derived lineage informaton as a `LineageTree` object in the `derived_tree` field of the Dataset.
+Add new parameter `include_deriveds=False` - if true, also return derived lineage information as a `LineageTree` object in the `derived_tree` field of the Dataset.
 
 ##### `add(ds, with_lineage=True)`
 
-** Current/Legacy behaviour:**
+**Current/Legacy behaviour:**
 
 ```
 # :param with_lineage:
@@ -181,7 +181,7 @@ Add new parameter `include_deriveds=False` - if true, also return derived lineag
 
 1. Lineage data is assumed to be stored in `source_tree` and `derived_tree` fields of `ds`.
 
-2. `with_lineage` argument is ignored (and is dropped all together in v2).  Always record lineage relations only (both sourcewards and derivedwards).  
+2. `with_lineage` argument is ignored (and is dropped all together in v2).  Always record lineage relations only (both sourcewards and derivedwards, as provided in the Dataset object).  
 
 ##### `search(..., source_fields=None)`
 
@@ -195,32 +195,34 @@ Propose v2 drop support for `source_fields` argument.
 
 **Proposed:** 
 
- - Replace both methods with a new method `get_derived_tree(id)` that returns a derived-direction `LineageTree` with the named ID at the root.
- - Add corresponding new `get_source_tree(id)` method that returns a source-direction `LineageTree` with the named ID at the root.
+ - Do not implement old API in a driver that `supports_external_lineage` deprecation warning.
+ - Add a new method `get_derived_tree(id, max_depth=0)` that returns a derived-direction `LineageTree` with the named ID at the root. Recurse
+   to `max_depth` levels of recursion (0, the default means no maximum depth, keep building as deep as you have to.)
+ - Add corresponding new `get_source_tree(id, max_depth=0)` method that returns a source-direction `LineageTree` with the named ID at the root.
 
 #### Bulk read/write methods.
 
 Current bulk read/write methods are flagged as being unstable (i.e. subject to further change).
 
-Propose adding new bulk read/write methods for lineage data.  Would operate with flat records (not full LineageTrees) and would be similar in format to the existing (unstable) bulk read/write methods.
-
-Stablisation of bulk read/write and cloning API methods is a subject for another EP.
+I propose adding new bulk read/write methods for lineage data. These would operate with flat records (not full LineageTrees) and would be similar in format to the existing (unstable) bulk read/write methods.  Details of these new bulk methods and stabilisation of the existing read/write and cloning API methods is a deferred to a future EP.
 
 ## Feedback
 
+*Edit and add your comments here*
+
 ### Known outstanding issues
 
-Current EO3 metadata standard (i.e. what is recorded in the yaml dataset metadata document, as read at indexing time) supports:
+Current EO3 metadata standard (i.e. what is recorded in the json stac or yaml dataset metadata document, as read at indexing time) supports:
 
 1) Source lineage only, only one level-deep.
-2) DOES support multiple source IDs for a single classifier, but this is currently overwritten and flattened at index time.
+2) DOES support multiple source IDs for a single classifier, but this is currently overwritten and flattened by the ODC at index time.
 
 Although the API enhancements in this EP can proceed with the current EO3 metadata format, this EP may be an appropriate place to consider adding (optional) extensions to the EO3 format to support:
 
 1) nested lineage; and
 2) derived as well as source lineage
 
-If any extensions to the EO3 format are to be made, the should be made as part of a larger effort to draft a more formal standarised definition the EO3 format.
+If any extensions to the EO3 format are to be made, the should be made as part of a larger effort to draft a more formal definition the EO3 format.
 
 ## Voting
 
