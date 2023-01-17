@@ -144,13 +144,9 @@ For index drivers supporting the new data model described above, and exclusively
 
 Retrieve a Dataset from the index.  If `include_sources` is True then the full recursive source lineage information is packaged in the returned Dataset.
 
-**Current/Legacy behaviour:**
+**Current/Legacy behaviour:**  Source lineage information returned as nested Dataset objects in the `sources` field of the root Dataset.
 
-Source lineage information returned as nested Dataset objects in the `sources` field of the root Dataset.
-
-**Proposed/v2 behaviour:**
-
-Source lineage information returned as a `LineageTree` object in the `source_tree` field of the root (and only) Dataset.
+**Proposed/v2 behaviour:** Source lineage information returned as a `LineageTree` object in the `source_tree` field of the root (and only) Dataset.
 
 Add new parameter `include_deriveds=False` - if true, also return derived lineage informaton as a `LineageTree` object in the `derived_tree` field of the Dataset.
 
