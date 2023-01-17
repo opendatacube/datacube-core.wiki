@@ -3,7 +3,7 @@
 
 ## Overview
 
-The existing data model and API for lineage/source data is a barrier to efficient implementation, and has other issues as raised below.
+The existing data model and API for lineage/source data is constrained by decisions made a long time ago to meet requirements that no longer exist.  The current API is a significant barrier to efficient reimplementation of key operational bottlenecks in the datacube index layer.
 
 Several elements of this EP have been flagged previously in:
 
@@ -12,8 +12,7 @@ Several elements of this EP have been flagged previously in:
 - [Overhaul of index driver layer](Index-layer-overhaul-plan)
 - [ODCv2 Road Map](ODC-v2-Roadmap)
 
-This Enhancement Proposal outlines a specific data model, API and migration path within the context of the ODCv2 road map.
-
+This Enhancement Proposal outlines a new data model and API for a new and migration path within the context of the ODCv2 road map.
 
 ### Proposed By
 
@@ -32,10 +31,10 @@ Paul Haesler (@SpacemanPaul)
 Issues with the current implementation of lineage/sources include:
 
 * A lineage relationship between two datasets can only be recorded in an index if both datasets already exist in the index, this unnecessarily
-  complicates indexing, and prevents the recording of derivation from datasets stored in another index.
-* A unique index on (source_dataset, classifier), requiring arbitrary multiplication of classifiers (e.g. ard1, ard2, etc for geomedian)
+  complicates indexing, and prevents the recording of derivation from datasets stored in another index (external lineage).
+* A unique index on (source_dataset, classifier), requiring arbitrary multiplication of classifiers (e.g. ard1, ard2, etc for geomedian) - (in general requiring a rewriting of the source eo3 document!)
 * The "source_field" search API greatly complicates the search API and is rarely used.
-* Lineage trees are only handled in the API with fully populated trees of Dataset objects which presents obstacles to addressing any of the above issues.
+* Lineage trees are only handled in the API with fully populated trees of Dataset objects which presents which is not compatible with external lineage.
 
 ## Proposal
 
@@ -45,7 +44,11 @@ Issues with the current implementation of lineage/sources include:
 2. `supports_external_lineage=False` means the index driver is fully compatible with existing APIs, and does not support new API features proposed herein.
 3. `supports_external_lineage=True` means the index driver supports the new API features proposed herein, and is therefore not fully compatible with legacy API.
 
-From the release of ODCv2, all index drivers must have `supports_external_lineage=True` and the legacy API will no longer be available.
+Subsequent v1.8.x releases will support both APIs, as per the active driver's `supports_external_lineage` flag.
+
+In v1.9.x loading an index driver that does not support external lineage will generate a deprecation warning.
+
+In v2.0.x all index drivers must support external lineage, and the legacy API and data model will no longer be supported.
 
 ### Minimal Database Representation
 
@@ -64,12 +67,16 @@ An index driver that `supports_external_lineage` must implement a database table
 
 An index driver that `supports_external_lineage` MAY implement a database table equivalent to:
 
-| Column        | Description         | Type   | Null? | Unique Indexes and other comments                                          |
-|---------------|---------------------|--------|-------|----------------------------------------------------------------------------|
-| dataset_id    | Dataset ID          |  UUID  |   N   | no enforced referential integrity to dataset table; Primary Key            |
-| home          | An ODC index        | String |   N   |                                                                            |
+| Column        | Description         | Type     | Null? | Unique Indexes and other comments                                          |
+|---------------|---------------------|----------|-------|----------------------------------------------------------------------------|
+| dataset_id    | Dataset ID          |  UUID    |   N   | no enforced referential integrity to dataset table; Primary Key            |
+| home          | An ODC index        |Char/Text |   N   |                                                                            |
 
-This table records the external database index that a particular dataset referenced by the lineage table resides in. If the table is implemented, it is not required that an external database be registered with a home in this table, and datasets that do exist in the index may also be registered in this table.
+This table records an optional text value that may be associated with particular datasets referenced by the lineage table that may be external.  The home field is provided to record an identifier for the database/index that the dataset is known to reside in. It is not interpreted by the API, but could be used to contain e.g. an index name from a shared config file, a database connection string, or a uri.
+
+If the table is implemented, it is not required that an external database be registered with a home in this table, and datasets that do exist in the index may also be registered in this table.  The value and significance of home is entirely user-defined.
+
+`index.supports_external_home` should be set to True if this table is provided.  Otherwise the driver that does not implement this table may ignore all behaviour regarding `home` in this EP.
 
 ### Standard API Representation
 
@@ -80,35 +87,43 @@ In the proposed API, lineage information is represented by a LineageTree:
 `datacube.index.types.LineageTree`:
 
 ``` 
+from dataclasses import dataclass
 from enum import Enum
 from uuid import UUID
-from typing import NamedTuple, Optional
+from typing import Mapping, Optional, Sequence
 
 class LineageDirection(Enum):
     SOURCES = 1   # Tree shows all source datasetss of the root node.
     DERIVED = 2   # Tree shows all derived datasets of the root node.
 
-class LineageTree(NamedTuple):
+@dataclass
+class LineageTree:
     direction: LineageDirection   # Whether this is a node in a source tree or a derived tree
     dataset_id: UUID              # The dataset id associated with this node
-    home: Optional[str] = None    # The home index associated with this node's dataset
-    children: Optional[Mapping[str, Sequence["LineageNode"]]] = None
+    children: Optional[Mapping[str, Sequence["LineageTree"]]] = None
                                   # An optional sequence of lineage nodes of the same direction as this node. The keys of the mapping
                                   # are classifier strings.  children=None means that there may be children in the database.  children={}
                                   # means there are no children in the database.
                                   # children represent source datasets or derived datasets depending on the direction.
+    home: Optional[str] = None    # The home index associated with this node's dataset
 ```
+
+LineageTree may be implemented a `NamedTuple` or `dataclass` or a fully fledged class.
 
 A LineageTree may represent the sources of the root dataset (and the sources' sources, and the sources' sources' sources, etc.) OR datasets derived from the root dataset (and datasets derived from datasets derived from the root dataset, etc.), but not both at once.
 
-Optional new properties to be added to the `Dataset` model:
+Optional new properties to be added to the `Dataset` model and it's constructor:
 
 ```
-source_tree: Optional[LineageTree]    # Assumed to be of "source" direction
-derived_tree: Optional[LineageTree]   # Assumed to be of "derived" direction
+source_tree: Optional[LineageTree]=None    # Assumed to be of "source" direction
+derived_tree: Optional[LineageTree]=None   # Assumed to be of "derived" direction
 ```
 
-The existing optional `sources` property will be deprecated and not populated by an index driver that `supports_external_lineage`
+v.1.8.x: The existing optional `sources` property not populated by an index driver that `supports_external_lineage`, and `source_tree` and `derived_tree` will not populated by an index driver that does not.
+
+v1.9.x: The sources property becomes deprecated.
+
+v2.0.0: The sources property will be removed.
 
 ### Old/Legacy Lineage API methods
 
@@ -134,7 +149,7 @@ DatasetOrError = Union[
 ]
 ```
 
-Currently, lineage information is packed into the Dataset object as nested Dataset objects.
+Currently, lineage information is packed into the Dataset object as nested Dataset objects in the `source` property.
 
 For index drivers supporting the new data model described above, and exclusively in ODCv2, lineage information will instead by packed into the Dataset object as a source `LineageTree` in the source_tree property, as discussed above.
 
