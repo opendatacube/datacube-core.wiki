@@ -84,7 +84,7 @@ In the current/legacy API, lineage information is always represented as a nestin
 
 In the proposed API, lineage information is represented by a LineageTree:
 
-`datacube.index.types.LineageTree`:
+`datacube.model.LineageTree`:
 
 ``` 
 from dataclasses import dataclass
@@ -108,7 +108,7 @@ class LineageTree:
     home: Optional[str] = None    # The home index associated with this node's dataset
 ```
 
-LineageTree may be implemented a `NamedTuple` or `dataclass` or a fully fledged class.
+LineageTree may be implemented a `NamedTuple` or `dataclass` or a fully fledged class (i.e. TBD).
 
 A LineageTree may represent the sources of the root dataset (and the sources' sources, and the sources' sources' sources, etc.) OR datasets derived from the root dataset (and datasets derived from datasets derived from the root dataset, etc.), but not both at once.
 
