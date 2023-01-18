@@ -189,9 +189,9 @@ Legacy API allows searching by metadata on source dataset.
 
 Propose v2 drop support for `source_fields` argument.
 
-##### `get_derived(id)`  (and `get_derived_ids(id)`)
+##### `get_derived(id)`
 
-**Currently:** Return a list of datasets (or dataset ids) that are derived from the named dataset id.
+**Currently:** Return a list of datasets that are derived from the named dataset id.
 
 **Proposed:** 
 
