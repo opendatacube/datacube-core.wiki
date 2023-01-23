@@ -12,7 +12,7 @@ Several elements of this EP have been flagged previously in:
 - [Overhaul of index driver layer](Index-layer-overhaul-plan)
 - [ODCv2 Road Map](ODC-v2-Roadmap)
 
-This Enhancement Proposal outlines a new data model and API for a new and migration path within the context of the ODCv2 road map.
+This Enhancement Proposal outlines a new data model and API for dataset lineage and a migration path within the context of the ODCv2 road map.
 
 ### Proposed By
 
