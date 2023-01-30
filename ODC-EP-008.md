@@ -208,6 +208,12 @@ I propose adding new bulk read/write methods for lineage data. These would opera
 
 ## Feedback
 
+Comments from the author:
+
+1. Allow indexing lineage data ONLY from metadata files (with an optional "home").
+2. Maybe home should be two fields?  For index and product?
+3. Do `get_derived_tree` and `get_source_tree` (and future bulk r/w methods) belong in a separate index resource?  e.g. `dc.index.lineage.get_derived_tree()`
+
 *Edit and add your comments here*
 
 ### Known outstanding issues
