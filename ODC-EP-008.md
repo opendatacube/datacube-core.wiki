@@ -207,7 +207,7 @@ Methods:
    to `max_depth` levels of recursion (0, the default means no maximum depth, keep building as deep as you have to.)
  - Add corresponding new `get_source_tree(id, max_depth=0)` method that returns a source-direction `LineageTree` with the named dataset ID at the root.
  - New method `add(tree: LineageTree, replace=False)` - add lineage information only to the index.  Merges with existing lineage, if any.  Conflicts between existing lineage and the supplied tree trigger an error, unless `replace` is True, in which case the conflicting information is removed and the supplied tree is treated as authoritative.
- - New method `remove_lineage(id, direction, recursive=False)`   Remove all source or derived lineage for a dataset id - only to one level deep unless `recursive` is True.
+ - New method `remove_lineage(id, direction, max_depth=0)`   Remove all source or derived lineage for a dataset id - to the specified recursion depth (0, the default means keep recursing all the way.
 
 #### Bulk read/write methods.
 
