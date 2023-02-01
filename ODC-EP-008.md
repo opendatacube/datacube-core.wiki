@@ -237,7 +237,7 @@ Although the API enhancements in this EP can proceed with the current EO3 metada
 1) nested lineage; and
 2) derived as well as source lineage
 
-If any extensions to the EO3 format are to be made, the should be made as part of a larger effort to draft a more formal definition the EO3 format.
+If any extensions to the EO3 format are to be made, they should be made as part of a larger effort to draft a more formal definition the EO3 format.
 
 ## Voting
 
