@@ -196,9 +196,18 @@ Propose v2 drop support for `source_fields` argument.
 **Proposed:** 
 
  - Do not implement old API in a driver that `supports_external_lineage` deprecation warning.
- - Add a new method `get_derived_tree(id, max_depth=0)` that returns a derived-direction `LineageTree` with the named ID at the root. Recurse
+
+##### New Lineage API
+
+Add a new Index Resource `lineage`.  (i.e. `dc.index.lineage`  like existing `dc.index.products` and `dc.index.datasets`.
+
+Methods:
+
+ - Add a new method `get_derived_tree(id, max_depth=0)` that returns a derived-direction `LineageTree` with the named dataset ID at the root. Recurse
    to `max_depth` levels of recursion (0, the default means no maximum depth, keep building as deep as you have to.)
- - Add corresponding new `get_source_tree(id, max_depth=0)` method that returns a source-direction `LineageTree` with the named ID at the root.
+ - Add corresponding new `get_source_tree(id, max_depth=0)` method that returns a source-direction `LineageTree` with the named dataset ID at the root.
+ - New method `add(tree: LineageTree, replace=False)` - add lineage information only to the index.  Merges with existing lineage, if any.  Conflicts between existing lineage and the supplied tree trigger an error, unless `replace` is True, in which case the conflicting information is removed and the supplied tree is treated as authoritative.
+ - New method `remove_lineage(id, direction, recursive=False)`   Remove all source or derived lineage for a dataset id - only to one level deep unless `recursive` is True.
 
 #### Bulk read/write methods.
 
@@ -206,13 +215,13 @@ Current bulk read/write methods are flagged as being unstable (i.e. subject to f
 
 I propose adding new bulk read/write methods for lineage data. These would operate with flat records (not full LineageTrees) and would be similar in format to the existing (unstable) bulk read/write methods.  Details of these new bulk methods and stabilisation of the existing read/write and cloning API methods is a deferred to a future EP.
 
+#### CLI changes
+
+Some existing CLI commands/options will have to be updated to reflect the API changes above, and new CLI commands for handling lineage will need to be added.  In particular, a CLI command to index lineage information ONLY (i.e. don't index the dataset, just extract and save the lineage info.) would be desirable.
+
+The detailed specifications for these are deferred to a future EP.
+
 ## Feedback
-
-Comments from the author:
-
-1. Allow indexing lineage data ONLY from metadata files (with an optional "home").
-2. Maybe home should be two fields?  For index and product?
-3. Do `get_derived_tree` and `get_source_tree` (and future bulk r/w methods) belong in a separate index resource?  e.g. `dc.index.lineage.get_derived_tree()`
 
 *Edit and add your comments here*
 
