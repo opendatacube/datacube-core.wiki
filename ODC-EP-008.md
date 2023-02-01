@@ -52,9 +52,18 @@ In v2.0.x all index drivers must support external lineage, and the legacy API an
 
 ### Minimal Database Representation
 
-#### Lineage/Dataset-source table
+An index driver that `supports_external_lineage` must implement a database table equivalent to EITHER of the following:
 
-An index driver that `supports_external_lineage` must implement a database table equivalent to:
+#### Lineage relations as nodes in a many-to-many network database
+
+ - Similar to how lineage is tracked now, except dataset id is not enforced to exist in the database.
+ - Slower to read and write
+ - More storage-efficient
+ - Better indexed for search, 
+ - Enforces lineage consistency across the index.
+ - Fast consistent editing of individual nodes and relationships across whole index.
+
+##### Lineage/Dataset-source table
 
 | Column        | Description         | Type   | Null? | Unique Indexes and other comments                                          |
 |---------------|---------------------|--------|-------|----------------------------------------------------------------------------|
@@ -62,10 +71,7 @@ An index driver that `supports_external_lineage` must implement a database table
 | source_id     | Source Dataset ID   |  UUID  |   N   | no enforced referential integrity to dataset table; unique with derived_id |
 | classifier    | Lineage Type        | String |   N   | no unique indexes                                                          |
 
-
-#### Foreign Dataset Home table (optional):
-
-An index driver that `supports_external_lineage` MAY implement a database table equivalent to:
+##### Foreign Dataset Home table (optional):
 
 | Column        | Description         | Type     | Null? | Unique Indexes and other comments                                          |
 |---------------|---------------------|----------|-------|----------------------------------------------------------------------------|
@@ -76,7 +82,18 @@ This table records an optional text value that may be associated with particular
 
 If the table is implemented, it is not required that an external database be registered with a home in this table, and datasets that do exist in the index may also be registered in this table.  The value and significance of home is entirely user-defined.
 
-`index.supports_external_home` should be set to True if this table is provided.  Otherwise the driver that does not implement this table may ignore all behaviour regarding `home` in this EP.
+`index.supports_external_home` should be set to True if this table is provided.  Otherwise the driver that does not implement this table SHOULD always treat passed-in home as None, and return home as None.
+
+#### Lineage relations as JSON blobs
+
+ - Similar to how non-lineage dataset metadata is stored now.
+ - Much faster to read and write
+ - Less storage-efficient
+ - No lineage consistency across the index
+
+`home` values MUST be stored verbatim.
+
+### 
 
 ### Standard API Representation
 
