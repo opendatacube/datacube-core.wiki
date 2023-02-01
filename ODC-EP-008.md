@@ -50,20 +50,14 @@ In v1.9.x loading an index driver that does not support external lineage will ge
 
 In v2.0.x all index drivers must support external lineage, and the legacy API and data model will no longer be supported.
 
-### Minimal Database Representation
+### Database Representation
 
-An index driver that `supports_external_lineage` must implement a database table equivalent to EITHER of the following:
+Lineage relations as nodes in a many-to-many network database, similar to how lineage is tracked now, except the source and derived is not enforced to exist in the dataset table.
 
-#### Lineage relations as nodes in a many-to-many network database
+Other simpler representations are possible (e.g. just storing `LineageTree`s as JSON blobs - the `LineageTree` class is documented below), which allows reads and writes to be much
+faster. This approach might be fine for the in-memory index driver, but I think the postgis driver needs to be able to enforce a lineage consistency across a whole index.  Users who don't care about lineage consistency probably don't care about lineage at all.
 
- - Similar to how lineage is tracked now, except dataset id is not enforced to exist in the database.
- - Slower to read and write
- - More storage-efficient
- - Better indexed for search, 
- - Enforces lineage consistency across the index.
- - Fast consistent editing of individual nodes and relationships across whole index.
-
-##### Lineage/Dataset-source table
+#### Lineage/Dataset-source table
 
 | Column        | Description         | Type   | Null? | Unique Indexes and other comments                                          |
 |---------------|---------------------|--------|-------|----------------------------------------------------------------------------|
@@ -80,20 +74,7 @@ An index driver that `supports_external_lineage` must implement a database table
 
 This table records an optional text value that may be associated with particular datasets referenced by the lineage table that may be external.  The home field is provided to record an identifier for the database/index that the dataset is known to reside in. It is not interpreted by the API, but could be used to contain e.g. an index name from a shared config file, a database connection string, or a uri.
 
-If the table is implemented, it is not required that an external database be registered with a home in this table, and datasets that do exist in the index may also be registered in this table.  The value and significance of home is entirely user-defined.
-
-`index.supports_external_home` should be set to True if this table is provided.  Otherwise the driver that does not implement this table SHOULD always treat passed-in home as None, and return home as None.
-
-#### Lineage relations as JSON blobs
-
- - Similar to how non-lineage dataset metadata is stored now.
- - Much faster to read and write
- - Less storage-efficient
- - No lineage consistency across the index
-
-`home` values MUST be stored verbatim.
-
-### 
+It is not required that an external database be registered with a home in this table, and datasets that do exist in the index may also be registered in this table.  The value and significance of home is entirely user-defined.
 
 ### Standard API Representation
 
@@ -122,10 +103,11 @@ class LineageTree:
                                   # are classifier strings.  children=None means that there may be children in the database.  children={}
                                   # means there are no children in the database.
                                   # children represent source datasets or derived datasets depending on the direction.
+                                  # child nodes must have the same `direction` as the parent node.
     home: Optional[str] = None    # The home index associated with this node's dataset
 ```
 
-LineageTree may be implemented a `NamedTuple` or `dataclass` or a fully fledged class (i.e. TBD).
+LineageTree may be implemented as a `NamedTuple` or `dataclass` or a fully fledged class (i.e. TBD).
 
 A LineageTree may represent the sources of the root dataset (and the sources' sources, and the sources' sources' sources, etc.) OR datasets derived from the root dataset (and datasets derived from datasets derived from the root dataset, etc.), but not both at once.
 
@@ -170,7 +152,8 @@ Currently, lineage information is packed into the Dataset object as nested Datas
 
 For index drivers supporting the new data model described above, and exclusively in ODCv2, lineage information will instead by packed into the Dataset object as a source `LineageTree` in the source_tree property, as discussed above.
 
-#### `datacube.index.abstract.AbstractDatasetResource` (and driver specific implementations thereof)
+#### `datacube.index.abstract.AbstractDatasetResource`
+
 
 ##### `get(id, include_sources=False)`
 
@@ -212,11 +195,17 @@ Propose v2 drop support for `source_fields` argument.
 
 **Proposed:** 
 
- - Do not implement old API in a driver that `supports_external_lineage` deprecation warning.
+ - Raise `NotImplementedError` (and deprecation warning in legacy driver in 1.9)
 
 ##### New Lineage API
 
-Add a new Index Resource `lineage`.  (i.e. `dc.index.lineage`  like existing `dc.index.products` and `dc.index.datasets`.
+Add a new Index Resource `lineage`.  (i.e. `dc.index.lineage`  like existing `dc.index.products` and `dc.index.datasets`.)
+
+Abstract class definition with docstrings of API:
+
+```
+# TODO
+```
 
 Methods:
 
