@@ -36,6 +36,20 @@ Issues with the current implementation of lineage/sources include:
 * The "source_field" search API greatly complicates the search API and is rarely used.
 * Lineage trees are only handled in the API with fully populated trees of Dataset objects which presents which is not compatible with external lineage.
 
+### Summary of proposal:
+
+ - Index drivers can declare whether they support the old lineage API or the new "external lineage" API, with the old API being deprecated,
+   then dropped in v1.9 and v2.0 respectively.
+ - Decouple source and destination id columns from dataset table - allow lineage of external datasets to be tracked by id.
+ - Ability to optionally associate external ids with a named external index.
+ - New index resource API for saving, updating, removing and retrieving lineage trees (dataset its only).
+ - Internal API to convert between lineage trees and a flattened, indexed representation suitable for database representation and enforcing
+   lineage consistency across the database.
+ - Updates to Dataset model to support lineage trees.
+ - simple API that works in both the sourcewards and derivedwards directions.
+ - Drop support for old lineage-related API and CLI methods/options.
+ - Backwards-compatible extensions to `Doc2Dataset` interface to support the new lineage model.
+
 ## Proposal
 
 ### Migration Path
