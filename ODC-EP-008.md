@@ -124,6 +124,84 @@ v1.9.x: The sources property becomes deprecated.
 
 v2.0.0: The sources property will be removed.
 
+### Common internal index driver representation
+
+The `datacube.models.lineage.LineageRelations` class will be provided support converting back and forth and validating consistency between flattened dataset relations as are stored in the index under the proposed database representation above, and `LineageTree`s as presented to end-users in the public API.
+
+```
+class InconsistentLineageException(Exception):
+    """
+    Exception to raise on detecting inconsistent lineage.
+    """
+
+
+@dataclass
+class LineageRelation:
+    classifier: str
+    source_id: UUID
+    derived_id: UUID
+
+
+class LineageRelations:
+    """
+    A dynamically updatable indexed network of LineageRelations that enforces internal consistency.
+    """
+    def __init__(self,
+                 tree: Optional[LineageTree] = None,
+                 max_depth: int = 0,
+                 merge_with: Optional["LineageRelations"] = None) -> None:
+        """
+        Create an empty LineageRelations object.  
+        Merge in the data from a LineageTree and/or another LineageRelations object if supplied, raising 
+        InconsistentLineageException if either merge would result in inconsistent lineage.
+        """
+
+    def merge_new_lineage_relation(self, rel: LineageRelation) -> None:
+        """
+        Merge a new LineageRelation into this object.  Can raise InconsistentLineageException.
+        """
+
+    def merge(self, pool: "LineageRelations") -> None:
+        """
+        Merge another LineageRelations object into this one. Can raise InconsistentLineageException.
+        """
+
+    def merge_tree(self, tree: LineageTree,
+                                     parent_id: Optional[UUID] = None,
+                                     max_depth: int = 0) -> None:
+        """
+        Merge a LineageTree into this object. Can raise InconsistentLineageException on inconsistent lineage,
+        or circular dependencies or other potential triggers of infinite recursion.
+
+        Tree is walked to the requested maximum depth.  If max_depth is zero (the default), recurse indefinitely.
+
+        parent_id is to support recursive implementation and is normally left as None.
+        """
+
+    def relations_diff(self,
+                  existing_relations: Optional["LineageRelations"] = None,
+                  allow_updates: bool = False
+                 ) -> Tuple[
+                      Mapping[Tuple[UUID, UUID], str],
+                      Mapping[Tuple[UUID, UUID], str],
+                      Mapping[UUID, str],
+                      Mapping[UUID, str]
+                      ]:
+        """
+        To support the "replace" flag on Lineage API methods, as described below.
+
+        If the current object contains lineage information from a new LineageTree object passed in to be added to the index,
+        and existing_relations represents all potentially overlapping lineage data stored in the index, then this method returns
+        a tuple of mappings containing: new relations to be added to the database, existing relations to be updated in the database,
+        new homes to be added to the database and existing homes to be updated to the database.
+
+        Raises InconsistentLineageException if allow_updates is False and either update mapping is not empty.
+
+        Tuple(UUID, UUID) represents a (source_id, derived_id) pair.
+        """
+
+```
+
 ### Old/Legacy Lineage API methods
 
 #### `datacube.index.hl.Doc2Dataset`
