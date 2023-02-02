@@ -216,6 +216,7 @@ class LineageRelations:
 | `eo3`                     | Pre-process EO3 documents: auto/True/False. Default auto.                                                                                | All documents are EO3, so False not supported and auto==True                                                                                                             |
 | `home_index`              | *proposed new argument*                                                                                                                  | Optional string. If provided and implementation supports the foreign dataset home table, all lineage dataset ids will be recorded as belonging to this home index.       |
 | `source_tree`             | *proposed new argument*                                                                                                                  | Optional source-direction `LineageTree`.  If provided and `skip_lineage` is not False, lineage information is taken from this tree instead of from the dataset document. |
+| `max_depth`             | *proposed new argument*                                                                                                                  | Maximum depth to read source_tree to. default is 0, meaning recurse indefinitely. |
 
 The result of calling a Doc2Dataset objects is `DatasetOrError` which is defined as:
 
@@ -228,20 +229,22 @@ DatasetOrError = Union[
 
 Currently, lineage information is packed into the Dataset object as nested Dataset objects in the `source` property.
 
-For index drivers supporting the new data model described above, and exclusively in ODCv2, lineage information will instead by packed into the Dataset object as a source `LineageTree` in the source_tree property, as discussed above.
+For index drivers supporting the new data model described above, and exclusively in ODCv2, lineage information will instead by packed into the Dataset object as a source `LineageTree` in the source_tree property, as discussed above.  (Maybe truncated with respect to the source_tree passed in, as per `max_depth`.)
 
 #### `datacube.index.abstract.AbstractDatasetResource`
 
 
 ##### `get(id, include_sources=False)`
 
-Retrieve a Dataset from the index.  If `include_sources` is True then the full recursive source lineage information is packaged in the returned Dataset.
+Retrieve a Dataset from the index.  If `include_sources` is True then the full source lineage information is packaged in the returned Dataset.
 
-**Current/Legacy behaviour:**  Source lineage information returned as nested Dataset objects in the `sources` field of the root Dataset.
+**Current/Legacy behaviour:**  Source lineage information returned as nested Dataset objects in the `sources` field of the root Dataset, always fully recursive.
 
 **Proposed/v2 behaviour:** Source lineage information returned as a `LineageTree` object in the `source_tree` field of the root (and only) Dataset.
 
 Add new parameter `include_deriveds=False` - if true, also return derived lineage information as a `LineageTree` object in the `derived_tree` field of the Dataset.
+
+Add new parameter `max_depth=0` - limits the depth of source and/or derived lineage tree returned.  (0/default = no limit)
 
 ##### `add(ds, with_lineage=True)`
 
@@ -282,16 +285,78 @@ Add a new Index Resource `lineage`.  (i.e. `dc.index.lineage`  like existing `dc
 Abstract class definition with docstrings of API:
 
 ```
-# TODO
+
+class AbstractLineageResource(ABC):
+    """
+    Abstract base class for the Lineage portion of an index api.
+
+    All LineageResource implementations should inherit from this base class.
+
+    Note that this is a "new" resource only supported by new index drivers with `supports_external_lineage`
+    set to True.  If a driver does NOT support external lineage, it can use LegacyLineageResource below,
+    which is a minimal implementation of this resource that raises a NotImplementedError for all methods.
+    """
+
+    @abstractmethod
+    def get_derived_tree(self, id: DSID, max_depth: int = 0) -> LineageTree:
+        """
+        Extract a LineageTree from the index, with:
+            - "id" at the root of the tree.
+            - "derived" direction (i.e. datasets derived from id, datasets derived from
+              datasets derived from id, etc.)
+            - maximum depth as requested (default 0 = unlimited depth)
+
+        Tree may be empty (i.e. just the root node) if no lineage for id is stored.
+
+        :param id: the id of the dataset at the root of the returned tree
+        :param max_depth: Maximum recursion depth.  Default/Zero = unlimited depth
+        :return: A derived-direction Lineage tree with id at the root.
+        """
+
+    @abstractmethod
+    def get_source_tree(self, id: DSID, max_depth: int = 0) -> LineageTree:
+        """
+        Extract a LineageTree from the index, with:
+            - "id" at the root of the tree.
+            - "source" direction (i.e. datasets id was derived from, the dataset ids THEY were derived from, etc.)
+            - maximum depth as requested (default 0 = unlimited depth)
+
+        Tree may be empty (i.e. just the root node) if no lineage for id is stored.
+
+        :param id: the id of the dataset at the root of the returned tree
+        :param max_depth: Maximum recursion depth.  Default/Zero = unlimited depth
+        :return: A source-direction Lineage tree with id at the root.
+        """
+
+    @abstractmethod
+    def add(self, tree: LineageTree, max_depth: int = 0, replace: bool = False) -> None:
+        """
+        Add or update a LineageTree into the Index.
+
+        If the provided tree is inconsistent with lineage data already
+        recorded in the database, by default a ValueError is raised,
+        If replace is True, the provided tree is treated as authoritative
+        and the database is updated to match.
+
+        Raise Exception on error.
+
+        :param tree: The LineageTree to add to the index
+        :param max_depth: Maximum recursion depth. Default/Zero = unlimited depth
+        :param replace: If True, update database to match tree exactly.
+        """
+
+    @abstractmethod
+    def remove(self, id_: DSID, direction: LineageDirection, max_depth: int = 0) -> None:
+        """
+        Remove lineage information from the Index.
+
+        Raise Exception on error.
+        
+        :param id_: The Dataset ID to start removing lineage from.
+        :param direction: The direction in which to remove lineage (from id_)
+        :param max_depth: The maximum depth to which to remove lineage (0/default = no limit)
+        """
 ```
-
-Methods:
-
- - Add a new method `get_derived_tree(id, max_depth=0)` that returns a derived-direction `LineageTree` with the named dataset ID at the root. Recurse
-   to `max_depth` levels of recursion (0, the default means no maximum depth, keep building as deep as you have to.)
- - Add corresponding new `get_source_tree(id, max_depth=0)` method that returns a source-direction `LineageTree` with the named dataset ID at the root.
- - New method `add(tree: LineageTree, replace=False)` - add lineage information only to the index.  Merges with existing lineage, if any.  Conflicts between existing lineage and the supplied tree trigger an error, unless `replace` is True, in which case the conflicting information is removed and the supplied tree is treated as authoritative.
- - New method `remove_lineage(id, direction, max_depth=0)`   Remove all source or derived lineage for a dataset id - to the specified recursion depth (0, the default means keep recursing all the way.
 
 #### Bulk read/write methods.
 
