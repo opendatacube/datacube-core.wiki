@@ -384,6 +384,15 @@ Some existing CLI commands/options will have to be updated to reflect the API ch
 
 The detailed specifications for these are deferred to a future EP.
 
+### Notes on Lineage consistency
+
+The above design can easily detect/fix:
+
+1. a dataset ID with a different `home` to what is recorded in the index.
+2. a lineage reationship between two dataset ids with a different classifier to what is recorded in the index.
+
+The above design as it stands cannot detect all cases of circular dependency when saving lineage information, although can detect circular dependencies within a constructed LineageTree, and can catch cyclic relationships when loading from the index without falling into an infinite loop. It is hard to see how a cyclic relationships could be prevented in the general case without imposing a limit on the maxmimum depth of lineage trees.
+
 ## Feedback
 
 *Edit and add your comments here*
