@@ -58,9 +58,10 @@ Issues with the current implementation of lineage/sources include:
 2. `supports_external_lineage=False` means the index driver is fully compatible with existing APIs, and does not support new API features proposed herein.
 3. `supports_external_lineage=True` means the index driver supports the new API features proposed herein, and is therefore not fully compatible with legacy API.
 
-Subsequent v1.8.x releases will support both APIs, as per the active driver's `supports_external_lineage` flag.
+v1.9.0 will introduce the new Lineage API. Index drivers may optionally support external lineage.  Drivers that don't support external
+lineage will support the new API with additional error conditions for unknown lineage as much as possible.
 
-In v1.9.x loading an index driver that does not support external lineage will generate a deprecation warning.
+From v1.9.x (exact point to be determined) the old API will become deprecated.
 
 In v2.0.x all index drivers must support external lineage, and the legacy API and data model will no longer be supported.
 
@@ -125,6 +126,12 @@ LineageTree may be implemented as a `NamedTuple` or `dataclass` or a fully fledg
 
 A LineageTree may represent the sources of the root dataset (and the sources' sources, and the sources' sources' sources, etc.) OR datasets derived from the root dataset (and datasets derived from datasets derived from the root dataset, etc.), but not both at once.
 
+The LineageTree class will have a class method for reading an EO3 format source mapping into a (shallow) LineageTree.
+
+The LineageTree class will have a sub-tree search method for finding subtrees.
+
+Diamond relations are supported as follows: Only one node in a given LineageTree with a particular dataset ID can have it's `children` field populated - all others should have `children` set to `None` or `{}` (preferably None).
+
 Optional new properties to be added to the `Dataset` model and it's constructor:
 
 ```
@@ -132,7 +139,7 @@ source_tree: Optional[LineageTree]=None    # Assumed to be of "source" direction
 derived_tree: Optional[LineageTree]=None   # Assumed to be of "derived" direction
 ```
 
-v.1.8.x: The existing optional `sources` property not populated by an index driver that `supports_external_lineage`, and `source_tree` and `derived_tree` will not populated by an index driver that does not.
+v.1.9.0: The existing optional `sources` property not populated by an index driver that `supports_external_lineage`, and `source_tree` and `derived_tree` will not populated by an index driver that does not.
 
 v1.9.x: The sources property becomes deprecated.
 
@@ -229,10 +236,10 @@ class LineageRelations:
 | `skip_lineage`            | Strip out and ignore all lineage information.  Overrides `fail_on_missing_lineage` and `verify_lineage` if set. Default False.           | No change                                                                                                                                                                |
 | `eo3`                     | Pre-process EO3 documents: auto/True/False. Default auto.                                                                                | All documents are EO3, so False not supported and auto==True                                                                                                             |
 | `home_index`              | *proposed new argument*                                                                                                                  | Optional string. If provided and implementation supports the foreign dataset home table, all lineage dataset ids will be recorded as belonging to this home index.       |
-| `source_tree`             | *proposed new argument*                                                                                                                  | Optional source-direction `LineageTree`.  If provided and `skip_lineage` is not False, lineage information is taken from this tree instead of from the dataset document. |
-| `max_depth`             | *proposed new argument*                                                                                                                  | Maximum depth to read source_tree to. default is 0, meaning recurse indefinitely. |
 
-The result of calling a Doc2Dataset objects is `DatasetOrError` which is defined as:
+The callable signature of a Doc2Dataset object will have a new `source_tree: Optional[LineageTree] = None` keyword argument added.  If passed (and the Doc2Dataset object was created with an index that supports external lineage, and `skip_lineage` was not set), then the passed in source_tree is used as the source_tree of the Dataset object and the lineage recorded in metadata and home_index (if there is any) are ignored.
+
+The result of calling a Doc2Dataset object is `DatasetOrError` which is defined as:
 
 ```
 DatasetOrError = Union[
@@ -243,7 +250,7 @@ DatasetOrError = Union[
 
 Currently, lineage information is packed into the Dataset object as nested Dataset objects in the `source` property.
 
-For index drivers supporting the new data model described above, and exclusively in ODCv2, lineage information will instead by packed into the Dataset object as a source `LineageTree` in the source_tree property, as discussed above.  (Maybe truncated with respect to the source_tree passed in, as per `max_depth`.)
+For index drivers supporting the new data model described above, and exclusively in ODCv2, lineage information will instead by packed into the Dataset object as a source `LineageTree` in the source_tree property, as discussed above.
 
 #### `datacube.index.abstract.AbstractDatasetResource`
 
@@ -356,13 +363,13 @@ class AbstractLineageResource(ABC):
 
         :param tree: The LineageTree to add to the index
         :param max_depth: Maximum recursion depth. Default/Zero = unlimited depth
-        :param replace: If True, update database to match tree exactly.
+        :param allow_updates: If False, and database updates would be required to fully load, then an InconsistentLineageException is raised.
         """
 
     @abstractmethod
     def remove(self, id_: DSID, direction: LineageDirection, max_depth: int = 0) -> None:
         """
-        Remove lineage information from the Index.
+        Remove lineage information from the Index.  Does not affect the home table.
 
         Raise Exception on error.
         
@@ -370,6 +377,29 @@ class AbstractLineageResource(ABC):
         :param direction: The direction in which to remove lineage (from id_)
         :param max_depth: The maximum depth to which to remove lineage (0/default = no limit)
         """
+
+    @abstractmethod
+    def set_home(self, home: str, *args: DSID) -> int:
+        """
+        Set the home for one or more dataset ids.
+
+        :param home: The home string
+        :param args: One or more dataset ids
+        :returns: The number of records affected.  Normally len(args) or zero.
+        """
+
+    @abstractmethod
+    def clear_home(self, *args: DSID, home: Optional[str] = None) -> int:
+        """
+        Clear the home for one or more dataset ids, or all dataset ids that currently have
+        a particular home value.
+
+        :param args: One or more dataset ids
+        :param home: The home string.  Supply home or args - not both.
+        :returns: The number of home records deleted.
+        """
+
+
 ```
 
 #### Bulk read/write methods.
@@ -391,7 +421,7 @@ The above design can easily detect/fix:
 1. a dataset ID with a different `home` to what is recorded in the index.
 2. a lineage reationship between two dataset ids with a different classifier to what is recorded in the index.
 
-The above design as it stands cannot detect all cases of circular dependency when saving lineage information, although can detect circular dependencies within a constructed LineageTree, and can catch cyclic relationships when loading from the index without falling into an infinite loop. It is hard to see how a cyclic relationships could be prevented in the general case without imposing a limit on the maxmimum depth of lineage trees.
+The above design as it stands cannot detect all cases of circular dependency when saving lineage information, although it provides plenty of tools to minimise the likelihood of them occurring.
 
 ## Feedback
 
