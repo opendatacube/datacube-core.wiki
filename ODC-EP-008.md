@@ -14,7 +14,7 @@ Several elements of this EP have been flagged previously in:
 
 This Enhancement Proposal outlines a new data model and API for dataset lineage and a migration path within the context of the ODCv2 road map.
 
-An implementation of this proposal can be found in [PR#1407](https://github.com/opendatacube/datacube-core/pull/1407) - refer to it for further detail.
+An implementation of this proposal can be found in [PR#1403](https://github.com/opendatacube/datacube-core/pull/1403) - refer to it for further detail.
 
 ### Proposed By
 
