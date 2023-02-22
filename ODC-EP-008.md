@@ -14,14 +14,16 @@ Several elements of this EP have been flagged previously in:
 
 This Enhancement Proposal outlines a new data model and API for dataset lineage and a migration path within the context of the ODCv2 road map.
 
+An implementation of this proposal can be found in [PR#1407](https://github.com/opendatacube/datacube-core/pull/1407) - refer to it for further detail.
+
 ### Proposed By
 
 Paul Haesler (@SpacemanPaul)
 
 ### State
 
-* [x] Under Discussion
-* [ ] In Progress
+* [ ] Under Discussion
+* [x] In Progress
 * [ ] Completed
 * [ ] Rejected
 * [ ] Deferred
@@ -122,15 +124,15 @@ class LineageTree:
     home: Optional[str] = None    # The home index associated with this node's dataset
 ```
 
-LineageTree may be implemented as a `NamedTuple` or `dataclass` or a fully fledged class (i.e. TBD).
-
 A LineageTree may represent the sources of the root dataset (and the sources' sources, and the sources' sources' sources, etc.) OR datasets derived from the root dataset (and datasets derived from datasets derived from the root dataset, etc.), but not both at once.
 
 The LineageTree class will have a class method for reading an EO3 format source mapping into a (shallow) LineageTree.
 
 The LineageTree class will have a sub-tree search method for finding subtrees.
 
-Diamond relations are supported as follows: Only one node in a given LineageTree with a particular dataset ID can have it's `children` field populated - all others should have `children` set to `None` or `{}` (preferably None).
+The LineageTree class will have methods for serialising and deserialising LineageTrees to a YAML/JSON compatible mapping.
+
+Diamond relations are supported as follows: Only one node in a given LineageTree with a particular dataset ID can have it's `children` field populated - all others should have `children` set to `None` or `{}`.
 
 Optional new properties to be added to the `Dataset` model and it's constructor:
 
@@ -162,65 +164,125 @@ class LineageRelation:
     source_id: UUID
     derived_id: UUID
 
-
 class LineageRelations:
     """
-    A dynamically updatable indexed network of LineageRelations that enforces internal consistency.
+    An indexed collection of LineageRelations.
+
+    For converting between iterables of LineageRelations and LineageTrees.
+    Enforces all lineage chains are acyclic.
     """
     def __init__(self,
                  tree: Optional[LineageTree] = None,
                  max_depth: int = 0,
-                 merge_with: Optional["LineageRelations"] = None) -> None:
+                 relations: Optional[Iterable[LineageRelation]] = None,
+                 homes: Optional[Mapping[UUID, str]] = None,
+                 clone: Optional["LineageRelations"] = None) -> None:
         """
-        Create an empty LineageRelations object.  
-        Merge in the data from a LineageTree and/or another LineageRelations object if supplied, raising 
-        InconsistentLineageException if either merge would result in inconsistent lineage.
+        All arguments are optional.  Default gives an empty LineageRelations, and:
+
+             rels = LineageRelations(tree, max_depth=max_depth, relations=lrels, clone=clone)
+
+        is equivalent to:
+
+             rels = LineageRelations()
+             rels.merge_tree(tree, max_depth=max_depth)
+             rels.merge(clone)
+             for rel in lrels:
+                rels.merge_new_lineage_relation(rel)
+
+        :param tree: Initially merge a LineageTree
+        :param max_depth: The maximum depth to read the LineageTree.
+                          Default/0: no limit.  Not used if tree is None.
+
+        :param clone: Initially clone this other LineageRelations object
+        """
+
+    def merge_new_home(self, id_: UUID, home: str) -> None:
+        """
+        Merge a new home relation
+
+        Raises InconsistentLineageException if we already have this id with a different home
+
+        :param id_: The dataet id
+        :param home: The home string
+        """
+
+    def _merge_new_relation(self, ids: Tuple[UUID, UUID], classifier: str) -> None:
+        """
+        Internal convenience wrapper to merge_new_lineage_relation
         """
 
     def merge_new_lineage_relation(self, rel: LineageRelation) -> None:
         """
-        Merge a new LineageRelation into this object.  Can raise InconsistentLineageException.
+        Merge a new LineageRelation object
+
+        Raises InconsistentLineageException if we already have this relation with a different classifier, or
+        this relation would result in a cyclic relation.
         """
 
     def merge(self, pool: "LineageRelations") -> None:
         """
-        Merge another LineageRelations object into this one. Can raise InconsistentLineageException.
+        Merge in another LineageRelations collection, ensuring it is consistent with this one.
+
+        :param pool: The other LineageRelations object
         """
 
     def merge_tree(self, tree: LineageTree,
-                                     parent_id: Optional[UUID] = None,
-                                     max_depth: int = 0) -> None:
+                   nodes: Optional[Mapping[UUID, LineageTree]] = None,
+                   max_depth: int = 0) -> None:
         """
-        Merge a LineageTree into this object. Can raise InconsistentLineageException on inconsistent lineage,
-        or circular dependencies or other potential triggers of infinite recursion.
+        Merge in a LineageTree, ensuring it is consistent with the collection so far.
 
-        Tree is walked to the requested maximum depth.  If max_depth is zero (the default), recurse indefinitely.
+        Raises InconsistentLineageException if tree contains cyclic depenedencies or inconsistent direction
 
-        parent_id is to support recursive implementation and is normally left as None.
+        :param tree: The LineageTree to merge
+        :param parent_node: The parent node (used to mark recursive traversal - should be None on first call)
+        :param max_depth: The depth to traverse the tree to.  default/zero = unlimited
         """
 
     def relations_diff(self,
-                  existing_relations: Optional["LineageRelations"] = None,
-                  allow_updates: bool = False
-                 ) -> Tuple[
-                      Mapping[Tuple[UUID, UUID], str],
-                      Mapping[Tuple[UUID, UUID], str],
-                      Mapping[UUID, str],
-                      Mapping[UUID, str]
-                      ]:
+                       existing_relations: Optional["LineageRelations"] = None,
+                       allow_updates: bool = False) -> Tuple[Mapping[LineageIDPair, str],
+                                                             Mapping[LineageIDPair, str],
+                                                             Mapping[UUID, str],
+                                                             Mapping[UUID, str]]:
         """
-        To support the "replace" flag on Lineage API methods, as described below.
+        Compare to another LineageRelations object, returning records to be added to or updated in
+        the other LinearRelations collection to consistently merge this collection into it.
 
-        If the current object contains lineage information from a new LineageTree object passed in to be added to the index,
-        and existing_relations represents all potentially overlapping lineage data stored in the index, then this method returns
-        a tuple of mappings containing: new relations to be added to the database, existing relations to be updated in the database,
-        new homes to be added to the database and existing homes to be updated to the database.
+        Intended to be used by index drivers when adding lineage data to an index.
 
-        Raises InconsistentLineageException if allow_updates is False and either update mapping is not empty.
+        Raises InconsistentLineageException if updates are required and allow_updates is False, or if
+        merging the two LineageRelations would result in cyclic depenedencies.
 
-        Tuple(UUID, UUID) represents a (source_id, derived_id) pair.
+        :param existing_relations: The relations currently in an index.
+        :param allow_updates: Whether updates to existing records are allowed.
+        :return: Tuple containing:
+            Relations that need to be added to existing_relations to merge with this collection.
+            Relations that need to be updated in existing_relations to merge with this collection.
+            Homes that need to be added to existing_relations to merge with this collection.
+            Homes that need to up updated in existing_relations to merge with this collection.
         """
 
+    def extract_tree(self,
+                     root: UUID,
+                     direction: LineageDirection = LineageDirection.SOURCES,
+                     parents: Optional[Set[UUID]] = None,
+                     so_far: Optional[Set[UUID]] = None,
+                     ) -> LineageTree:
+        """
+        Extract a LineageTree from this LineageRelations collection.
+
+        Used to detect cyclic dependencies.
+
+        :param root: The dataset id at the root of the extracted LineageTree
+        :param direction: The direction of the extracted tree
+        :param parents: Used to detect cyclic dependencies in recursive mode
+                        - should be None on initial call.
+        :param so_far: Used to detect duplication from diamond dependencies in recursive mode
+                       - should be None on initial call.
+        :return: the extracted LineageTree.
+        """
 ```
 
 ### Old/Legacy Lineage API methods
@@ -317,6 +379,10 @@ class AbstractLineageResource(ABC):
     set to True.  If a driver does NOT support external lineage, it can use LegacyLineageResource below,
     which is a minimal implementation of this resource that raises a NotImplementedError for all methods.
     """
+    def __init__(self, index) -> None:
+        self._index = index
+        # THis is explicitly for indexes that do not support the External Lineage API.
+        assert self._index.supports_external_lineage
 
     @abstractmethod
     def get_derived_tree(self, id: DSID, max_depth: int = 0) -> LineageTree:
@@ -350,7 +416,19 @@ class AbstractLineageResource(ABC):
         """
 
     @abstractmethod
-    def add(self, tree: LineageTree, max_depth: int = 0, replace: bool = False) -> None:
+    def merge(self, rels: LineageRelations, allow_updates: bool = False, validate_only: bool = False) -> None:
+        """
+        Merge an entire LineageRelations collection into the databse.
+
+        :param rels: The LineageRelations collection to merge.
+        :param allow_updates: If False and the merging rels would require index updates,
+                              then raise an InconsistentLineageException.
+        :param validate_only: If True, do not actually merge the LineageRelations, just check for inconsistency.
+                              allow_updates and validate_only cannot both be True
+        """
+
+    @abstractmethod
+    def add(self, tree: LineageTree, max_depth: int = 0, allow_updates: bool = False) -> None:
         """
         Add or update a LineageTree into the Index.
 
@@ -359,33 +437,33 @@ class AbstractLineageResource(ABC):
         If replace is True, the provided tree is treated as authoritative
         and the database is updated to match.
 
-        Raise Exception on error.
-
         :param tree: The LineageTree to add to the index
         :param max_depth: Maximum recursion depth. Default/Zero = unlimited depth
-        :param allow_updates: If False, and database updates would be required to fully load, then an InconsistentLineageException is raised.
+        :param allow_updates: If False and the tree would require index updates to fully
+                              add, then raise an InconsistentLineageException.
         """
 
     @abstractmethod
     def remove(self, id_: DSID, direction: LineageDirection, max_depth: int = 0) -> None:
         """
-        Remove lineage information from the Index.  Does not affect the home table.
+        Remove lineage information from the Index.
 
-        Raise Exception on error.
-        
+        Removes lineage relation data only. Home values not affected.
+
         :param id_: The Dataset ID to start removing lineage from.
         :param direction: The direction in which to remove lineage (from id_)
         :param max_depth: The maximum depth to which to remove lineage (0/default = no limit)
         """
 
     @abstractmethod
-    def set_home(self, home: str, *args: DSID) -> int:
+    def set_home(self, home: str, *args: DSID, allow_updates: bool = False) -> int:
         """
         Set the home for one or more dataset ids.
 
         :param home: The home string
         :param args: One or more dataset ids
-        :returns: The number of records affected.  Normally len(args) or zero.
+        :param allow_updates: Allow datasets with existing homes to be updated.
+        :returns: The number of records affected.  Between zero and len(args).
         """
 
     @abstractmethod
@@ -396,10 +474,21 @@ class AbstractLineageResource(ABC):
 
         :param args: One or more dataset ids
         :param home: The home string.  Supply home or args - not both.
-        :returns: The number of home records deleted.
+        :returns: The number of home records deleted. Usually len(args).
         """
 
+    @abstractmethod
+    def get_homes(self, *args: DSID) -> Mapping[UUID, str]:
+        """
+        Obtain a dictionary mapping UUIDs to home strings for the passed in DSIDs.
 
+        If a passed in DSID does not have a home set in the database, it will not
+        be included in the returned mapping.  i.e. a database index with no homes
+        recorded will always return an empty mapping.
+
+        :param args: One or more dataset ids
+        :return: Mapping of dataset ids to home strings.
+        """
 ```
 
 #### Bulk read/write methods.
