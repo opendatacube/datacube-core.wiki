@@ -12,6 +12,7 @@ The following proposals are currently being set up and/or voted on.
 - [ODC-EP05 Support WMTS API based dataset locations](ODC-EP-005-Support-WMTS-API-based-dataset-locations)
 - [ODC-EP06 Extract Geometry utilities into a Separate Package](ODC-EP-06---Extract-Geometry-Utilities-into-a-Separate-Package)
 - [ODC-EP08 New lineage API for postgis driver and ODCv2](ODC-EP-008)
+- [ODC-EP09 Consolidate and simplify Dataset model](ODC-EP-009-Consolidate-and-simplify-Dataset-model)
 
 ## Active Proposals
 See the [ODCv2 Road Map](ODC-v2-Roadmap) (which addresses EPs 3, 6, 7 and 8).
