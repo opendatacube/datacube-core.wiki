@@ -57,9 +57,7 @@ Configuration via environment variables is essential in e.g. cloud-deployed envi
 
 The existing interaction is quite complex and unexpected. E.g. environment variables are not used at all if a config file is explicitly specified, but are merged on top default config files.  
 
-I am currently leaning towards an implementation where environment variables are always read when set, overriding values in configuration files.  E.g. it would be possible to have configuration files deployed providing most configuration, only injecting the password with an environment variable.
-
-
+It is important to consider that we now need to allow for multiple indexes to be in use at once.
 
 ## Feedback
 ### Damien Ayers (2023-04-21)
