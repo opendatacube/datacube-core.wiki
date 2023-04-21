@@ -35,8 +35,6 @@ The existing configuration layer is complex, inconsistent and poorly documented.
 6. `$DATACUBE_CONFIG_PATH` environment variable allows setting a single file location which sits at a fixed place in search path.
 7. The configuration layer is **only** used for configuring the index backend.  Other ODC configuration (e.g. AWS/S3/rasterio configuration, etc.) is handled separately.
 
-## Proposal
-
 ### Design Concerns
 
 #### Single file vs multiple/merged config files
@@ -58,6 +56,58 @@ Configuration via environment variables is essential in e.g. cloud-deployed envi
 The existing interaction is quite complex and unexpected. E.g. environment variables are not used at all if a config file is explicitly specified, but are merged on top default config files.  
 
 It is important to consider that we now need to allow for multiple indexes to be in use at once.
+
+## Proposal 
+
+### 1. Finding the Configuration.
+
+#### 1a. Explicit config text
+
+- In Python: `dc = Datacube(config_text="[default]\ndb_hostname....")`
+- Via CLI: ```datacube --config "`config_file_generator --option blah`"```
+- Via Environment variable: ```ODC_CONFIG="`config_file_generator --option blag`"```
+
+CLI option or `Datacube` argument overrides environment variable `$ODC_CONFIG`.
+
+Explicit and file system-based config behave differently with respect to the behaviour of environment variables as noted below.
+
+### 2. File Finder
+
+If explicit config text was not provided, we need to find a config file in the file system.
+
+#### 2a. Explicit file locations
+
+Either as a single path:
+
+- In Python: `dc = Datacube(config="/path/to/configfile")`
+- Via CLI: `datacube -C /path/to/configfile`
+- Via Environment Variable: `ODC_CONFIG_FILE=/path/to/configfile`
+- Via Legacy Environment Variable: `DATACUBE_CONFIG_PATH` (with deprecation and behaviour change warning) 
+
+Or a priority list of paths:
+
+- In Python: `dc = Datacube(config=['/path/to/override_config', '/path/to/default_config'])`  **NEW**
+- Via CLI: `datacube -C /path/to/override_config -C /path/to/default_config`
+- Via Environment Variable (like a UNIX PATH): `ODC_CONFIG_PATH=/path/to/override_config:/path/to/default_config` **NEW**
+
+The possible locations are searched in the order provided and the first to exist in the file system is used.  No merging is performed.
+
+If config locations are provided and none of the files exist, an error is raised.
+
+## 2b. Default file locations.
+
+If no config file locations are provided, the following default priority path list is used.  (The first in the list found is used, again no merging is performed.)
+
+- `datacube.conf` in the current working directory.
+- `~/.datacube.conf`
+- `/etc/default/datacube.conf`  **NEW**
+- `/etc/datacube.conf` 
+
+If no config file locations are provided, and none of the above exist, a minimal default config (`datacube.config.DEFAULT_CONFIG`) is used.
+
+## 3. Environments.
+
+A config file consists of environments. Each environment may be 
 
 ## Feedback
 ### Damien Ayers (2023-04-21)
