@@ -94,7 +94,7 @@ The possible locations are searched in the order provided and the first to exist
 
 If config locations are provided and none of the files exist, an error is raised.
 
-## 2b. Default file locations.
+#### 2b. Default file locations.
 
 If no config file locations are provided, the following default priority path list is used.  (The first in the list found is used, again no merging is performed.)
 
@@ -105,9 +105,27 @@ If no config file locations are provided, the following default priority path li
 
 If no config file locations are provided, and none of the above exist, a minimal default config (`datacube.config.DEFAULT_CONFIG`) is used.
 
-## 3. Environments.
+### 3. Contents of a configuration file.
 
-A config file consists of environments. Each environment may be 
+A config file consists of environments. An environment may be configured independently, or can be defined as an alias to another existing environment.
+
+```
+default:
+   alias: prod
+
+prod:
+   db_hostname: prod.dbs.example.net
+   db_database: odc_prod
+
+dev:
+   db_hostname: dev.dbs.example.net
+   db_database: odc_dev
+```
+
+### 4. Choosing which environment to use.
+#### 4a. Explictly provided environment
+
+
 
 ## Feedback
 ### Damien Ayers (2023-04-21)
