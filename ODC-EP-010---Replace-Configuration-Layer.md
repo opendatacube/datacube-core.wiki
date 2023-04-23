@@ -125,7 +125,21 @@ dev:
 ### 4. Choosing which environment to use.
 #### 4a. Explictly provided environment
 
+The user may explicitly specify an environment:
 
+- In Python: `dc = Datacube(env="dev")`
+- Via CLI: `datacube -E dev`
+- Via Environment Variable: `ODC_ENVIRONMENT=dev`
+- Via Legacy Environment Variable: `DATACUBE_ENVIRONMENT` (with deprecation warning)
+
+Environment variables are only read if environment not explicitly passed in by Python or CLI.
+
+#### 4b. Default behaviour when no environment is explicitly specified.
+
+1. The default environment is "default".
+2. If there is no environment (or environment alias) called "default", then the "datacube" environment is used if it exists (with a deprecation warning.)
+
+If neither default or datacube environments exist (and no environment is explicitly specified) an error is raised.
 
 ## Feedback
 ### Damien Ayers (2023-04-21)
