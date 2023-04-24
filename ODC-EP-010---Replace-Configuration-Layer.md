@@ -110,17 +110,31 @@ If no config file locations are provided, and none of the above exist, a minimal
 A config file consists of environments. An environment may be configured independently, or can be defined as an alias to another existing environment.
 
 ```
-default:
+[default]
    alias: prod
 
-prod:
+[prod]
    db_hostname: prod.dbs.example.net
    db_database: odc_prod
 
-dev:
+[dev]
    db_hostname: dev.dbs.example.net
    db_database: odc_dev
+
+[temp]
+   index_driver: memory
 ```
+
+#### Restrictions on environment names:
+
+- all alphabetic characters must be all lower case
+- must not contain an underscore
+
+#### Restrictions on configuration fields:
+
+- all alphabetic characters must be all lower case
+
+(The reasons for these restrictions will be explained in section 5 below.)
 
 ### 4. Choosing which environment to use.
 #### 4a. Explictly provided environment
@@ -141,6 +155,86 @@ Environment variables are only read if environment not explicitly passed in by P
 
 If neither default or datacube environments exist (and no environment is explicitly specified) an error is raised.
 
+### 5. Config via Generic Config Environment Variables
+
+Any configuration field not in the active config file can be supplied by (or any field in the active config file overridden by) a generic config environment variable named:
+
+`$ODC_[environment_name_or_alias]_[field_name]`
+
+Both names/aliases are converted to upper case for the environment variable name.
+
+E.g. Given the following contents of the active config file:
+
+```
+[default]
+   alias: prod
+
+[prod]
+   db_hostname: prod.dbs.example.net
+   db_database: odc_prod
+   db_username: odc
+   db_password: insecure_passwd1
+
+[dev]
+   db_hostname: dev.dbs.example.net
+   db_database: odc_dev
+   db_username: odc
+
+[temp]
+   index_driver: memory
+```
+
+AND the following environment variable values:
+
+```
+# This could be specified as ODC_DEFAULT_DB_PASSWORD or ODC_PROD_DB_PASSWORD
+# If both are supplied the non-alias one (ODC_PROD_DB_PASSWORD) takes precedence.
+ODC_DEFAULT_DB_PASSWORD=secret_and_secure
+ODC_PROD_DB_HOSTNAME=production.dbs.internal
+
+ODC_DEV_IAM_AUTHENTICATION=y
+ODC_DEV_IAM_TIMEOUT=3600
+
+ODC_DYNENV_DB_HOSTNAME=another.dbs.example.com
+ODC_DYNENV_DB_USERNAME=odc
+ODC_DYNENV_DB_PASSWORD=secure_and_secret
+ODC_DYNENV_DB_DATABASE=other
+```
+
+Then the effective value of the configuration is:
+
+```
+[default]
+   alias: prod
+
+[prod]
+   db_hostname: production.dbs.internal
+   db_database: odc_prod
+   db_username: odc
+   db_password: secret_and_secure
+
+[dev]
+   db_hostname: dev.dbs.example.net
+   db_database: odc_dev
+   db_username: odc
+   iam_authentication: y
+   iam_timeout: 3600
+
+[temp]
+   index_driver: memory
+
+[dynenv]
+   db_hostname: another.dbs.example.com
+   db_username: odc
+   db_password: secure_and_secret
+   db_database: other
+```
+
+Notes:
+- Operationally the config layer will only know about the `dynenv` environment if the user explicitly requests it.
+- Although new environments can be defined dynamically with environment variables, creating or overriding aliases with environment variables will be forbidden as it creates too many implementation-specific corner-cases in behaviour.
+- The legacy `$DB_DATABASE`, `$DB_HOSTNAME`, `$DB_PASSWORD`, etc. environment variables are explicit aliases for `$ODC_DEFAULT_DB_HOSTNAME`, `$ODC_DEFAULT_HOSTNAME`, `$ODC_DEFAULT_PASSWORD`, etc.  (Note this is not **exactly** the same as the current implementation, but is similar enough that no deprecation warning is necessary.
+
 ## Feedback
 ### Damien Ayers (2023-04-21)
 Paul and I have discussed this EP prior to it's drafting. Given the complexity and limitations of the current configuration system, my feeling is that we should scrap the implementation of the current system, and clearly define a simpler system before implementing it.
@@ -152,6 +246,44 @@ On the table for discussion,
 Specific points:
 - I think we should ditch the multiple file overlay system. It's too hard to reason about.
 - Requirements: we must allow configuration via Environment Variables as well as via a file.
+
+### 6. Configuring database details as a single database url instead of separate hostname, database, username and password.
+
+Some index drivers (initially the postgres and postgis index drivers) will support supplying connection details as a single connection url. If a url is provided, it overrides any individual `db_*` fields provided for that environment.  The format of the database url will depend on the index driver, but for both postgres and postgis drivers will be:
+
+`postgresql://[username]:[password]@[hostname]:[port]/[database]`
+
+Or for passwordless access to a database on localhost:
+
+`postgresql:///[database]`
+
+E.g.
+
+```
+[myenv]
+    index_driver: postgis
+    url: postgresql://user:insecure_password@hostname.domain:5432/mydb
+    db_database: will_be_overridden
+    db_password: this_is_not_used
+```
+
+is equivalent to
+
+```
+[myenv]
+    index_driver: postgis
+    db_hostname: hostname.domain
+    db_database: mydb
+    db_username: user
+    db_port: 5432
+    db_password: insecure_password
+```
+
+The url can also be supplied in a generic environment variable:
+
+`ODC_MYENV_URL=postgresql://user:insecure_password@hostname.domain:5432/mydb`
+
+The legacy `$DATACUBE_DB_URL` environment variable is an explicit alias for `$ODC_DEFAULT_URL`.
 
 
 ## Voting
