@@ -157,6 +157,8 @@ Environment variables are only read if environment not explicitly passed in by P
 
 If neither default or datacube environments exist (and no environment is explicitly specified) an error is raised.
 
+I have removed the "default_environment" setting in the "user" section of the config file because it doesn't make sense in the absence of file merging (and it makes the contents of the config file simpler and more consistent), but this pathway for specifying environment could be restored if go back to a file-merging approach.
+
 ### 5. Config via Generic Config Environment Variables
 
 Any configuration field not in the active config file can be supplied by (or any field in the active config file overridden by) a generic config environment variable named:
