@@ -75,6 +75,8 @@ Explicit and file system-based config behave differently with respect to the beh
 
 If explicit config text was not provided, we need to find a config file in the file system.
 
+This design is a one-file-only design, but could be fairly readily modified to do merging of multiple files.  The main change is to reverse the order of path loading.  (Single file means high priority locations are read first, finishing after the first file is found.  Multi-file means low priority locations are read first, and we keep reading through all locations.) - But merging with other locations should never be performed if config was passed in explicitly in Step 1 above.
+
 #### 2a. Explicit file locations
 
 Either as a single path:
@@ -234,6 +236,7 @@ Notes:
 - Operationally the config layer will only know about the `dynenv` environment if the user explicitly requests it.
 - Although new environments can be defined dynamically with environment variables, creating or overriding aliases with environment variables will be forbidden as it creates too many implementation-specific corner-cases in behaviour.
 - The legacy `$DB_DATABASE`, `$DB_HOSTNAME`, `$DB_PASSWORD`, etc. environment variables are explicit aliases for `$ODC_DEFAULT_DB_HOSTNAME`, `$ODC_DEFAULT_HOSTNAME`, `$ODC_DEFAULT_PASSWORD`, etc.  (Note this is not **exactly** the same as the current implementation, but is similar enough that no deprecation warning is necessary.
+- I'm not sure whether generic config environment variables should be read **AT ALL** if config was passed in explicitly in Step 1 above.  I suspect not.
 
 ## Feedback
 ### Damien Ayers (2023-04-21)
