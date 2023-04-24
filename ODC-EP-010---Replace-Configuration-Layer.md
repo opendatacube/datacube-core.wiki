@@ -59,9 +59,7 @@ It is important to consider that we now need to allow for multiple indexes to be
 
 ## Proposal 
 
-### 1. Finding the Configuration.
-
-#### 1a. Explicit config text
+### 1. Bypassing all configuration files (explicit config text)
 
 - In Python: `dc = Datacube(config_text="[default]\ndb_hostname....")`
 - Via CLI: ```datacube --config "`config_file_generator --option blah`"```
