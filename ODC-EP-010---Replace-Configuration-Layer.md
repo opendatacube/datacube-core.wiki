@@ -57,17 +57,50 @@ The existing interaction is quite complex and unexpected. E.g. environment varia
 
 It is important to consider that we now need to allow for multiple indexes to be in use at once.
 
-## Proposal 
+## Proposal
+
+### Contents of configuration
+
+A config file consists of environments. An environment may be configured independently, or can be defined as an alias to another existing environment.
+
+```
+[default]
+   alias: prod
+
+[prod]
+   db_hostname: prod.dbs.example.net
+   db_database: odc_prod
+
+[dev]
+   db_hostname: dev.dbs.example.net
+   db_database: odc_dev
+
+[temp]
+   index_driver: memory
+```
+
+#### Restrictions on environment names:
+
+- all alphabetic characters must be all lower case
+- must not contain an underscore
+
+#### Restrictions on configuration fields:
+
+- all alphabetic characters must be all lower case
+
+(The reasons for these restrictions will be explained in section 5 below.)
+
 
 ### 1. Bypassing all configuration files (explicit config text)
+
+Configuration file text may be supplied directly, without an actual on-disk config file.  If configuration is supplied using these methods, no further config processing is performed, i.e. steps 2-4 below are skipped.
 
 - In Python: `dc = Datacube(config_text="[default]\ndb_hostname....")`
 - Via CLI: ```datacube --config "`config_file_generator --option blah`"```
 - Via Environment variable: ```ODC_CONFIG="`config_file_generator --option blag`"```
 
-CLI option or `Datacube` argument overrides environment variable `$ODC_CONFIG`.
+CLI option or `Datacube` argument overrides environment variable `$ODC_CONFIG`. If none of the above are provided, on-disk files and/or environment variables are read, as per the steps described below.
 
-Explicit and file system-based config behave differently with respect to the behaviour of environment variables as noted below.
 
 ### 2. File Finder
 
@@ -105,39 +138,10 @@ If no config file locations are provided, the following default priority path li
 
 If no config file locations are provided, and none of the above exist, a minimal default config (`datacube.config.DEFAULT_CONFIG`) is used.
 
-### 3. Contents of a configuration file.
 
-A config file consists of environments. An environment may be configured independently, or can be defined as an alias to another existing environment.
 
-```
-[default]
-   alias: prod
-
-[prod]
-   db_hostname: prod.dbs.example.net
-   db_database: odc_prod
-
-[dev]
-   db_hostname: dev.dbs.example.net
-   db_database: odc_dev
-
-[temp]
-   index_driver: memory
-```
-
-#### Restrictions on environment names:
-
-- all alphabetic characters must be all lower case
-- must not contain an underscore
-
-#### Restrictions on configuration fields:
-
-- all alphabetic characters must be all lower case
-
-(The reasons for these restrictions will be explained in section 5 below.)
-
-### 4. Choosing which environment to use.
-#### 4a. Explictly provided environment
+### 3. Choosing which environment to use.
+#### 3a. Explictly provided environment
 
 The user may explicitly specify an environment:
 
@@ -148,7 +152,7 @@ The user may explicitly specify an environment:
 
 Environment variables are only read if environment not explicitly passed in by Python or CLI.
 
-#### 4b. Default behaviour when no environment is explicitly specified.
+#### 3b. Default behaviour when no environment is explicitly specified.
 
 1. The default environment is "default".
 2. If there is no environment (or environment alias) called "default", then the "datacube" environment is used if it exists (with a deprecation warning.)
@@ -157,7 +161,7 @@ If neither default or datacube environments exist (and no environment is explici
 
 I have removed the "default_environment" setting in the "user" section of the config file because it doesn't make sense in the absence of file merging (and it makes the contents of the config file simpler and more consistent), but this pathway for specifying environment could be restored if go back to a file-merging approach.
 
-### 5. Config via Generic Config Environment Variables
+### 4. Config via Generic Config Environment Variables
 
 Any configuration field not in the active config file can be supplied by (or any field in the active config file overridden by) a generic config environment variable named:
 
@@ -238,19 +242,7 @@ Notes:
 - The legacy `$DB_DATABASE`, `$DB_HOSTNAME`, `$DB_PASSWORD`, etc. environment variables are explicit aliases for `$ODC_DEFAULT_DB_HOSTNAME`, `$ODC_DEFAULT_HOSTNAME`, `$ODC_DEFAULT_PASSWORD`, etc.  (Note this is not **exactly** the same as the current implementation, but is similar enough that no deprecation warning is necessary.
 - I'm not sure whether generic config environment variables should be read **AT ALL** if config was passed in explicitly in Step 1 above.  I suspect not.
 
-## Feedback
-### Damien Ayers (2023-04-21)
-Paul and I have discussed this EP prior to it's drafting. Given the complexity and limitations of the current configuration system, my feeling is that we should scrap the implementation of the current system, and clearly define a simpler system before implementing it.
-
-On the table for discussion, 
-- Should we look for configuration files in multiple places? I think that this is worth having, so yes.
-- For a simple system, I think we're much better off with INI style than YAML. 
-
-Specific points:
-- I think we should ditch the multiple file overlay system. It's too hard to reason about.
-- Requirements: we must allow configuration via Environment Variables as well as via a file.
-
-### 6. Configuring database details as a single database url instead of separate hostname, database, username and password.
+### 5. Configuring database details as a single database url instead of separate hostname, database, username and password.
 
 Some index drivers (initially the postgres and postgis index drivers) will support supplying connection details as a single connection url. If a url is provided, it overrides any individual `db_*` fields provided for that environment.  The format of the database url will depend on the index driver, but for both postgres and postgis drivers will be:
 
@@ -287,6 +279,19 @@ The url can also be supplied in a generic environment variable:
 `ODC_MYENV_URL=postgresql://user:insecure_password@hostname.domain:5432/mydb`
 
 The legacy `$DATACUBE_DB_URL` environment variable is an explicit alias for `$ODC_DEFAULT_URL`.
+
+
+## Feedback
+### Damien Ayers (2023-04-21)
+Paul and I have discussed this EP prior to it's drafting. Given the complexity and limitations of the current configuration system, my feeling is that we should scrap the implementation of the current system, and clearly define a simpler system before implementing it.
+
+On the table for discussion, 
+- Should we look for configuration files in multiple places? I think that this is worth having, so yes.
+- For a simple system, I think we're much better off with INI style than YAML. 
+
+Specific points:
+- I think we should ditch the multiple file overlay system. It's too hard to reason about.
+- Requirements: we must allow configuration via Environment Variables as well as via a file.
 
 
 ## Voting
