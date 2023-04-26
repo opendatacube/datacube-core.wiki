@@ -98,7 +98,7 @@ The "user" section no longer has a special meaning (as it is no longer relevant 
 
 - all alphabetic characters must be all lower case
 
-(The reasons for these restrictions will be explained in section 5 below.)
+(The reasons for these restrictions will be explained in section 4 below.)
 
 #### Configuring database details as a single database url instead of separate hostname, database, username and password.
 
