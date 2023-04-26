@@ -10,8 +10,8 @@ Paul Haesler (@SpacemanPaul)
 
 ### State
 
-* [x] In draft
-* [ ] Under Discussion
+* [ ] In draft
+* [x] Under Discussion
 * [ ] In Progress
 * [ ] Completed
 * [ ] Rejected
@@ -59,9 +59,11 @@ It is important to consider that we now need to allow for multiple indexes to be
 
 ## Proposal
 
-### Contents of configuration
+### A. Contents of configuration
 
 A config file consists of environments. An environment may be configured independently, or can be defined as an alias to another existing environment.
+
+The "user" section no longer has a special meaning (as it is no longer relevant when config files are not merged.)
 
 ```
 [default]
@@ -98,6 +100,39 @@ A config file consists of environments. An environment may be configured indepen
 
 (The reasons for these restrictions will be explained in section 5 below.)
 
+#### Configuring database details as a single database url instead of separate hostname, database, username and password.
+
+Some index drivers (initially the postgres and postgis index drivers) will support supplying connection details as a single connection url. If a url is provided, it overrides any individual `db_*` fields provided for that environment.  The format of the database url will depend on the index driver, but for both postgres and postgis drivers will be:
+
+`postgresql://[username]:[password]@[hostname]:[port]/[database]`
+
+Or for passwordless access to a database on localhost:
+
+`postgresql:///[database]`
+
+E.g.
+
+```
+[myenv]
+    index_driver: postgis
+    url: postgresql://user:insecure_password@hostname.domain:5432/mydb
+    db_database: will_be_overridden
+    db_password: this_is_not_used_either
+```
+
+is equivalent to
+
+```
+[myenv]
+    index_driver: postgis
+    db_hostname: hostname.domain
+    db_database: mydb
+    db_username: user
+    db_port: 5432
+    db_password: insecure_password
+```
+
+The url can also be supplied in a generic environment variable (See step 4 below):
 
 ### 1. Bypassing all configuration files (explicit config text)
 
@@ -248,44 +283,7 @@ Notes:
 - Operationally the config layer will only know about the `dynenv` environment if the user explicitly requests it.
 - Although new environments can be defined dynamically with environment variables, creating or overriding aliases with environment variables will be forbidden as it creates too many implementation-specific corner-cases in behaviour.
 - The legacy `$DB_DATABASE`, `$DB_HOSTNAME`, `$DB_PASSWORD`, etc. environment variables are explicit aliases for `$ODC_DEFAULT_DB_HOSTNAME`, `$ODC_DEFAULT_HOSTNAME`, `$ODC_DEFAULT_PASSWORD`, etc.  (Note this is not **exactly** the same as the current implementation, but is similar enough that no deprecation warning is necessary.
-
-### 5. Configuring database details as a single database url instead of separate hostname, database, username and password.
-
-Some index drivers (initially the postgres and postgis index drivers) will support supplying connection details as a single connection url. If a url is provided, it overrides any individual `db_*` fields provided for that environment.  The format of the database url will depend on the index driver, but for both postgres and postgis drivers will be:
-
-`postgresql://[username]:[password]@[hostname]:[port]/[database]`
-
-Or for passwordless access to a database on localhost:
-
-`postgresql:///[database]`
-
-E.g.
-
-```
-[myenv]
-    index_driver: postgis
-    url: postgresql://user:insecure_password@hostname.domain:5432/mydb
-    db_database: will_be_overridden
-    db_password: this_is_not_used
-```
-
-is equivalent to
-
-```
-[myenv]
-    index_driver: postgis
-    db_hostname: hostname.domain
-    db_database: mydb
-    db_username: user
-    db_port: 5432
-    db_password: insecure_password
-```
-
-The url can also be supplied in a generic environment variable:
-
-`ODC_MYENV_URL=postgresql://user:insecure_password@hostname.domain:5432/mydb`
-
-The legacy `$DATACUBE_DB_URL` environment variable is an explicit alias for `$ODC_DEFAULT_URL`.
+- The database url (as discussed above) can be passed in by environmnet variable: `ODC_MYENV_URL=postgresql://user:insecure_password@hostname.domain:5432/mydb`  The legacy `$DATACUBE_DB_URL` environment variable is an explicit alias for `$ODC_DEFAULT_URL`.
 
 
 ## Feedback
