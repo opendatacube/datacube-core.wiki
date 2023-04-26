@@ -70,10 +70,18 @@ A config file consists of environments. An environment may be configured indepen
 [prod]
    db_hostname: prod.dbs.example.net
    db_database: odc_prod
-
+   db_user: cube
+   db_password: secret_squirrel
+   
 [dev]
+   index_driver: postgis
    db_hostname: dev.dbs.example.net
    db_database: odc_dev
+
+   db_user: cube
+   db_port: 5432
+   iam_authentication: y
+   iam_timeout: 300
 
 [temp]
    index_driver: memory
