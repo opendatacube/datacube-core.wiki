@@ -134,6 +134,7 @@ is equivalent to
 
 The url can also be supplied in a generic environment variable (See step 4 below):
 
+### B. Config loading/reading process
 ### 1. Bypassing all configuration files (explicit config text)
 
 Configuration file text may be supplied directly, without an actual on-disk config file.  If configuration is supplied using these methods, no further config processing is performed, i.e. steps 2-4 below are skipped.
