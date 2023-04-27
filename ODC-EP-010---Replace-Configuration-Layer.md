@@ -143,7 +143,9 @@ is equivalent to
     db_password: insecure_password
 ```
 
-The url can also be supplied in a generic environment variable (See step 4 below):
+The url can also be supplied in a generic environment variable (See step 4 below).
+
+Question: Should we deprecate (in 1.9 and removed in 2.0) the `db_*` config entries in favour of the single url approach or continue supporting both?
 
 ### B. Config loading/reading process
 ### 1. Bypassing all configuration files (explicit config text)
