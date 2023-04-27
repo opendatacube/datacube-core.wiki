@@ -21,7 +21,7 @@ Paul Haesler (@SpacemanPaul)
 
 The existing configuration layer is complex, inconsistent and poorly documented. Further details on the behaviour in 1.8.x can be found in [Issue #1258](https://github.com/opendatacube/datacube-core/issues/1258).  Any effort to fully and accurately document the existing behaviour would likely result in confusing and unreadable documentation.
 
-1.9 (or 2.0) is a good opportunity to retire accumulated technical debt and replace the existing code with something more consistent and maintainable without being weighed down by backwards compatibility.
+1.9 (and 2.0) is a good opportunity to retire accumulated technical debt and replace the existing code with something more consistent and maintainable without being weighed down by backwards compatibility.
 
 ### Configuration features/quirks in v1.8.x
 
@@ -48,6 +48,17 @@ Given that the confusing and complex nature of the current implementation is a d
 The current Windows INI style config format only supports a single layer of hierarchy, which places limits on what other (i.e. non-index-layer-specific) configuration can be added to the configuration layer.
 
 Given the existing heavy use of YAML in ODC, a switch to a YAML-based configuration file format is worth considering.
+
+Advantages of a switch to YAML include:
+
+a) Can package config in a string without `\n` newlines everywhere.
+b) Arbitrary-depth nested hierarchies
+
+Nested hierarchy is not needed for simply configuring index connections, which is all config is currently used for. But currently we only have one global config for cloud access (e.g. AWS/S3) settings.  It is not unreasonable to want to be able to store data which requires different AWS/S3 settings in the same index.  STAC currently supports this, and we will need to support it to be enable tighter STAC/ODC integration.  Allowing per-index-enviroment settings would be an improvement.  STAC stores these per-"dataset", equivalent to storing with the data uri/location in ODC, but some sort of per-provider/bucket configuration option seems preferable - this would be extremely unwieldy to implement in an INI based deployment.
+
+This EP proposes supporting both INI and (non-nested) YAML in 1.9, with the INI format deprecated, then YAML-only config from 2.0.
+
+N.B. Config file examples below currently still use INI format.
 
 #### Interaction Between Environment Variables and Config Files.
 
