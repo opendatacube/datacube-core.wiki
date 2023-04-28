@@ -312,6 +312,12 @@ Specific points:
 - I think we should ditch the multiple file overlay system. It's too hard to reason about.
 - Requirements: we must allow configuration via Environment Variables as well as via a file.
 
+### Matt Paget (2023-04-28)
+
+Looks great! Some comments:
+- The environment variables could potentially get messy with lots of variants for different ODC environments. For a system/deployment admin, the new `/etc/default/datacube.conf` could be more suitable (e.g., a file managed by puppet etc).
+   - I might suggest that the docs could present the `ODC_DEFAULT_*` env vars as an available fallback (as noted above). Then mention that other `ODC_[environment]_*` env vars can be used too but with a note of caution that `/etc/default/datacube.conf` might be more suitable for administrators.
+- It would be helpful to expose the datacube config reconciling function(s) so that the resulting (db) values can be used by ODC repos and custom code. Perhaps the "API" aspect of the config reconciling could be described above as well?
 
 ## Voting
 
