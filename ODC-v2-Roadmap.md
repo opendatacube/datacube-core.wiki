@@ -50,14 +50,14 @@ Some of the features/actions listed below may end up requiring breaking API chan
 - Proposed new backwards-incompatible APIs at index driver and model layers for odc v2 drafted and discussed. 
   - As much as possible, the new index API should be: simple, flexible, internally consistent and modular.
   - Query methods should be streamable.
-  - bulk add/get/update/remove methods
+  - bulk add/get/update/remove methods (underway)
   - Lightweight context-manager based transaction API. [ODC-EP07 Database Transaction API](EP07-Database-transaction-API)
   - Methods that are syntactic sugar for lower-level methods should be moved to the high-level API and/or the top-level object.
   - Models should know their index. This would be either the index the model was read from or the index the model is added to.  Dynamically created or unsaved models may have a None index, or it may be passed in when created/constructed.
-  - Changes to lineage handling:
+  - Changes to lineage handling: Done [ODC EP08 New Lineage API](https://github.com/opendatacube/datacube-core/wiki/ODC-EP-008) [PR#1401](https://github.com/opendatacube/datacube-core/pull/1401)[PR#1429](https://github.com/opendatacube/datacube-core/pull/1429)
     - Lineage API methods deal with UUIDs only.  Drop existing "source_filter" query options (or expose as syntatic sugar in high level)
     - Lineage as UUID-only, metadata-only (no loading info), or full-fledged loadable datasets, all supported.
-  - Transaction handling. ([ODC-EP07 Database Transaction API](EP07-Database-transaction-API) [PR #1318](https://github.com/opendatacube/datacube-core/pull/1318))
+  - Transaction handling. Done ([ODC-EP07 Database Transaction API](EP07-Database-transaction-API) [PR #1318](https://github.com/opendatacube/datacube-core/pull/1318))
   - Change to product matching rules, as discussed in EP-03.
   - Overhaul of model layer API from both the index layer and read/load layer perspectives. Some example ideas in EP03.
   - Product level data summary data
@@ -77,7 +77,7 @@ Some of the features/actions listed below may end up requiring breaking API chan
     - Existing lat/lon searches redirected to new geometric search parameter. (Done)
     - If no geospatial index exists for the search geometry CRS, project to 4326. (Done)
     - The postgres driver obviously won’t support geospatial indexes – and will convert search geometries to a 4326 bounding box. (Done)
-  - Smarter metadata search indexes
+  - Smarter metadata search indexes (underway)
   - Further cleanup and optimisation of database schema. (Underway)
 
 When the "experimental" flag comes off the postgis index driver and a draft v2 API has the support of the Steering Council and the broader ODC community, we can progress to the next phase.
