@@ -5,8 +5,21 @@
 ## Use-cases
 
 Access pattern - spectra, time-series, spatial
-Spatio-temporal ranges - 
-Resampling and projection - spectral (including convolving bands to produce "red like landsat"), spatial (temporal?)
+
+Spatio-temporal size:
+
+Single temporal observation is already massively larger than standard ODC multi-spectral support (but mangaeable still) = 5m, 300 spectral bands + ancillary information
+
+Temporal rate: revisit every 24 hours
+
+_What expectations should we have for datacube.load() performance at scale (with dask) for different use-cases?_
+
+
+Resampling and projection:
+* spectral (including convolving bands to produce "red like landsat")
+* spatial projection - usual requirements though note impact on scale
+* temporal?
+
 Satellite data to use in this EP:
 * EMIT
 * EnMAP
@@ -29,6 +42,7 @@ Satellite data to use in this EP:
 * STAC HSI
 
 Proposed HS extensions
+
 _Can we reduce repetition in the metadata representation?_
 
 ## Xarray representation
@@ -38,7 +52,9 @@ _Can we reduce repetition in the metadata representation?_
 ## Dask Task Graph
 * chunking considerations
 * task graph considerations
+
 _Can the user parameterise how much work (that could otherwise be parallel) should be done with in Task to assist in managing task count?_
+
 _Can Task construction be optimized automatically?_
 
 
