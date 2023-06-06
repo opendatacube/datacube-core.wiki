@@ -35,7 +35,7 @@ Satellite data to use in this EP:
 
 * COGS
 * Netcdf4 & HDF5
-* Zarr
+* Zarr - there is no geozarr format for SRS and coordinates
 
 ## Metadata
 * eo3
