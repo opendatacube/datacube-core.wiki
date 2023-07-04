@@ -37,6 +37,23 @@ This all makes future changes or improvements to the ODC index layer and new fea
 
 ### Proposal
 
+I have forked the `eodatasets` repository to create a new `eo3` repository (TODO: Maybe renamed odc-eo3 for naming consistency).  
+
+I have stripped from the new `eo3` repo all validation of site/collection-specific metadata properties, and added validation for any elements that core was making assumptions about that were not being validated by eodatasets.
+
+I have tightened the checks and validations in the `eo3` repo to only pass eo3-compatible metadata - legacy formats will fail validation.
+
+I have tried to make the new validation code extensible so that `eodatasets` can be refactored to extend the core validation methods in `eo3`.  It is also expected that `datacube-core` will have the `eo3` repo as a dependency.  This extensible validation API (along with several other portions of the repo) is still a work in progress.
+
+Most importantly the eo3 repo includes formal definitions of the formats used by eo3-compatible metadata type, product and dataset documents, and it is these formal documents that are the main subject of this EP:
+
+* [Proposed EO3 Metadata-Type Document format standard](https://github.com/opendatacube/eo3/blob/develop/SPECIFICATION-odc-type.md)
+* [Proposed EO3 Product Document format standard](https://github.com/opendatacube/eo3/blob/develop/SPECIFICATION-odc-product.md)
+* [Proposed EO3 Dataset Document format standard](https://github.com/opendatacube/eo3/blob/develop/SPECIFICATION.md)
+
+### Specific proposed changes/clarifications
+
+TODO: A summary of key changes
 
 ## Feedback
 
@@ -47,3 +64,4 @@ This all makes future changes or improvements to the ODC index layer and new fea
 
 ## Links
 
+* [New eo3/odc-eo3 repository](https://github.com/opendatacube/eo3)
