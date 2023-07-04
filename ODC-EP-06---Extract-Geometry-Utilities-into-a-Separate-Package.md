@@ -16,6 +16,8 @@ Kirill Kouzoubov
 * [ ] Rejected
 * [ ] Deferred
 
+(odc-geo is complete, released and mature.  Core has adopted it in the `develop-1.9` branch and it will be included in the 1.9.0 release.)
+
 ### Motivation
 
 It would be useful to have access to `.geobox` property without needing to pull in all the database libraries needed by `datacube`.
