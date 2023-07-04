@@ -15,7 +15,7 @@ The following proposals are currently being set up and/or voted on.
 - [ODC-EP09 Consolidate and simplify Dataset model](ODC-EP-009-Consolidate-and-simplify-Dataset-model)
 - [ODC-EP10 Replace Configuration Layer](ODC-EP-010---Replace-Configuration-Layer)
 - [ODC-EP11 Enhance support for Hyperspectral EO datasets](ODC-EP-011-Enhance-hyperspectral-support)
-- [ODC-EP12 Standardising the EO3 metadata format](ODC-EP-012---Standardising-EO3-metadta-format)
+- [ODC-EP12 Standardising the EO3 metadata format](ODC-EP-012---Standardising-EO3-metadata-format)
 
 ## Active Proposals
 See the [ODCv2 Road Map](ODC-v2-Roadmap) (which addresses EPs 3, 6, 7 and 8).
