@@ -56,6 +56,7 @@ Most importantly the eo3 repo includes formal definitions of the formats used by
 #### General
 
 * Drop support for pre-EO3 non-geospatial (e.g. telemetry) metadata and datasets, with a pathway to potentially reintroduce as vector-only (i.e. non-raster) EO3 datasets at some point in the future.
+* Ideas for potential future extensions noted.
 
 #### Metadata Type Documents
 
@@ -76,7 +77,6 @@ Most importantly the eo3 repo includes formal definitions of the formats used by
 * Resolve the ambiguous location/locations field, standardising the behaviour in core over the assumptions in eodatasets (locations can be either a single location or a list, location to be deprecated and removed.)
 * Documented the undocumented, then formally specified it. (including internal vs external formats)
 * Deprecate "#part=n" syntax for accessing different parts of NetCDF files - prefer "band" and "layer".
-* 
 
 ## Feedback
 
