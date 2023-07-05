@@ -319,6 +319,12 @@ Looks great! Some comments:
    - I might suggest that the docs could present the `ODC_DEFAULT_*` env vars as an available fallback (as noted above). Then mention that other `ODC_[environment]_*` env vars can be used too but with a note of caution that `/etc/default/datacube.conf` might be more suitable for administrators.
 - It would be helpful to expose the datacube config reconciling function(s) so that the resulting (db) values can be used by ODC repos and custom code. Perhaps the "API" aspect of the config reconciling could be described above as well?
 
+#### Paul's responses to Matt's comments above
+
+- `/etc/default/datacube.conf` only makes sense for managed environments.  We want to support that, but where a user wants to create and manage their own config, we want to give them that flexibility without them having to constantly think about the system-wide config as well as their own.  But yes, happy for the documentation to recommend particular approaches for the contexts they are best suited for.
+- Extracting db values from config (in a way consistent with ODC's behaviour) is a use case I hadn't thought about - I'll keep that in mind.
+
+
 ## Voting
 
 ## Enhancement Proposal Team
