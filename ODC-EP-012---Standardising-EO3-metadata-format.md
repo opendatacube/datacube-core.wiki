@@ -53,7 +53,9 @@ Most importantly the eo3 repo includes formal definitions of the formats used by
 
 ### Specific proposed changes/clarifications
 
-TODO: A summary of key changes
+* Drop support for pre-EO3 non-geospatial (e.g. telemetry) metadata and datasets, with a pathway to potentially reintroduce as vector-only (i.e. non-raster) EO3 datasets at some point in the future.
+* Document which parts of metadata type documents are either ignored by the ODC or enforced to have canonical values, and provide a pathway to removing these parts by v2.0
+* Ability to ensure search-fields defined in an EO3-compatible metadata type reference STAC compatible property names (previously assumed/implied but not actively enforced)
 
 ## Feedback
 
