@@ -74,7 +74,7 @@ Most importantly the eo3 repo includes formal definitions of the formats used by
 #### Dataset Documents
 
 * Resolve the ambiguous location/locations field, standardising the behaviour in core over the assumptions in eodatasets (locations can be either a single location or a list, location to be deprecated and removed.)
-* Documented the undocumented, then formally specified it.
+* Documented the undocumented, then formally specified it. (including internal vs external formats)
 
 ## Feedback
 
