@@ -62,7 +62,7 @@ Most importantly the eo3 repo includes formal definitions of the formats used by
 * Document which parts of metadata type documents are either ignored by the ODC or enforced to have canonical values, and provide a pathway to removing these parts by v2.0
 * Require search-fields defined in an EO3-compatible metadata type reference STAC compatible property names (previously assumed/implied but optional in `eodataset` validation.)
 * Migration pathway for unused fields: Deprecate (and make optional where currently required) in v1.9, remove (ie forbid) in v2.0
-* Search fields mostly restricted to flat entries under properties.  Geotemporal search fields (lat, lon, crs, time) are grandfathered in as limited exceptions with a path to removal the metadata type (with geotemporal search and metadata being handled at the model and index layer APIs)
+* Search fields mostly restricted to flat entries under properties.  Geotemporal search fields (lat, lon, crs, time) are grandfathered in as limited exceptions or special cases with a path to removal the metadata type (with geotemporal search and metadata being handled at the model and index layer APIs)
 
 #### Product Documents
 
