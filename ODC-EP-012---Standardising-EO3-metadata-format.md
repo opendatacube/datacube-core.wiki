@@ -80,6 +80,11 @@ Most importantly the eo3 repo includes formal definitions of the formats used by
 
 ## Feedback
 
+`kk`: This all sounds reasonable to me. I think this is also a good time to allow arbitrary user supplied data to be included in the product definition document. I believe it's just the matter of tweaking schema to allow arbitrary sub-tree under which any valid JSON data can be stored on behalf of the user.
+
+`kk`: It's probably a good idea to allow grids with different projections. This would allow better compatibility with STAC. I do not expect code changes to be significant for that. We can still use `default` grid as a source of canonical CRS for the dataset.
+
+
 ## Voting
 
 ## Enhancement Proposal Team
