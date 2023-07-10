@@ -23,10 +23,13 @@ Paul Haesler (@SpacemanPaul)
 ### State
 
 * [ ] Under Discussion
-* [x] In Progress
-* [ ] Completed
+* [ ] In Progress
+* [x] Completed
 * [ ] Rejected
 * [ ] Deferred
+
+
+This proposal has been implemented and merged into the `develop-1.9` branch. It will be released with v1.9.0.
 
 ### Motivation
 
