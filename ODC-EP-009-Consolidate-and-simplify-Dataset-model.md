@@ -69,4 +69,4 @@ On the back of this, there could potentially be room for simplifying Doc2Dataset
 
 ### Consolidating and centralising similar and duplicate logic
 
-There is some common logic regarding EO3 validation, serialisation/deserialisation, and STAC/EO3 conversion in various repos. These should be consolidated and moved into either datacube-core or another suitable repo. 
+There is some common logic regarding EO3 validation, serialisation/deserialisation, and STAC/EO3 conversion in various repos. These should be consolidated and moved into either datacube-core or another suitable repo.
