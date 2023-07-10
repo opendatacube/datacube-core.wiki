@@ -312,6 +312,11 @@ Specific points:
 - I think we should ditch the multiple file overlay system. It's too hard to reason about.
 - Requirements: we must allow configuration via Environment Variables as well as via a file.
 
+#### Paul's responses to Damien's comments above
+
+All accepted and merged, except INI vs YAML - I still find the arguments I give above compelling, particularly
+re: better STAC interoperability.
+
 ### Matt Paget (2023-04-28)
 
 Looks great! Some comments:
