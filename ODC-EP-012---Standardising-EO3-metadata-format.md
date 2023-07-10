@@ -82,7 +82,12 @@ Most importantly the eo3 repo includes formal definitions of the formats used by
 
 `kk`: This all sounds reasonable to me. I think this is also a good time to allow arbitrary user supplied data to be included in the product definition document. I believe it's just the matter of tweaking schema to allow arbitrary sub-tree under which any valid JSON data can be stored on behalf of the user.
 
+`ph`: EP currently has "metadata" which contains restricted (must be EO3-compatible/stac-friendly) "that all datasets belonging to product are required to match exactly with values in datasets' properties section."  You a new section (called "user" or "other" or something - suggestions?) which is neither restricted, nor enforced onto datasets, but is simply guaranteed to be recoverable (and searchable?).
+I don't have a problem with that.  And just in products, right?
+
 `kk`: It's probably a good idea to allow grids with different projections. This would allow better compatibility with STAC. I do not expect code changes to be significant for that. We can still use `default` grid as a source of canonical CRS for the dataset.
+
+`ph`: Yeah, I agree it doesn't sound that hard and now is definitely the time to do it.
 
 
 ## Voting
