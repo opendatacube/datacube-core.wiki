@@ -81,7 +81,8 @@ Most importantly the eo3 repo includes formal definitions of the formats used by
 ## TODO
 
 * Allow grids to have their own CRS - as per kk's comments below.
-* Versioning.
+* Allow embedding of arbitrary user metadata payloads in product documents, as per discussion below.
+* Versioning policy.
 
 
 ## Feedback
