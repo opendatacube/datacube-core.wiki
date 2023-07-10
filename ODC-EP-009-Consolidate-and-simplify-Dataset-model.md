@@ -11,7 +11,7 @@ Ariana Barzinpour
 
 ### State
 
-* [ ] Under Discussion
+* [x] Under Discussion
 * [ ] In Progress
 * [ ] Completed
 * [ ] Rejected
