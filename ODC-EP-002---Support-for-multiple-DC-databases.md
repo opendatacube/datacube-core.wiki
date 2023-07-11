@@ -6,11 +6,14 @@ Brief paragraph on what the proposal is.
 
 ### State
 
-* [x] Under Discussion
-* [x] In Progress
+* [ ] Under Discussion
+* [ ] In Progress
 * [ ] Completed
 * [ ] Rejected
 * [ ] Deferred
+* [x] Superceded
+
+This EP has been superceded by [EP-03](https://github.com/opendatacube/datacube-core/wiki/ODC-EP-003---Replace-the-ODC-Index-and-Internal-Database-API)
 
 ### Motivation
 With multiple ODC deployments now underway there are often good collaborative and data sharing reasons to have access to multiple ODC instances. In addition, there is often private data and shared data, and the need to save your own results as a data cube. This leads to general requirement for multiple database support in the ODC code.
