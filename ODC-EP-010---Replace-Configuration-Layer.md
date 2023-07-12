@@ -299,6 +299,9 @@ Notes:
 - The legacy `$DB_DATABASE`, `$DB_HOSTNAME`, `$DB_PASSWORD`, etc. environment variables are explicit aliases for `$ODC_DEFAULT_DB_HOSTNAME`, `$ODC_DEFAULT_HOSTNAME`, `$ODC_DEFAULT_PASSWORD`, etc.  (Note this is not **exactly** the same as the current implementation, but is similar enough that no deprecation warning is necessary.
 - The database url (as discussed above) can be passed in by environmnet variable: `ODC_MYENV_URL=postgresql://user:insecure_password@hostname.domain:5432/mydb`  The legacy `$DATACUBE_DB_URL` environment variable is an explicit alias for `$ODC_DEFAULT_URL`.
 
+## Consistency
+
+All entry points will use a consistent API for resolving configuration information.  This API will be exposed and documented for reuse (e.g. to allow determining database connection details from non-core code).
 
 ## Feedback
 ### Damien Ayers (2023-04-21)
