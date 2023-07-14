@@ -77,10 +77,11 @@ Most importantly the eo3 repo includes formal definitions of the formats used by
 * Resolve the ambiguous location/locations field, standardising the behaviour in core over the assumptions in eodatasets (locations can be either a single location or a list, location to be deprecated and removed.)
 * Documented the undocumented, then formally specified it. (including internal vs external formats)
 * Deprecate "#part=n" syntax for accessing different parts of NetCDF files - prefer "band" and "layer".
+* Allow grids to have their own CRS to improve STAC interoperability
+* Remove support for best-match-metadata-style product matching.  Product matching shall be done strictly by name, via a name mapping where necessary.
 
 ## TODO
 
-* Allow grids to have their own CRS - as per kk's comments below.
 * Allow embedding of arbitrary user metadata payloads in product documents, as per discussion below.
 * Versioning policy.
 
@@ -94,7 +95,7 @@ I don't have a problem with that.  And just in products, right?
 
 > `kk`: It's probably a good idea to allow grids with different projections. This would allow better compatibility with STAC. I do not expect code changes to be significant for that. We can still use `default` grid as a source of canonical CRS for the dataset.
 
-`ph`: Yeah, I agree it doesn't feel that hard and now is definitely the time to do it.
+`ph`: Done (in eo3, still work to do in core obviously).
 
 
 ## Voting
