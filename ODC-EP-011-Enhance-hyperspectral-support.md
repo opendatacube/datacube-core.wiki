@@ -271,7 +271,7 @@ Datacube already has ‘extra_dimensions’ field that contains a set of extra d
 
 Example EO3 metadata extensions: 
 
-`
+```
 name: sample_prod
 metadata_type: eo3
 
@@ -295,7 +295,7 @@ measurements:
     dims: [wl, y, x] ## [NEW] equivalent representation in the proposed schema
     dtype: uint16
     ...
-`
+```
 
 Above defines:
 
