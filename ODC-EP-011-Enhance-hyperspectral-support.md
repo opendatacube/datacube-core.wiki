@@ -250,8 +250,77 @@ The intial goal will be to support an ~30x increase in the wavelength bands (fro
 
 # Initial Reduced Scope
 
+Minimum desired outcome:
 
+* Can index into ‘datacube’ and ’dc.load’ [EMIT](https://earth.jpl.nasa.gov/emit/data/data-portal/coverage-and-forecasts/) data without format conversion
+* Hyper-spectral/visual bands are presented as a single data variable with dimensions time,y,x,wavelength
 
+## Implementation:
+
+1. Augment product metadata to support ‘y,x,B’ dimension order and not just ‘B,y,x’
+  * Define extra dimension name and location relative to ’y,x’ plane: t,B,y,x’ and ‘t,y,x,B
+  * Expose extra dimension information through data model classes, not just name but order also
+2. Finish implementation of ‘dc.load’ that uses new Reader Driver interface to delegate data-loading to custom code
+  * This is basically resurrecting ‘[xr_load](https://github.com/opendatacube/datacube-core/blob/0acd2a98ab801da0c6911b3385707ae861b2d090/datacube/storage/_load.py#L124)’ code
+  * Implement Dask version of that with proper temporal chunking and allowing for chunking along extra dimension also
+3. Implement Reader IO Driver based on ‘[xarray.open_dataset](https://docs.xarray.dev/en/stable/generated/xarray.open_dataset.html)’, possibly with ‘[kerchunk](https://fsspec.github.io/kerchunk/)‘ enabled backend.
+
+## Metadata changes
+
+Datacube already has ‘extra_dimensions’ field that contains a set of extra dimensions and corresponding coordinate values. Any measurement that has populated ‘.extra_dim = B’ is assumed to have ‘B,y,x’ dimensions on disk, but we need to also support ‘y,x,B’ case. Instead of ‘.extra_dim = B’ we can specify ‘.dims = [B, y, x]’ which then allows us to specify not just presence/absence of the extra dimension, but also capture the desired order relative to y,x, e.g. dims = [y, x, B].
+
+Example EO3 metadata extensions: 
+
+`
+name: sample_prod
+metadata_type: eo3
+
+extra_dimensions:
+  # Already defined by datacube spec allows for single coordinate per dimension
+  - name: c
+    dtype: str
+    values: ["r", "g", "b", "a"]
+  - name: wl
+    dtype: float32
+    values: [0.48, 0.56, 0.66, ...]
+
+measurements:
+  - name: visual     ## Can not be defined with current spec
+    #extra_dim: c    ## Assumes c, y, x order, so no good
+    dims: [y, x, c]  ## [NEW] Captures order relative to y,x
+    dtype: int8
+    ...
+  - name: landsat    ## Can be specified with the current schema
+    extra_dim: wl
+    dims: [wl, y, x] ## [NEW] equivalent representation in the proposed schema
+    dtype: uint16
+    ...
+`
+
+Above defines:
+
+* Visual band with an extra color dimension on the right. Color dimension contains red, green, blue and alpha channels in that order.
+* Landsat band presents landsat reflectance bands as a single data array, with wavelength dimension wl on the left.
+
+This covers the case when extra dimension is uniform across all datasets of the product. An individual dataset might be missing some of the measurements, but when data is present it was captured at the wavelength specified by the product document. Just like in xarray we can define multiple coordinates for any given dimension.
+
+This schema allows for arbitrary number of extra dimensions. Data loading code will only support single extra dimension to begin with. Implementation should give us more insight into what it will take to generalize this further.
+
+## Finish IO Driver Reader Changes
+
+A while back work has been started to introduce a new reader driver abstraction. Main goal at the time was to move away from completely stateless loader interface (basically URL in, pixels out), to an interface that introduces loading context and delayed IO operations. Context can be helpful for implementing a cache of open file handles. Switch to delayed IO allows for local concurrency when loading pixels directly into RAM as opposed to using Dask. Remnants of that work are still present in the datacube library: datacube.drivers.rio._reader.py and read_time_slice_v2 in datacube.storage._read.py.
+
+This work needs to be completed to enable alternative IO reader backends. This new Reader interface will need to be modified slightly to support proposed changes for extra dimensions. Instead of the current assumption that every read generates a single 2d plane of pixels, reader should be able to return an Nd block of pixels with extra non-spatial dimensions as described in the product definition document for that data variable. Slicing into the extra dimensions should be supported to enable Dask chunking along the extra dimension.
+
+This is also a good opportunity to implement proper temporal chunking when constructing Dask graph of dc.load task. Currently every time slice generates a new node in the output Dask graph, we then apply .rechunk to return final array with the desired temporal chunking. This approach significantly complicates Dask scheduling and leads to much higher peak memory usage.
+
+## New reader driver for HDF-like data
+
+Reading HDF-like data through rasterio and GDAL is possible, but can be much less efficient than using native libraries (zarr,hdf,netcdf) directly. Implementing new IO driver should be relatively straightforward. At high level it needs to support:
+
+1.	Open
+2.	Compute and report GeoBox and other metadata of the underlying data
+3.	Read some slice of the data
 
 # Proposed by
 
