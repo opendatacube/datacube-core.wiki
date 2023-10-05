@@ -20,7 +20,7 @@ Paul Haesler (@SpacemanPaul)
 
 
 Significant changes are already underway for the 1.9.0 release in the `develop-1.9` branch, and the impending need for a `develop-2.0`
-branch for [ODC-EP11 Enhance support for Hyperspectral EO datasets](EP-11), a more complex workflow for managing PRs and branches will be required.
+branch for [EP-11](ODC-EP11 Enhance support for Hyperspectral EO datasets), a more complex workflow for managing PRs and branches will be required.
 
 Other release related changes can be discussed here.
 
