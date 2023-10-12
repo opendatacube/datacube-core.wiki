@@ -85,6 +85,7 @@ The "user" section no longer has a special meaning (as it is no longer relevant 
    db_database: odc_prod
    db_user: cube
    db_password: secret_squirrel
+   db_connection_timeout: 60
    
 [dev]
    index_driver: postgis
