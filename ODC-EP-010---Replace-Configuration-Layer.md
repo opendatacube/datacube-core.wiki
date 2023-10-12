@@ -114,7 +114,7 @@ The "user" section no longer has a special meaning (as it is no longer relevant 
 
 #### Configuring database details as a single database url instead of separate hostname, database, username and password.
 
-Some index drivers (initially the postgres and postgis index drivers) will support supplying connection details as a single connection url. If a url is provided, it overrides any individual `db_*` fields provided for that environment.  The format of the database url will depend on the index driver, but for both postgres and postgis drivers will be:
+Some index drivers (initially the postgres and postgis index drivers) will support supplying connection details as a single connection url. If a url is provided, it overrides any individual `db_*` connection fields provided for that environment.  The format of the database url will depend on the index driver, but for both postgres and postgis drivers will be:
 
 `postgresql://[username]:[password]@[hostname]:[port]/[database]`
 
@@ -127,7 +127,7 @@ E.g.
 ```
 [myenv]
     index_driver: postgis
-    url: postgresql://user:insecure_password@hostname.domain:5432/mydb
+    db_url: postgresql://user:insecure_password@hostname.domain:5432/mydb
     db_database: will_be_overridden
     db_password: this_is_not_used_either
 ```
@@ -144,7 +144,7 @@ is equivalent to
     db_password: insecure_password
 ```
 
-The url can also be supplied in a generic environment variable (See step 4 below).
+The db_url can also be supplied in a generic environment variable (See step 4 below).
 
 Question: Should we deprecate (in 1.9 and removed in 2.0) the `db_*` config entries in favour of the single url approach or continue supporting both?
 
