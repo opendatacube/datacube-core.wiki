@@ -93,8 +93,8 @@ The "user" section no longer has a special meaning (as it is no longer relevant 
 
    db_user: cube
    db_port: 5432
-   iam_authentication: y
-   iam_timeout: 300
+   db_iam_authentication: y
+   db_iam_timeout: 300
 
 [temp]
    index_driver: memory
@@ -255,8 +255,8 @@ AND the following environment variable values:
 ODC_DEFAULT_DB_PASSWORD=secret_and_secure
 ODC_PROD_DB_HOSTNAME=production.dbs.internal
 
-ODC_DEV_IAM_AUTHENTICATION=y
-ODC_DEV_IAM_TIMEOUT=3600
+ODC_DEV_DB_IAM_AUTHENTICATION=y
+ODC_DEV_DB_IAM_TIMEOUT=3600
 
 ODC_DYNENV_DB_HOSTNAME=another.dbs.example.com
 ODC_DYNENV_DB_USERNAME=odc
@@ -280,8 +280,8 @@ Then the effective value of the configuration is:
    db_hostname: dev.dbs.example.net
    db_database: odc_dev
    db_username: odc
-   iam_authentication: y
-   iam_timeout: 3600
+   db_iam_authentication: y
+   db_iam_timeout: 3600
 
 [temp]
    index_driver: memory
