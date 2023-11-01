@@ -155,7 +155,7 @@ myenv:
 
 The db_url can also be supplied in a generic environment variable (see [Section B.4](#4-config-via-generic-config-environment-variables) below).
 
-Question: Should we deprecate (in 1.9 and removed in 2.0) the `db_*` config entries in favour of the single url approach or continue supporting both?
+Possible future deprecation: deprecate (and then later remove) the `db_*` config entries for the postgres and postgis drivers in favour of the single url approach.
 
 ### B. Config loading/reading process
 ### 1. Bypassing all configuration files (explicit config text OR dictionary)
@@ -168,12 +168,21 @@ Configuration file text may be supplied directly, without an actual on-disk conf
 
 CLI option or `Datacube` argument overrides environment variable `$ODC_CONFIG`. If none of the above are provided, on-disk files and/or environment variables are read, as per the steps described below.
 
+Additionally, for Python access only, a configuration dictionary may be passed in (not serialised into a text string).  This treated as equivalent to supplying config text and no further config processing is performed.
+
+```
+dc = Datacube(config_dict={
+   "default": {
+       "db_hostname": "localhost", "db_port": 5432, ...
+   }
+})
+```
 
 ### 2. File Finder
 
 If explicit config text was not provided, we need to find a config file in the file system.
 
-This design is a one-file-only design, but could be fairly readily modified to do merging of multiple files.  The main change is to reverse the order of path loading.  (Single file means high priority locations are read first, finishing after the first file is found.  Multi-file means low priority locations are read first, and we keep reading through all locations.) - But merging with other locations should never be performed if config was passed in explicitly in Step 1 above.
+This design is a one-file-only design.  
 
 #### 2a. Explicit file locations
 
@@ -189,6 +198,7 @@ Or a priority list of paths:
 - In Python: `dc = Datacube(config=['/path/to/override_config', '/path/to/default_config'])`  **NEW**
 - Via CLI: `datacube -C /path/to/override_config -C /path/to/default_config`
 - Via Environment Variable (like a UNIX PATH): `ODC_CONFIG_PATH=/path/to/override_config:/path/to/default_config` **NEW**
+- Via Legacy Environment Variable (like a UNIX PATH): `DATACUBE_CONFIG_PATH` (with deprecation and behaviour change warning)  **NEW (but still deprecated)**
 
 The possible locations are searched in the order provided and the first to exist in the file system is used.  No merging is performed.
 
@@ -198,17 +208,15 @@ If config locations are provided and none of the files exist, an error is raised
 
 If no config file locations are provided, the following default priority path list is used.  (The first in the list found is used, again no merging is performed.)
 
-- `datacube.conf` in the current working directory.
-- `~/.datacube.conf`
+- `datacube.conf` (i.e in the current working directory).
+- `~/.datacube.conf`  (i.e. in the current user's home directory)
 - `/etc/default/datacube.conf`  **NEW**
 - `/etc/datacube.conf` 
 
-If no config file locations are provided, and none of the above exist, a minimal default config (`datacube.config.DEFAULT_CONFIG`) is used.
-
-
+If no config file locations are provided, and none of the above exist, a minimal default config (`datacube.cfg.cfg._DEFAULT_CONFIG`) is used.
 
 ### 3. Choosing which environment to use.
-#### 3a. Explictly provided environment
+#### 3a. Explicitly provided environment
 
 The user may explicitly specify an environment:
 
@@ -219,14 +227,15 @@ The user may explicitly specify an environment:
 
 Environment variables are only read if environment not explicitly passed in by Python or CLI.
 
+Note that the `env` argument to Datacube() can take an explicit `ODCEnvironment` object instead of a string.
+
 #### 3b. Default behaviour when no environment is explicitly specified.
 
 1. The default environment is "default".
 2. If there is no environment (or environment alias) called "default", then the "datacube" environment is used if it exists (with a deprecation warning.)
+3. If neither default or datacube environments exist (and no environment is explicitly specified) an error is raised.
 
-If neither default or datacube environments exist (and no environment is explicitly specified) an error is raised.
-
-I have removed the "default_environment" setting in the "user" section of the config file because it doesn't make sense in the absence of file merging (and it makes the contents of the config file simpler and more consistent), but this pathway for specifying environment could be restored if go back to a file-merging approach.
+The "default_environment" setting in the "user" section of the config file is no longer supported because it doesn't make sense in the absence of file merging (and it makes the contents of the config file simpler and more consistent).  If the config file contains this entry a warning is issued.
 
 ### 4. Config via Generic Config Environment Variables
 
@@ -306,12 +315,43 @@ Then the effective value of the configuration is:
 Notes:
 - Operationally the config layer will only know about the `dynenv` environment if the user explicitly requests it.
 - Although new environments can be defined dynamically with environment variables, creating or overriding aliases with environment variables will be forbidden as it creates too many implementation-specific corner-cases in behaviour.
-- The legacy `$DB_DATABASE`, `$DB_HOSTNAME`, `$DB_PASSWORD`, etc. environment variables are explicit aliases for `$ODC_DEFAULT_DB_HOSTNAME`, `$ODC_DEFAULT_HOSTNAME`, `$ODC_DEFAULT_PASSWORD`, etc.  (Note this is not **exactly** the same as the current implementation, but is similar enough that no deprecation warning is necessary.
-- The database url (as discussed above) can be passed in by environmnet variable: `ODC_MYENV_URL=postgresql://user:insecure_password@hostname.domain:5432/mydb`  The legacy `$DATACUBE_DB_URL` environment variable is an explicit alias for `$ODC_DEFAULT_URL`.
+- The legacy `$DB_DATABASE`, `$DB_HOSTNAME`, `$DB_PASSWORD`, etc. environment variables will be applied to **ALL** environments, with a deprecation warning.
+- The database url (as discussed above) can be passed in by environmnet variable: `ODC_MYENV_DB_URL=postgresql://user:insecure_password@hostname.domain:5432/mydb`  The legacy `$DATACUBE_DB_URL` environment variable will be applied to **ALL** environments with a deprecation warning.
+- If a config entry for an environment is overridden by multiple environment variables named using different the canonical name and using an environment alias, then the environment variable using the canonical name is used.  
+- If environment variables for multiple environment aliases, but not the canonical environment name is present, then only matching environment will be used.  Which is chosen is arbitrary and may change between releases.
 
 ## Consistency
 
 All entry points will use a consistent API for resolving configuration information.  This API will be exposed and documented for reuse (e.g. to allow determining database connection details from non-core code).
+
+A brief overview of the API:
+
+```
+# Reading in configuration
+
+cfg = ODCConfig()                                      # Use default/environment variable-defined config.
+cfg = ODCConfig(text="'default':{'db_hostname':...")   # Use provided text as config file.
+cfg = ODCConfig(raw_config={                           # Use provided dictionary as config.
+     "default": {
+          "db_hostname": ... 
+     }
+})
+cfg = ODCConfig(path="/path/to/file")                  # Read from a file system path
+cfg = ODCConfig(path=[                                 # Read from first file found from a list of file system paths
+     "/path/to/file",
+     "path/to/another/file"
+])
+
+# Accessing configuration
+
+url_for_env = cfg["dev"].db_url
+url_for_default_env = cfg[None].db_url
+
+# Initialise Datacube object from an ODCEnvironment:
+
+dc = Datacube(env=cfg["dev"])
+
+```
 
 ## Feedback
 ### Damien Ayers (2023-04-21)
