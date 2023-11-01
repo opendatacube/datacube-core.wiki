@@ -338,13 +338,13 @@ A brief overview of the API:
 
 cfg = ODCConfig()                                      # Use default/environment variable-defined config.
 cfg = ODCConfig(text="'default':{'db_hostname':...")   # Use provided text as config file.
-cfg = ODCConfig(raw_config={                           # Use provided dictionary as config.
+cfg = ODCConfig(raw_dict={                           # Use provided dictionary as config.
      "default": {
           "db_hostname": ... 
      }
 })
-cfg = ODCConfig(path="/path/to/file")                  # Read from a file system path
-cfg = ODCConfig(path=[                                 # Read from first file found from a list of file system paths
+cfg = ODCConfig(paths="/path/to/file")                  # Read from a file system path
+cfg = ODCConfig(paths=[                                 # Read from first file found from a list of file system paths
      "/path/to/file",
      "path/to/another/file"
 ])
