@@ -73,6 +73,10 @@ It is important to consider that we now need to allow for multiple indexes to be
 
 ## Proposal
 
+- Single config file (no merging).
+- YAML and INI formats supported initially.
+- auto_config() function dropped.
+
 ### A. Contents of configuration
 
 A config file consists of environments. An environment may be configured independently, or can be defined as an alias to another existing environment.
