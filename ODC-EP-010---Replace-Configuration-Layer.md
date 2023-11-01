@@ -169,7 +169,7 @@ Possible future deprecation: deprecate (and then later remove) the `db_*` config
 
 Configuration file text may be supplied directly, without an actual on-disk config file.  If configuration is supplied using these methods, no further config processing is performed, i.e. steps 2-4 below are skipped.
 
-- In Python: `dc = Datacube(config_text="[default]\ndb_hostname....")`
+- In Python: `dc = Datacube(raw_config="[default]\ndb_hostname....")`
 - Via CLI: ```datacube --config "`config_file_generator --option blah`"```
 - Via Environment variable: ```ODC_CONFIG="`config_file_generator --option blag`"```
 
@@ -178,7 +178,7 @@ CLI option or `Datacube` argument overrides environment variable `$ODC_CONFIG`. 
 Additionally, for Python access only, a configuration dictionary may be passed in (not serialised into a text string).  This treated as equivalent to supplying config text and no further config processing is performed.
 
 ```
-dc = Datacube(config_dict={
+dc = Datacube(raw_config={
    "default": {
        "db_hostname": "localhost", "db_port": 5432, ...
    }
