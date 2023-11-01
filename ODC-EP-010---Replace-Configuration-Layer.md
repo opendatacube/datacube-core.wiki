@@ -34,6 +34,7 @@ The configuration layer in datacube-1.8 is complex, inconsistent and poorly docu
 5. Can inject config directly with environment variables.  This behaviour is poorly documented and interacts inconsistently and/or unexpectedly with 3 and 4 above and some configuration items are not configurable with environment variables (in particular selecting an index driver other than the default).
 6. `$DATACUBE_CONFIG_PATH` environment variable allows setting a single file location which sits at a fixed place in search path.
 7. The configuration layer is **only** used for configuring the index backend.  Other ODC configuration (e.g. AWS/S3/rasterio configuration, etc.) is handled separately.
+8. The (undocumented) `auto_config()` function (also available through `python -m datacube`) writes out a config file based on the current configuration (which may have been merged from multiple files and environment variables)
 
 ### Design Concerns
 
@@ -42,6 +43,8 @@ The configuration layer in datacube-1.8 is complex, inconsistent and poorly docu
 A multi-file implementation provides some desirable features for large centrally managed installation, e.g. NCI and (to a lesser extent) DEA Sandbox. However it can lead to confusion about where the current configuration is actually coming from, and makes the interaction between configuration from files and from environment variables unnecessarily complex.
 
 Given that the confusing and complex nature of the 1.8.x implementation is a driving force behind this EP, a single file solution has been chosen. Large centrally managed installations should advise users to make a copy of the default configuration file and modify it, rather than creating a new configuration file that is read in conjunction with the default file.
+
+A single file implementation also greatly reduces the usefulness of the (undocumented) `auto_config()` function.
 
 #### Config file format
 
