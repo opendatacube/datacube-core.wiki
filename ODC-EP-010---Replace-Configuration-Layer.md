@@ -19,7 +19,7 @@ Paul Haesler (@SpacemanPaul)
 
 ### Motivation
 
-The existing configuration layer is complex, inconsistent and poorly documented. Further details on the behaviour in 1.8.x can be found in [Issue #1258](https://github.com/opendatacube/datacube-core/issues/1258).  Any effort to fully and accurately document the existing behaviour would likely result in confusing and unreadable documentation.
+The configuration layer in datacube-1.8 is complex, inconsistent and poorly documented. Further details on the behaviour in 1.8.x can be found in [Issue #1258](https://github.com/opendatacube/datacube-core/issues/1258).  Any effort to fully and accurately document the existing behaviour would likely result in confusing and unreadable documentation.
 
 1.9 (and 2.0) is a good opportunity to retire accumulated technical debt and replace the existing code with something more consistent and maintainable without being weighed down by backwards compatibility.
 
@@ -39,34 +39,34 @@ The existing configuration layer is complex, inconsistent and poorly documented.
 
 #### Single file vs multiple/merged config files
 
-A multi-file implementation provides some desirable features for large centrally managed installation, e.g. NCI and (to a lesser extent) DEA Sandbox. However it can lead to confusion about where the current configuration is actually coming from, and makes the interaction between configuration from files and from environment variables complex and confusing.
+A multi-file implementation provides some desirable features for large centrally managed installation, e.g. NCI and (to a lesser extent) DEA Sandbox. However it can lead to confusion about where the current configuration is actually coming from, and makes the interaction between configuration from files and from environment variables unnecessarily complex.
 
-Given that the confusing and complex nature of the current implementation is a driving force behind this EP, a single file solution is preferred. Large centrally managed installations should advise users to make a copy of the default configuration file and modify it, rather than creating a new configuration file that is read in conjunction with the default file.
+Given that the confusing and complex nature of the 1.8.x implementation is a driving force behind this EP, a single file solution has been chosen. Large centrally managed installations should advise users to make a copy of the default configuration file and modify it, rather than creating a new configuration file that is read in conjunction with the default file.
 
 #### Config file format
 
-The current Windows INI style config format only supports a single layer of hierarchy, which places limits on what other (i.e. non-index-layer-specific) configuration can be added to the configuration layer.
+The Windows INI style config format used in 1.8 only supports a single layer of hierarchy, which places limits on what other (i.e. non-index-layer-specific) configuration can be added to the configuration layer.
 
-Given the existing heavy use of YAML in ODC, a switch to a YAML-based configuration file format is worth considering.
+Given the heavy use of YAML in other parts of the ODC codebase, a switch to a YAML-based configuration file format is worth considering.
 
 Advantages of a switch to YAML include:
 
 a) Can package config in a string without `\n` newlines everywhere.
 b) Arbitrary-depth nested hierarchies
 
-Nested hierarchy is not needed for simply configuring index connections, which is all config is currently used for. But currently we only have one global config for cloud access (e.g. AWS/S3) settings.  It is not unreasonable to want to be able to store data which requires different AWS/S3 settings in the same index.  STAC currently supports this, and we will need to support it to be enable tighter STAC/ODC integration.  Allowing per-index-enviroment settings would be an improvement.  STAC stores these per-"dataset", equivalent to storing with the data uri/location in ODC, but some sort of per-provider/bucket configuration option seems preferable - this would be extremely unwieldy to implement in an INI based deployment.
+Nested hierarchy is not needed for simply configuring index connections, which is all config is used for in 1.8.x. But in 1.8 we only have one global config for cloud access (e.g. AWS/S3) settings.  It is not unreasonable to want to be able to store data which requires different AWS/S3 settings in the same index.  STAC currently supports this, and we will need to support it to enable tighter STAC/ODC integration.  Allowing per-index-AWS enviroment settings would be an improvement.  STAC stores these per-"dataset", equivalent to storing with the data uri/location in ODC, but some sort of per-provider/bucket configuration option seems preferable - this would be extremely unwieldy to implement in an INI based deployment.
 
-This EP proposes supporting both INI and (non-nested) YAML in 1.9, with the INI format deprecated, then YAML-only config from 2.0.
+Both INI and (non-nested) YAML will be supported in 1.9.  INI format may be deprecated in future when features are added that require deeper config nesting. Support for the INI format may subsequently be dropped all together.
 
-N.B. Config file examples below currently still use INI format.
+N.B. Config file examples use a mixture of ini and yaml formats.
 
 #### Interaction Between Environment Variables and Config Files.
 
 Configuration via environment variables is essential in e.g. cloud-deployed environments where leaking of credentials is a serious risk, and is therefore a required feature.
 
-The existing interaction is quite complex and unexpected. E.g. environment variables are not used at all if a config file is explicitly specified, but are merged on top default config files.  
+The interaction between config files and environment variables in datacube-1.8 is quite complex and unexpected. E.g. environment variables are not used at all if a config file is explicitly specified, but are merged on top default config files.  
 
-It is important to consider that we now need to allow for multiple indexes to be in use at once.
+It is important to consider that we now need to allow for multiple indexes to be in use at once.  (datcube-1.8 database credentials passed in via environment variables are applied to all environments, effectively restricting access to a single database.)
 
 ## Proposal
 
@@ -77,6 +77,7 @@ A config file consists of environments. An environment may be configured indepen
 The "user" section no longer has a special meaning (as it is no longer relevant when config files are not merged.)
 
 ```
+; Comments in INI format start with a semicolon.
 [default]
    alias: prod
 
@@ -103,18 +104,24 @@ The "user" section no longer has a special meaning (as it is no longer relevant 
 
 #### Restrictions on environment names:
 
-- all alphabetic characters must be all lower case
-- must not contain an underscore
+- Can only contain alphanumeric characters.  In particular, must not contain underscores or dashes.
+- First character in name must be alphabetic.
+- all alphabetic characters must be all lower case.
+- i.e. must match regex: `^[a-z][a-z0-9]*$`
 
 #### Restrictions on configuration fields:
 
-- all alphabetic characters must be all lower case
+- Can only contain alphanumeric characters and underscores
+- First character in name must be alphabetic
+- All alphabetic characters must be all lower case
+- i.e. must match regex: `^[a-z][a-z0-9_]*$`
 
-(The reasons for these restrictions will be explained in section 4 below.)
+(The restrictions are to support a systematic,consistent and reversible mapping between config options and environment variable
+names. See [Section B.4](#4-config-via-generic-config-environment-variables) below.)
 
-#### Configuring database details as a single database url instead of separate hostname, database, username and password.
+#### Configuring database details as a single database url (instead of separate hostname, port, database, username and password).
 
-Some index drivers (initially the postgres and postgis index drivers) will support supplying connection details as a single connection url. If a url is provided, it overrides any individual `db_*` connection fields provided for that environment.  The format of the database url will depend on the index driver, but for both postgres and postgis drivers will be:
+Some index drivers (initially the postgres and postgis index drivers) will support supplying connection details as a single connection url. If a url is provided, it overrides any individual connection fields (db_hostname, db_port, db_database, db_username and db_password) provided for that environment.  The format of the database url will depend on the index driver, but for both postgres and postgis drivers will be:
 
 `postgresql://[username]:[password]@[hostname]:[port]/[database]`
 
@@ -125,7 +132,8 @@ Or for passwordless access to a database on localhost:
 E.g.
 
 ```
-[myenv]
+# YAML comments start with a hash/octothorpe symbol.
+myenv:
     index_driver: postgis
     db_url: postgresql://user:insecure_password@hostname.domain:5432/mydb
     db_database: will_be_overridden
@@ -135,7 +143,8 @@ E.g.
 is equivalent to
 
 ```
-[myenv]
+# Comments never affect behaviour
+myenv:
     index_driver: postgis
     db_hostname: hostname.domain
     db_database: mydb
@@ -144,12 +153,12 @@ is equivalent to
     db_password: insecure_password
 ```
 
-The db_url can also be supplied in a generic environment variable (See step 4 below).
+The db_url can also be supplied in a generic environment variable (see [Section B.4](#4-config-via-generic-config-environment-variables) below).
 
 Question: Should we deprecate (in 1.9 and removed in 2.0) the `db_*` config entries in favour of the single url approach or continue supporting both?
 
 ### B. Config loading/reading process
-### 1. Bypassing all configuration files (explicit config text)
+### 1. Bypassing all configuration files (explicit config text OR dictionary)
 
 Configuration file text may be supplied directly, without an actual on-disk config file.  If configuration is supplied using these methods, no further config processing is performed, i.e. steps 2-4 below are skipped.
 
