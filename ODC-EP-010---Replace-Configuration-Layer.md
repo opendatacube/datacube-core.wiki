@@ -170,7 +170,7 @@ Possible future deprecation: deprecate (and then later remove) the `db_*` config
 Configuration file text may be supplied directly, without an actual on-disk config file.  If configuration is supplied using these methods, no further config processing is performed, i.e. steps 2-4 below are skipped.
 
 - In Python: `dc = Datacube(raw_config="[default]\ndb_hostname....")`
-- Via CLI: ```datacube --config "`config_file_generator --option blah`"```
+- Via CLI: ```datacube --raw-config "`config_file_generator --option blah`"```  (`-R` or --`raw-config`  **NEW**)
 - Via Environment variable: ```ODC_CONFIG="`config_file_generator --option blag`"```
 
 CLI option or `Datacube` argument overrides environment variable `$ODC_CONFIG`. If none of the above are provided, on-disk files and/or environment variables are read, as per the steps described below.
@@ -196,7 +196,7 @@ This design is a one-file-only design.
 Either as a single path:
 
 - In Python: `dc = Datacube(config="/path/to/configfile")`
-- Via CLI: `datacube -C /path/to/configfile`
+- Via CLI: `datacube -C /path/to/configfile`   (`-C` or `--config`) 
 - Via Environment Variable: `ODC_CONFIG_FILE=/path/to/configfile`
 - Via Legacy Environment Variable: `DATACUBE_CONFIG_PATH` (with deprecation and behaviour change warning) 
 
@@ -228,7 +228,7 @@ If no config file locations are provided, and none of the above exist, a minimal
 The user may explicitly specify an environment:
 
 - In Python: `dc = Datacube(env="dev")`
-- Via CLI: `datacube -E dev`
+- Via CLI: `datacube -E dev`    (`--env` or `-E`)
 - Via Environment Variable: `ODC_ENVIRONMENT=dev`
 - Via Legacy Environment Variable: `DATACUBE_ENVIRONMENT` (with deprecation warning)
 
