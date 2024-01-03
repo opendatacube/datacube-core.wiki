@@ -17,6 +17,8 @@ Paul Haesler (@SpacemanPaul)
 * [ ] Rejected
 * [ ] Deferred
 
+Change is merged into `develop-1.9` branch, but not yet released.
+
 ### Motivation
 
 The configuration layer in datacube-1.8 is complex, inconsistent and poorly documented. Further details on the behaviour in 1.8.x can be found in [Issue #1258](https://github.com/opendatacube/datacube-core/issues/1258).  Any effort to fully and accurately document the existing behaviour would likely result in confusing and unreadable documentation.
