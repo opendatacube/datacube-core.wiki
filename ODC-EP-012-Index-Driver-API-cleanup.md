@@ -100,9 +100,29 @@ In 1.8, there is a `supports_source_filters` flag. This is removed in 1.9 as it 
 * The type signature of the `from_config()` class method changes to take an `ODCEnvironment` instead of a `LocalConfig` in 1.9 as per the new config API (see EP-10).
 * Spatial index management methods are added in 1.9 (`create_spatial_index`, `update_spatial_index`, drop_spatial_index`).
 
-#### 3. User, Lineage, and MetadataType resource APIs
+#### 3. User Resource API
+
+No changes proposed for User Resource API, except to make implementation optional by setting `supports_user_management` to False, as discussed above.
+
+#### 4. Lineage Resource API
+
+Lineage Resource is new 1.9, see EP-08.
 
 No changes proposed.
 
-#### 4. Product resource API
-#### 5. Dataset resource API
+#### 5. Metadata type resource API
+
+Proposed new method:
+
+* `get_with_fields(field_names: Iterable[str]) -> Iterable[MetadataType]`: Returns all metadata types that have all the named search fields.
+
+This seems like fairly useless and uninteresting method to me, but it makes more sense than the existing `get_with_fields` method on the Product resource which it is intended to replace (see Product resource section below).
+
+No other proposed changes.
+
+#### 6. Product resource API
+
+* `get_with_fields(field_names: Iterable[str]) -> Iterable[Product]`: Deprecate in 1.9 and remove in 2.0
+* `get_with_type(types: Iterable[MetadataType]) -> Iterable[Product]`: Proposed new method.  Together with the proposed new `get_with_fields` method on the Metadata type resource described above, neatly replaces the deprecated `get_with_fields` product resource method.
+
+#### 7. Dataset resource API
