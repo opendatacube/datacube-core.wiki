@@ -43,12 +43,55 @@ Proposal:
 
 #### 2. AbstractIndex
 
-##### 2a. Boolean "supports" flags
+#### 2a. Boolean "supports" flags
 
-`AbstractIndex` defines a set of boolean flags which implementations can override to specify which parts of the API they support. The basic concept seems sound, but the exact list of flags could do with a cleanup:
+`AbstractIndex` defines a set of boolean flags which implementations can override to specify which parts of the API they support.
 
-In 1.8:
+The supports flags are relatively recent (introduced in 1.8.8, October 2022) and are only relevant to users working with different index drivers and developers of new drivers. Strict backwards compatibility is therefore not a driving concern in this case, but backwards incompatible changes are noted.
 
-* `supports_persistence` (default: True)
+The basic concept seems sound, but this is an opportunity to cleanup and formalise.
 
+##### Defaults
+
+In 1.8, some flags default to True and some to False, and implementing indexes have to explicitly set only which flags differ from the default.
+
+From 1.9, all flags will default to False.  All index implementations must explicitly set flags for all features they support.
+
+##### Metadata type support flags
+
+These flags indicate which metadata types the index supports.  `supports_vector` is a new addition, the rest already exist in 1.8 - e.g. this is how the postgis driver advertises that it only supports EO3 compatible metadata.
+
+* `supports_legacy`: supports legacy (non-eo3) ODC metadata types (e.g. eo, telemetry)
+* `supports_eo3`: supports eo3 compatible metadata types.
+* `supports_nongeo`: supports non-geospatial metadata types (e.g. telemetry).  No dependency on `supports_legacy` to allow for future non-geospatial metadata types with eo3 style flattened metadata.
+* `supports_vector`: supports geospatial non-raster metadata types. Reserved for future use.
+
+##### Database/storage feature flags
+
+These flags indicate which database/storage capabilities the index supports:
+
+* `supports_write`: Supports methods like add, remove and update. E.g. an index driver providing access to a STAC API would set this to False.
+* `supports_persistence`: Supports persistent storage.  Storage writes from previous instantiations will persist into future ones - e.g. the in-memory driver supports write but does not support persistence.  Requires `supports_write`.
+* `supports_transactions`: Supports database transactions - e.g. the in-memory driver does not support transactions.
+* `supports_spatial_indexes`: Supports the creation of per-CRS spatial indexes - e.g. the postgis driver supports spatial indexes.
+
+Note backwards incompatible change from 1.8: From 1.9, 1.8's `supports_persistence` is renamed `support_write` and a new `supports_persistence` flag with a slightly different interpretation is introduced.
+
+##### User management flag
+
+This flag indicates whether the index supports the user management methods exposed by `index.users`.
+
+* `supports_users`: Supports database user management, e.g. a SQL-Lite index driver would not support users.
+
+This flag is new in 1.9
+
+##### Lineage Support Flags
+
+These flags indicate if and how the index driver supports dataset lineage.
+
+* `supports_lineage`: Supports some kind of lineage storage - either legacy style (with `source_filter` option in queries); or external lineage, as per EP-08.
+* `supports_external_lineage`: If true, supports EP-08 style external lineage API.  Requires `supports_lineage`.
+* `supports_external_home`": If true, supports external home lineage data, as per EP-08.  Requires `supports_external_lineage`.
+
+In 1.8, there is a `supports_source_filters` flag. This is removed in 1.9 as it is equivalent to `supports_lineage and not supports_external_lineage`.
 
