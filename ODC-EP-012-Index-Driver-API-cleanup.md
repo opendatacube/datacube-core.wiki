@@ -104,5 +104,5 @@ In 1.8, there is a `supports_source_filters` flag. This is removed in 1.9 as it 
 
 No changes proposed.
 
-#### 4. Product resource APIs
-#### 5. Dataset resource APIs
+#### 4. Product resource API
+#### 5. Dataset resource API
