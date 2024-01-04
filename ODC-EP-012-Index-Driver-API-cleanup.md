@@ -95,3 +95,14 @@ These flags indicate if and how the index driver supports dataset lineage.
 
 In 1.8, there is a `supports_source_filters` flag. This is removed in 1.9 as it is equivalent to `supports_lineage and not supports_external_lineage`.
 
+#### 2b. Other changes
+
+* The type signature of the `from_config()` class method changes to take an `ODCEnvironment` instead of a `LocalConfig` in 1.9 as per the new config API (see EP-10).
+* Spatial index management methods are added in 1.9 (`create_spatial_index`, `update_spatial_index`, drop_spatial_index`).
+
+#### 3. User, Lineage, and MetadataType resource APIs
+
+No changes proposed.
+
+#### 4. Product resource APIs
+#### 5. Dataset resource APIs
