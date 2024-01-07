@@ -126,3 +126,5 @@ No other proposed changes.
 * `get_with_type(types: Iterable[MetadataType]) -> Iterable[Product]`: Proposed new method.  Together with the proposed new `get_with_fields` method on the Metadata type resource described above, neatly replaces the deprecated `get_with_fields` product resource method.
 
 #### 7. Dataset resource API
+
+* `get_unsafe(id: UUID | str) -> Dataset` New method for consistency with the other Resource APIs.  Raises a `KeyError` if the supplied id does not exist.
