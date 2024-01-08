@@ -136,6 +136,47 @@ NOTE: The behaviour of `get(id_, include_sources=True)` is supposed to be differ
 
 Existing `has` method unchanged.
 
+#### 7.2 Bulk read/write methods
+
+* Bulk add method used by clone: `_add_batch()` - no changes proposed.
+* Very old (1.8) bulk read methods: `bulk_get`, `bulk_has`.  (Take iterables of IDs, return Datasets (or bools for `has`).)
+* New bulk read methods used by clone: `get_all_docs_for_product` (`get_all_docs` calls `get_all_docs_for_product`, returns tuples of: Product, document, uris - but does not assemble them into Datsets)
+* Old bulk read method used to "archive all (active datasets)" and "restore all (archived datasets)" and "purge all (archived datasets)": `get_all_dataset_ids()` (Returns IDs only)
+
+Propose:
+
+1. Deprecate "archive/restore/purge all" functionality in CLI from 1.9 and remove in 2.0
+2. Deprecate `get_all_dataset_ids` from 1.9 and remove in 2.0
+
+#### 7.3 Legacy Lineage methods
+
+* `get_derived(id_)`: Deprecate in 1.9, remove in 2.0  (superceded by EP08 Lineage API).
+
+#### 7.4 Location/URI related methods
+
+* `get_locations()`, `get_archived_locations()`, `get_archived_location_times()`
+* `add_location()`
+* `get_datasets_for_location()`
+* `remove_location()`, `archive_location()`, `restore_location()`
+
+These methods are an obvious symptom of the complexity introduced by supporting multiple locations.  I'm not aware of anyone actually using multiple locations (and I'm not 100% it would work correctly if you tried).
+
+Propose deprecating all these methods in 1.9 and removing in 2.0, dropping support for multiple locations all together - from 2.0 support a single location only.
+
+#### 7.5 Spatio-temporal extent methods
+
+* `spatial_extent(ids: Iterable[UUID | str], crs: CRS | None =None) -> Geometry`: Only supported by a driver that `supports_spatial_indexes` (i.e. not supported by legacy driver)
+* `get_product_time_bounds(product: Product) -> Tuple[datetime, datetime]
+
+Propose:
+
+* making both these methods accept either an iterable of IDs OR a product and;
+* renaming `get_product_time_bounds()` to `temporal_extent()`.  Deprecate the old method name in 1.9 and remove in 2.0.
+
+I.e. end result is: `XXXX_extent(ids: Iterable[UUID | str] | None = None, product: Product | None = None, **kwargs)`  (One of `ids` and `product` must be supplied.)
+
+#### 7.6 Search and count methods
+
 #### 7.x Other methods
 
 No changes are proposed to the following classes of methods: 
