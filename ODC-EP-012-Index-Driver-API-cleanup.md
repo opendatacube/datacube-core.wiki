@@ -124,6 +124,9 @@ No other proposed changes.
 
 * `get_with_fields(field_names: Iterable[str]) -> Iterable[Product]`: Deprecate in 1.9 and remove in 2.0
 * `get_with_type(types: Iterable[MetadataType]) -> Iterable[Product]`: Proposed new method.  Together with the proposed new `get_with_fields` method on the Metadata type resource described above, neatly replaces the deprecated `get_with_fields` product resource method.
+* `get_field_names(product: Product | str | None = None) -> Iterable[str]`: Replaces the method of the same name in the dataset resource.  Signature expanded to take a Product or a product name.
+
+No other proposed changes.
 
 #### 7. Dataset resource API
 
@@ -175,7 +178,7 @@ Propose:
 
 I.e. end result is: `XXXX_extent(ids: Iterable[UUID | str] | None = None, product: Product | None = None, **kwargs)`  (One of `ids` and `product` must be supplied.)
 
-#### 7.6 Search and count methods
+#### 7.6 Search methods
 
 #### 7.x Other methods
 
@@ -183,5 +186,9 @@ No changes are proposed to the following classes of methods:
 
 * atomic write (`add`, `update`, `archive`, `restore`, `purge`); 
 * update support (`can_update`)
+
+The following method will be deprecated in 1.9 and removed in 2.0 as it is replaced by a method of the same name on the product resource (see above):
+
+* `get_field_names()`
 
  
