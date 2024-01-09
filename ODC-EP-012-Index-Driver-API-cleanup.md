@@ -176,7 +176,9 @@ Propose:
 * making both these methods accept either an iterable of IDs OR a product and;
 * renaming `get_product_time_bounds()` to `temporal_extent()`.  Deprecate the old method name in 1.9 and remove in 2.0.
 
-I.e. end result is: `XXXX_extent(ids: Iterable[UUID | str] | None = None, product: Product | None = None, **kwargs)`  (One of `ids` and `product` must be supplied.)
+I.e. end result is: 
+
+* `XXXX_extent(ids: Iterable[UUID | str] | None = None, product: Product | None = None, **kwargs)`  (One of `ids` and `product` must be supplied.)
 
 #### 7.6 Search methods
 
