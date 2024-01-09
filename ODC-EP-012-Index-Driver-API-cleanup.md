@@ -178,7 +178,7 @@ Propose:
 
 I.e. end result is: 
 
-* `XXXX_extent(ids: Iterable[UUID | str] | None = None, product: Product | None = None, **kwargs)`  (One of `ids` and `product` must be supplied.)
+* `XXXX_extent(ids: Iterable[UUID | str] | None = None, product: Product | None = None, **kwargs)`  (one and only one of `ids` and `product` must be supplied.)
 
 #### 7.6 Search methods
 
