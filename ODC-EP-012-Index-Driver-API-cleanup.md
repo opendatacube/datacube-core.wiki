@@ -184,19 +184,29 @@ I.e. end result is:
 
 This is where things get messy. I'll try to keep it as clear as possible.
 
-Issues with the current API:
+##### Issues with the current API:
 
 * `search_by_metadata()`: Current typehint signature is incomplete - does not allow for nested metadata chunks to be passed in.
 * `search_eager()`: Misleadingly named and useless.  Simply calls `search()` and returns the result as a list - so actually the exact opposite of eager.
 * `search_returning_datasets_light()`: Has some cool and interesting features but is poorly documented, has a design that is tightly coupled to the postgres index driver, and a complex implementation that violates the modularity established by the rest of the API. Furthermore I can't find any code anywhere that uses it. Propose deprecating in 1.9 and removing in 2.0.
 * `search`, `search_by_product`, `search_returning`, `search_summaries`: 
 
- + In both the postgres and postgis drivers, these are all implemented as wrappers around a common private method `_do_search_by_product()`.  This performs a product search first, then separate dataset searches for each matching or partially matching product. This makes some sense in the context of the postgres driver, but is less useful for the postgis driver.  It also makes "eager" searching impossible - there will always be a significant delay before returning the first matching dataset. 
+  - In both the postgres and postgis drivers, these are all implemented as wrappers around a common private method `_do_search_by_product()`.  This performs a product search first, then separate dataset searches for each matching or partially matching product. This makes some sense in the context of the postgres driver, but is less useful for the postgis driver.  It makes "eager" searching impossible - there will always be a significant delay before returning the first matching dataset.
 
- + `search_returning()` and `search_summaries()` are functionally very closely related - `search_summaries()` is basically a special case of `search_returning()` with a different return format.
+  - `search_returning()` and `search_summaries()` are functionally very closely related - `search_summaries()` is basically a special case of `search_returning()` with a different return format.
 
- + Despite all these methods being wrappers around the same function, special arguments are exposed inconsistently, being offered arbitrarily by some methods but not others.
+  - Despite all these methods being wrappers around the same function, special arguments are exposed inconsistently, being offered arbitrarily by some methods but not others.
 
+  - `search()` nominally supports "source filters"  (i.e. "find datasets derived from datasets that match these filters")  This is not supported by a driver that `supports_external_lineage` (like postgis), as per EP-08.
+
+##### Proposed cleanup
+
+* Update typehints of `search_by_metadata()` method to reflect actual behaviour.
+* Update documentation of `search()` method to say that results are not guaranteed to be sorted/grouped by product.  This frees up the postgis driver to perform a more efficient direct (and eager) search in future.
+* Make `field_names` argument to `search_returning()` optional - default is all search fields.
+* Deprecate `search_summaries()` in 1.9 and remove in 2.0 - suggest migration to `search_returning()`.
+* Deprecate `search_eager()` in 1.9 and remove in 2.0
+* Deprecate `search_returning_datasets_light()` in 1.9 and remove in 2.0
 
 
 #### 7.x Other methods
