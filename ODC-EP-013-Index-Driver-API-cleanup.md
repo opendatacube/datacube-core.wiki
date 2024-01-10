@@ -204,15 +204,20 @@ This is where things get messy. I'll try to keep it as clear as possible.
 * Update typehints of `search_by_metadata()` method to reflect actual behaviour.
 * Update documentation of `search()` method to say that results are not guaranteed to be sorted/grouped by product.  This frees up the postgis driver to perform a more efficient direct (and eager) search in future.
 * Make `field_names` argument to `search_returning()` optional - default is all search fields.
-* Deprecate `search_summaries()` in 1.9 and remove in 2.0 - suggest migration to `search_returning()`.
 * Deprecate `search_eager()` in 1.9 and remove in 2.0
-* Deprecate `search_returning_datasets_light()` in 1.9 and remove in 2.0
+* Deprecate `search_summaries()` in 1.9 and remove in 2.0 - suggest migration to `search_returning()`.
+* Add `custom_offsets` argument (as per `search_returning_datasets_light()`) to `search_returning()`.
+* Add `order_by: str | Field | None = None` argument to `search_returning()`.  None will mean unsorted.  Postgres driver will leave unsupported.  Postgis driver should be able to bypass the partial product search and start returning results immediately if `order_by` and `custom_offsets` are both None.
+* Deprecate `search_returning_datasets_light()` in 1.9 and remove in 2.0 - suggest migration to `search_returning()`
+* Note that most other search methods can be trivially reimplemented as wrappers around the new expanded `search_returning()` method - the abstract base class will offer this as the default implementation (and the postgis driver will take advantage of it).
 
 #### 7.7 Count methods
 
 No changes proposed for `count()` or `count_by_product()`.
 
 `count_product_through_time()` and `count_by_product_through_time()` are closely related (as their confusingly similar names suggest). The latter returns counts by time-range per product (`Iterable[Tuple[Product, Tuple[Range, int]]]`).  The former dispenses with the product grouping (`Iterable[Tuple[Range, int]]`) AND enforces that the query only includes datasets for one product.  Propose deprecating `count_product_through_time()` in 1.9 (and recommending migrating to `count_by_product_through_time()`) and removing in 2.0
+
+New method `count_by(fields: Iterable[str|Field], custom_offsets: Mapping[str, Offset] | None = None, **query: QueryField) -> Iterable[Tuple[Tuple, int]]`  The `Tuple[Tuple, int]` is a tuple containing a named tuple with the requested fields and/or custom-offset values, and the relevant counts.  `count` and `count_by_product` can then be reimplemented as wrappers around `count_by` in the base class.
 
 #### 7.8 Other methods
 
