@@ -14,7 +14,7 @@ The following proposals are currently being set up and/or voted on.
 - [ODC-EP10 Replace Configuration Layer](ODC-EP-010---Replace-Configuration-Layer)
 
 - [ODC-EP12 Standardising the EO3 metadata format](ODC-EP-012---Standardising-EO3-metadata-format)
-- [ODC-EP13 Index Driver API Cleanup(ODC-EP-013-Index-Driver-API-cleanup)]
+- [ODC-EP13 Index Driver API Cleanup](ODC-EP-013-Index-Driver-API-cleanup)
 
 ## Active Proposals
 - See the [ODCv2 Road Map](ODC-v2-Roadmap) (which addresses EPs 3, 6, 7 and 8).
