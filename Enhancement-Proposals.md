@@ -11,9 +11,6 @@ The following proposals are currently being set up and/or voted on.
 - [ODC-EP04 Use alternative Index Backends](ODC-EP-004---Use-alternative-index-backends)
 - [ODC-EP05 Support WMTS API based dataset locations](ODC-EP-005-Support-WMTS-API-based-dataset-locations)
 - [ODC-EP09 Consolidate and simplify Dataset model](ODC-EP-009-Consolidate-and-simplify-Dataset-model)
-- [ODC-EP10 Replace Configuration Layer](ODC-EP-010---Replace-Configuration-Layer)
-
-- [ODC-EP12 Standardising the EO3 metadata format](ODC-EP-012---Standardising-EO3-metadata-format)
 - [ODC-EP13 Index Driver API Cleanup](ODC-EP-013-Index-Driver-API-cleanup)
 
 ## Active Proposals
@@ -21,7 +18,9 @@ The following proposals are currently being set up and/or voted on.
   - [ODC-EP03 Replace the ODC Index and Internal Database API](ODC-EP-003---Replace-the-ODC-Index-and-Internal-Database-API)
   - [ODC-EP06 Extract Geometry utilities into a Separate Package](ODC-EP-06---Extract-Geometry-Utilities-into-a-Separate-Package)
   - [ODC-EP08 New lineage API for postgis driver and ODCv2](ODC-EP-008)
-- [ODC-EP11 Enhance support for Hyperspectral EO datasets](ODC-EP-011-Enhance-hyperspectral-support)
+  - [ODC-EP10 Replace Configuration Layer](ODC-EP-010---Replace-Configuration-Layer)
+  - [ODC-EP11 Enhance support for Hyperspectral EO datasets](ODC-EP-011-Enhance-hyperspectral-support)
+  - [ODC-EP12 Standardising the EO3 metadata format](ODC-EP-012---Standardising-EO3-metadata-format)
 
 ## Completed Proposals
 These proposals have been completed, and have been made available in a public release.
