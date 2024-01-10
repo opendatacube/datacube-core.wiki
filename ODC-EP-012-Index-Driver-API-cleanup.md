@@ -208,8 +208,13 @@ This is where things get messy. I'll try to keep it as clear as possible.
 * Deprecate `search_eager()` in 1.9 and remove in 2.0
 * Deprecate `search_returning_datasets_light()` in 1.9 and remove in 2.0
 
+#### 7.7 Count methods
 
-#### 7.x Other methods
+No changes proposed for `count()` or `count_by_product()`.
+
+`count_product_through_time()` and `count_by_product_through_time()` are closely related (as their confusingly similar names suggest). The latter returns counts by time-range per product (`Iterable[Tuple[Product, Tuple[Range, int]]]`).  The former dispenses with the product grouping (`Iterable[Tuple[Range, int]]`) AND enforces that the query only includes datasets for one product.  Propose deprecating `count_product_through_time()` in 1.9 (and recommending migrating to `count_by_product_through_time()`) and removing in 2.0
+
+#### 7.8 Other methods
 
 No changes are proposed to the following classes of methods: 
 
