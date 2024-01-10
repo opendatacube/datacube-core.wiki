@@ -3,6 +3,8 @@
 
 This EP is a proposal for a cleanup and rationalisation of the Index Driver API (i.e. the API that a new index driver is required to implement).
 
+Details how backwards incompatibility and migration will be handled from 1.8 through 1.9 to 2.0.
+
 ### Proposed By
 
 Paul Haesler (@SpacemanPaul)
