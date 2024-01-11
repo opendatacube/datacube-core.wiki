@@ -41,7 +41,7 @@ Proposal:
 
 * `index_class`:  New abstract method, returns the driver's AbstractIndex implementation.  (1.9)
 * `connect_to_index`: no longer abstract.  Calls `self.index_class().from_config(...)` directly (1.9)
-* `metadata_type_from_doc`:  Deprecate in 1.9, remove in 2.0
+* `metadata_type_from_doc`:  Deprecate in 1.9, remove in 2.0 - recommend migration to `index.metadata_types.from_doc()`
 
 #### 2. AbstractIndex
 
