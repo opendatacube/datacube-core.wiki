@@ -11,8 +11,8 @@ Ariana Barzinpour
 
 ### State
 
-* [x] Under Discussion
-* [ ] In Progress
+* [ ] Under Discussion
+* [x] In Progress
 * [ ] Completed
 * [ ] Rejected
 * [ ] Deferred
@@ -49,9 +49,9 @@ There are a few classes across ODC repos that are quite similar to the Dataset c
 
 DatasetDoc is in many ways a simpler version of Dataset, with its biggest difference being that it is EO3-specific. Once Dataset drops support for non-EO3-compatible metadata types, this distinction becomes redundant. Furthermore, as eo-datasets already includes datacube-core as a dependency, there is no benefit to it including an independent data model. By consolidating Dataset and DatasetDoc, dataset representation would be more centralised, and any logic introduced to convert between the two classes or that has been duplicated for each class could be removed or consolidated into datacube-core.
 
-DatasetDoc and Dataset are already largely compatible and consolidation should be relatively straightforward. DatasetDoc's convenience properties could be copied into Dataset to achieve simpler metadata access. These would not replace all of Dataset's current attributes, with computer properties and `.metadata_doc` remaining.
+DatasetDoc and Dataset are already largely compatible and consolidation should be relatively straightforward. DatasetDoc's convenience properties could be copied into Dataset to achieve simpler metadata access. These would not replace all of Dataset's current attributes, with computed properties and `.metadata_doc` remaining.
 
-Consolidating DatasetDoc will in turn require strategies to deal with related classes ProductDoc, MeasurementDoc, GridDoc, and AccessoryDoc. The first 3 are roughly analogous to Prodct, Measurement, and GridSpec, and all 4 could likely be similarly consolidated, with GridDoc and the eo-datasets of GridSpec presenting the largest challenge.
+Consolidating DatasetDoc will in turn require strategies to deal with related classes ProductDoc, MeasurementDoc, GridDoc, and AccessoryDoc. The first 3 are roughly analogous to Product, Measurement, and GridSpec, and all 4 could likely be similarly consolidated, with GridDoc and GridSpec presenting the largest challenge.
 
 **DatasetItem (datacube-explorer)**
 
@@ -70,3 +70,7 @@ On the back of this, there could potentially be room for simplifying Doc2Dataset
 ### Consolidating and centralising similar and duplicate logic
 
 There is some common logic regarding EO3 validation, serialisation/deserialisation, and STAC/EO3 conversion in various repos. These should be consolidated and moved into either datacube-core or another suitable repo.
+
+## Progress Update
+
+This EP has been combined with [EP-012](https://github.com/opendatacube/datacube-core/wiki/ODC-EP-012---Standardising-EO3-metadata-format). The new [eo3 repo](https://github.com/opendatacube/eo3) defines a new class called `DatasetMetadata` that serves as a consolidation of `DocReader`, `DatasetDoc`, and `SimpleDocNav`, provides base validation to ensure eo3 compliance, and simplifies serialisation/deserialisation logic. Ultimately `DatasetMetadata` would replace the 3 classes it consolidates and remove the need for some of the associated logic in classes such as `Dataset` and `Doc2Dataset`. However, since it presents a major breaking change, it does not make sense to attempt to integrate it into other odc repos while still looking to maintain backwards compatibility. There also may be other and/or downstream repos not mentioned in this EP that will be affected by this change. As such, the exact scope of the remaining work cannot be accurately assessed until work begins on v2 proper.
