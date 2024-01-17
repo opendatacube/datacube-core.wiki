@@ -118,14 +118,14 @@ Proposed new method:
 
 * `get_with_fields(field_names: Iterable[str]) -> Iterable[MetadataType]`: Returns all metadata types that have all the named search fields.
 
-This seems like fairly useless and uninteresting method to me, but it makes more sense than the existing `get_with_fields` method on the Product resource which it is intended to replace (see Product resource section below).
+Note that the existing method of the same name in the product resource becomes a wrapper to this.
 
 No other proposed changes.
 
 #### 6. Product resource API
 
-* `get_with_fields(field_names: Iterable[str]) -> Iterable[Product]`: Deprecate in 1.9 and remove in 2.0
-* `get_with_types(types: Iterable[MetadataType]) -> Iterable[Product]`: Proposed new method.  Together with the proposed new `get_with_fields` method on the Metadata type resource described above, neatly replaces the deprecated `get_with_fields` product resource method.  Can be implemented in the base class.
+* `get_with_fields(field_names: Iterable[str]) -> Iterable[Product]`: Implement in base class as a wrapper around `metadata_types.get_with_fields` above and `get_with_types` below.
+* `get_with_types(types: Iterable[MetadataType]) -> Iterable[Product]`: Proposed new method. Can be implemented in the base class via `get_all()`.
 * `get_field_names(product: Product | str | None = None) -> Iterable[str]`: Replaces the method of the same name in the dataset resource.  Signature expanded to take a Product or a product name. Can be implemented in the base class.
 
 No other proposed changes.
