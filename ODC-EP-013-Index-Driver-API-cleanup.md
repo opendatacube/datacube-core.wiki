@@ -125,7 +125,7 @@ No other proposed changes.
 #### 6. Product resource API
 
 * `get_with_fields(field_names: Iterable[str]) -> Iterable[Product]`: Deprecate in 1.9 and remove in 2.0
-* `get_with_type(types: Iterable[MetadataType]) -> Iterable[Product]`: Proposed new method.  Together with the proposed new `get_with_fields` method on the Metadata type resource described above, neatly replaces the deprecated `get_with_fields` product resource method.  Can be implemented in the base class.
+* `get_with_types(types: Iterable[MetadataType]) -> Iterable[Product]`: Proposed new method.  Together with the proposed new `get_with_fields` method on the Metadata type resource described above, neatly replaces the deprecated `get_with_fields` product resource method.  Can be implemented in the base class.
 * `get_field_names(product: Product | str | None = None) -> Iterable[str]`: Replaces the method of the same name in the dataset resource.  Signature expanded to take a Product or a product name. Can be implemented in the base class.
 
 No other proposed changes.
