@@ -137,7 +137,7 @@ No other proposed changes.
 * `get_unsafe(id_: UUID | str, include_sources: bool = False) -> Dataset`: New method for consistency with the other Resource APIs.  Raises a `KeyError` if the supplied id does not exist.
 * `get(id: UUID, include_sources: bool = False) -> Dataset`: Implement in base class via `get_unsafe` above.
 
-NOTE: The behaviour of `get(id_, include_sources=True)` is supposed to be different based on whether the driver `supports_external_lineage` as per EP-08 - however this appears to be unimplemented in `develop-1.9` and is not tested.  The behaviour specified in EP-08 will apply from 1.9.
+NOTE: The behaviour of `get(id_, include_sources=True)` differs based on whether the driver `supports_external_lineage` as per EP-08. Tthis will be implemented from 1.9.
 
 Existing `has` method unchanged.
 
