@@ -150,8 +150,7 @@ Existing `has` method unchanged.
 
 Propose:
 
-1. Deprecate "archive/restore/purge all" functionality in CLI from 1.9 and remove in 2.0
-2. Deprecate `get_all_dataset_ids` from 1.9 and remove in 2.0
+1. Deprecate `get_all_dataset_ids` from 1.9 and remove in 2.0 (recommend migrate to `search_returning`)
 
 #### 7.3 Legacy Lineage methods
 
