@@ -181,6 +181,8 @@ I.e. end result is:
 
 * `XXXX_extent(ids: Iterable[UUID | str] | None = None, product: Product | None = None, **kwargs)`  (one and only one of `ids` and `product` must be supplied.)
 
+NB. For boring technical reasons, the `ids` argument for the `temporal_extent` method is difficult to implement cleanly and efficiently in the postgres driver.  The `ids` argument may be left unimplemented in the postgres driver.
+
 #### 7.6 Search methods
 
 This is where things get messy. I'll try to keep it as clear as possible.
