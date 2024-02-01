@@ -216,6 +216,9 @@ This is where things get messy. I'll try to keep it as clear as possible.
 * Add `fetch_all: bool = False` argument to all search methods. True returns results as a list, False (default) returns a generator.
 * Deprecate `search_returning_datasets_light()` in 1.9 and remove in 2.0 - suggest migration to `search_returning()`
 * Note that most other search methods can be trivially reimplemented as wrappers around the new expanded `search_returning()` method - the abstract base class will offer this as the default implementation (and the postgis driver will take advantage of it).
+* Remove all internal usages in core of all deprecated methods, etc.  This will have some backwards incompatible side-effects:
+  - In 1.8 the CLI command `datacube dataset search` calls `search_summaries()`.  From 1.9 it will call search_returning().  These behave identically if there is one active location per dataset, however the way datasets with multiple active locations (or no active locations) are returned will change from 1.9 (1.8: one row per active uri, 1.9: one row per dataset).  Note that multiple locations are deprecated in 1.9.
+  
 
 #### 7.7 Count methods
 
