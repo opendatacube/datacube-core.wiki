@@ -127,6 +127,9 @@ No other proposed changes.
 * `get_with_fields(field_names: Iterable[str]) -> Iterable[Product]`: Implement in base class as a wrapper around `metadata_types.get_with_fields` above and `get_with_types` below.
 * `get_with_types(types: Iterable[MetadataType]) -> Iterable[Product]`: Proposed new method. Can be implemented in the base class via `get_all()`.
 * `get_field_names(product: Product | str | None = None) -> Iterable[str]`: Replaces the method of the same name in the dataset resource.  Signature expanded to take a Product or a product name. Can be implemented in the base class.
+* New methods (see extent methods section under dataset resource below):
+  - `spatial_extent(product: Product | str, crs: CRS = CRS(4326)) -> Geometry`
+  - `temporal_extent(product: Product | str) -> tuple[datetime.datetime, datetime.datetime]`
 
 No other proposed changes.
 
@@ -174,14 +177,11 @@ Propose deprecating all these methods in 1.9 and removing in 2.0, dropping suppo
 
 Propose:
 
-* making both these methods accept either an iterable of IDs OR a product and;
-* renaming `get_product_time_bounds()` to `temporal_extent()`.  Deprecate the old method name in 1.9 and remove in 2.0.
+* New `temporal_extent()` method that takes a list of dataset IDs.
+* New `spatial_extent()` and `temporal_extent()` methods on ProductResource that take a product id.
+* deprecate`get_product_time_bounds()` - recommend new ProductResource or DatasetResource temporal_extent() method, and remove in 2.0.
 
-I.e. end result is: 
-
-* `XXXX_extent(ids: Iterable[UUID | str] | None = None, product: Product | None = None, **kwargs)`  (one and only one of `ids` and `product` must be supplied.)
-
-NB. For boring technical reasons, the `ids` argument for the `temporal_extent` method is difficult to implement cleanly and efficiently in the postgres driver.  The `ids` argument may be left unimplemented in the postgres driver.
+NB. For boring technical reasons, the dataset version of `temporal_extent` method is difficult to implement cleanly and efficiently in the postgres driver.  This method may be left unimplemented in the postgres driver.
 
 #### 7.6 Search methods
 
@@ -191,7 +191,7 @@ This is where things get messy. I'll try to keep it as clear as possible.
 
 * ALL search methods only return active (non-archived) datasets - no way to include archived datasets.
 * `search_by_metadata()`: Current typehint signature is incomplete - does not allow for nested metadata chunks to be passed in.
-* `search_eager()`: Misleadingly named and useless.  Simply calls `search()` and returns the result as a list - so actually the exact opposite of eager.
+* `search_eager()`: Misleadingly named and useless.  Simply calls `search()` and returns the result as a list - so depending on how how you interpret "eager", it's either the exact opposite of eager, or no more eager than a regular search.
 * `search_returning_datasets_light()`: Has some cool and interesting features but is poorly documented, has a design that is tightly coupled to the postgres index driver, and a complex implementation that violates the modularity established by the rest of the API. Furthermore I can't find any code anywhere that uses it. Propose deprecating in 1.9 and removing in 2.0.
 * `search`, `search_by_product`, `search_returning`, `search_summaries`: 
 
@@ -208,11 +208,12 @@ This is where things get messy. I'll try to keep it as clear as possible.
 * Update typehints of `search_by_metadata()` method to reflect actual behaviour.
 * Update documentation of `search()` method to say that results are not guaranteed to be sorted/grouped by product.  This frees up the postgis driver to perform a more efficient direct (and eager) search in future.
 * Make `field_names` argument to `search_returning()` optional - default is all search fields.
-* Deprecate `search_eager()` in 1.9 and remove in 2.0
+* Deprecate `search_eager()` in 1.9 and remove in 2.0 - suggest `search(..., fetch_all=True)` - or simply wrapping `list()` around the result.
 * Deprecate `search_summaries()` in 1.9 and remove in 2.0 - suggest migration to `search_returning()`.
 * Add `archived: bool | None = False` argument to all search methods.  False = return active datasets only (default), True = return archived datasets only, None = return both active and archived datasets.
 * Add `custom_offsets` argument (as per `search_returning_datasets_light()`) to `search_returning()`.
 * Add `order_by: str | Field | None = None` argument to `search_returning()`.  None will mean unsorted.  Postgres driver will leave unsupported.  Postgis driver should be able to bypass the partial product search and start returning results immediately if `order_by` and `custom_offsets` are both None.
+* Add `fetch_all: bool = False` argument to all search methods. True returns results as a list, False (default) returns a generator.
 * Deprecate `search_returning_datasets_light()` in 1.9 and remove in 2.0 - suggest migration to `search_returning()`
 * Note that most other search methods can be trivially reimplemented as wrappers around the new expanded `search_returning()` method - the abstract base class will offer this as the default implementation (and the postgis driver will take advantage of it).
 
