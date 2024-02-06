@@ -170,11 +170,17 @@ These methods are an obvious symptom of the complexity introduced by supporting 
 
 Propose deprecating most of these methods in 1.9 and removing in 2.0, dropping support for multiple locations all together - from 2.0 support a single location only and only the following new methods:
 
-* `get_location(id_: str | UUID) -> str:` which replaces `get_location`
-* `update_location(id_: str | UUID | None, new_uri: str) -> str:` which replaces add/remove/archive and simply returns the previous location if successful.
+* `get_location(id_: str | UUID) -> str:` which replaces `get_locations`
 * `get_datasets_for_location(uri, mode=None): Keep around for now.  Once multiple location support is dropped, we can move this functionality into the search methods.
 
+Note that location can already be updated with the `datasets.update()` method.
+
 The `DatasetTuple` will magically support both `uri: str` and `uris: Sequence[str]` for the final argument for 1.9, and revert to `uri` only in 2.0.  The postgis driver may drop support for single locations before 2.0.
+
+The `local_uri` and `local_path` will be kept.  After support for multiple locations is dropped, their behaviour will naturally degrade to:
+
+* `local_uri()` return the uri if it local (`file:`) uri, or None if it is an external URI.
+* `local_path()` will return the uri as a local file path, or None if the uri is an external URI.
 
 #### 7.5 Spatio-temporal extent methods
 
