@@ -171,7 +171,7 @@ These methods are an obvious symptom of the complexity introduced by supporting 
 Propose deprecating most of these methods in 1.9 and removing in 2.0, dropping support for multiple locations all together - from 2.0 support a single location only and only the following new methods:
 
 * `get_location(id_: str | UUID) -> str:` which replaces `get_locations`
-* `get_datasets_for_location(uri, mode=None): Keep around for now.  Once multiple location support is dropped, we can move this functionality into the search methods.
+* `get_datasets_for_location(uri, mode=None):` Keep around for now.  Once multiple location support is dropped, we can move this functionality into the search methods.
 
 Note that location can already be updated with the `datasets.update()` method.
 
