@@ -182,6 +182,8 @@ The `local_uri` and `local_path` will be kept.  After support for multiple locat
 * `local_uri()` return the uri if it local (`file:`) uri, or None if it is an external URI.
 * `local_path()` will return the uri as a local file path, or None if the uri is an external URI.
 
+The behaviour of dataset.update() will change also. Previously an update with a new location always added the location, keeping the old one.  From 1.9 dataset.update() with a new location replaces the existing location (unless there are already multiple locations, or the updated dataset is passed in with multiple locations, in which case the current merge behaviour will persist until multiple location support is dropped in 2.0). 
+
 #### 7.5 Spatio-temporal extent methods
 
 * `spatial_extent(ids: Iterable[UUID | str], crs: CRS | None =None) -> Geometry`: Only supported by a driver that `supports_spatial_indexes` (i.e. not supported by legacy driver)
