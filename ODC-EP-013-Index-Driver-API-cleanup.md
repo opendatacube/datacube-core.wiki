@@ -203,8 +203,9 @@ This is where things get messy. I'll try to keep it as clear as possible.
 
 ##### Issues with the current API:
 
-* ALL search methods only return active (non-archived) datasets - no way to include archived datasets.
-* `search_by_metadata()`: Current typehint signature is incomplete - does not allow for nested metadata chunks to be passed in.
+* ALL search methods only return active (non-archived) datasets - no documented way to include archived datasets....
+* `search_by_metadata()`: Current typehint signature is incomplete - does not allow for nested metadata chunks to be passed in. 
+  Unlike all other search methods, this does NOT exclude archived datasets, behaviour which is neither consistent nor documented.
 * `search_eager()`: Misleadingly named and useless.  Simply calls `search()` and returns the result as a list - so depending on how how you interpret "eager", it's either the exact opposite of eager, or no more eager than a regular search.
 * `search_returning_datasets_light()`: Has some cool and interesting features but is poorly documented, has a design that is tightly coupled to the postgres index driver, and a complex implementation that violates the modularity established by the rest of the API. Furthermore I can't find any code anywhere that uses it. Propose deprecating in 1.9 and removing in 2.0.
 * `search`, `search_by_product`, `search_returning`, `search_summaries`: 
@@ -224,7 +225,7 @@ This is where things get messy. I'll try to keep it as clear as possible.
 * Make `field_names` argument to `search_returning()` optional - default is all search fields.
 * Deprecate `search_eager()` in 1.9 and remove in 2.0 - suggest `search(..., fetch_all=True)` - or simply wrapping `list()` around the result.
 * Deprecate `search_summaries()` in 1.9 and remove in 2.0 - suggest migration to `search_returning()`.
-* Add `archived: bool | None = False` argument to all search methods.  False = return active datasets only (default), True = return archived datasets only, None = return both active and archived datasets.
+* Add `archived: bool | None = False` argument to ALL search methods.  False = return active datasets only (default - on all methods), True = return archived datasets only, None = return both active and archived datasets.
 * Add `custom_offsets` argument (as per `search_returning_datasets_light()`) to `search_returning()`.
 * Add `order_by: str | Field | None = None` argument to `search_returning()`.  None will mean unsorted.  Postgres driver will leave unsupported.  Postgis driver should be able to bypass the partial product search and start returning results immediately if `order_by` and `custom_offsets` are both None.
 * Add `fetch_all: bool = False` argument to all search methods. True returns results as a list, False (default) returns a generator.
