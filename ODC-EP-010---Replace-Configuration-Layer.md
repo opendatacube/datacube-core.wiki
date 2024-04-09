@@ -242,7 +242,7 @@ Note that the `env` argument to Datacube() can take an explicit `ODCEnvironment`
 
 1. The default environment is "default".
 2. If there is no environment (or environment alias) called "default", then the "datacube" environment is used if it exists (with a deprecation warning.)
-3. If neither default or datacube environments exist (and no environment is explicitly specified) an error is raised.
+3. If neither default or datacube environments exist (and no environment is explicitly specified) a second attempt is made to use the "default" environment.  This allows connection parameters to be specified purely with legacy `$DB_*` environment variables with no actual configuration file without having to explicitly supply the environment name.
 
 The "default_environment" setting in the "user" section of the config file is no longer supported because it doesn't make sense in the absence of file merging (and it makes the contents of the config file simpler and more consistent).  If the config file contains this entry a warning is issued.
 
