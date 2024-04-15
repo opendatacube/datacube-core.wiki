@@ -164,6 +164,8 @@ myenv:
 
 The db_url can also be supplied in a generic environment variable (see [Section B.4](#4-config-via-generic-config-environment-variables) below).
 
+If `db_url` is supplied, the separate url components (e.g. db_username, db_database, etc) are exposed through the config interface as if they had been supplied separately.  Note that the reverse is not true.  Extracting the URL from a config environment that was configured through `db_*` components requires a separate function (`datacube.cfg.psql_url_from_config()`).
+
 Possible future deprecation: deprecate (and then later remove) the `db_*` config entries for the postgres and postgis drivers in favour of the single url approach.
 
 ### B. Config loading/reading process
