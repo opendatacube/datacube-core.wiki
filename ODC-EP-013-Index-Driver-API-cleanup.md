@@ -12,9 +12,9 @@ Paul Haesler (@SpacemanPaul)
 ### State
 
 * [ ] In draft
-* [x] Under Discussion
+* [ ] Under Discussion
 * [ ] In Progress
-* [ ] Completed
+* [x] Completed will be in 1.9.0
 * [ ] Rejected
 * [ ] Deferred
 
