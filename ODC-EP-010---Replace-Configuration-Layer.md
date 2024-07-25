@@ -327,9 +327,10 @@ Notes:
 - Operationally the config layer will only know about the `dynenv` environment if the user explicitly requests it.
 - Although new environments can be defined dynamically with environment variables, creating or overriding aliases with environment variables will be forbidden as it creates too many implementation-specific corner-cases in behaviour.
 - The legacy `$DB_DATABASE`, `$DB_HOSTNAME`, `$DB_PASSWORD`, etc. environment variables will be applied to **ALL** environments, with a deprecation warning.
-- The database url (as discussed above) can be passed in by environmnet variable: `ODC_MYENV_DB_URL=postgresql://user:insecure_password@hostname.domain:5432/mydb`  The legacy `$DATACUBE_DB_URL` environment variable will be applied to **ALL** environments with a deprecation warning.
+- The database url (as discussed above) can be passed in by environment variable: `ODC_MYENV_DB_URL=postgresql://user:insecure_password@hostname.domain:5432/mydb`  The legacy `$DATACUBE_DB_URL` environment variable will be applied to **ALL** environments with a deprecation warning.
 - If a config entry for an environment is overridden by multiple environment variables named using different the canonical name and using an environment alias, then the environment variable using the canonical name is used.  
 - If environment variables for multiple environment aliases, but not the canonical environment name is present, then only matching environment will be used.  Which is chosen is arbitrary and may change between releases.
+- A non-legacy environment variable can be applied to all environments by naming it `ODC_ALL_[field_name]`. This means that environments cannot be named `all`.
 
 ## Consistency
 
