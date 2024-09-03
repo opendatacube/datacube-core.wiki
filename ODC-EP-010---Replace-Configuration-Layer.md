@@ -201,7 +201,7 @@ Either as a single path:
 
 - In Python: `dc = Datacube(config="/path/to/configfile")`
 - Via CLI: `datacube -C /path/to/configfile`   (`-C` or `--config`) 
-- Via Environment Variable: `ODC_CONFIG_FILE=/path/to/configfile`
+- Via Environment Variable: `ODC_CONFIG_PATH=/path/to/configfile`
 - Via Legacy Environment Variable: `DATACUBE_CONFIG_PATH` (with deprecation and behaviour change warning) 
 
 Or a priority list of paths:
