@@ -70,7 +70,7 @@ A standard is emerging for building STAC servers directly against ElasticSearch 
 
 ### PGStac Backend
 
-ODC declares its own Metadata index for Item, Collection etc. which are close to the schema in PGStac. The [PGStac schema](https://github.com/stac-utils/stac-fastapi-elasticsearch-opensearch) can be adapted to run STAC servers and ODC index from the same set of tables.
+ODC declares its own Metadata index for Item, Collection etc. which are close to the schema in PGStac. The [PGStac schema](https://github.com/stac-utils/stac-fastapi-elasticsearch-opensearch) can be adapted to run [eoAPI](https://eoapi.dev/intro/) STAC servers and ODC index from the same set of tables.
 
 ### Redis
 Redis is an open source (BSD licensed), in-memory data structure store, used as a database, cache, and message broker. Redis provides data structures such as strings, hashes, lists, sets, sorted sets with range queries, bitmaps, hyperloglogs, **geospatial indexes**, and streams.
